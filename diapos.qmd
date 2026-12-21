@@ -1,0 +1,17 @@
+---
+title: "Diapositives"
+subtitle: "Supports de présentation, à projeter en classe (touche F pour le plein écran, S pour les notes)"
+listing:
+  contents: "slides/*.qmd"
+  type: table
+  fields: [title, description, date]
+  field-display-names:
+    title: "Présentation"
+    description: "Contenu"
+    date: "Date"
+  sort: "date"
+  date-format: "D MMMM YYYY"
+  table-hover: true
+toc: false
+body-classes: bandeau
+---

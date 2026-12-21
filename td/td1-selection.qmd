@@ -1,0 +1,277 @@
+---
+title: "TD 1 · Interroger une table"
+subtitle: "SELECT, WHERE, AND / OR / NOT · base bibliotheque · après le chapitre 2"
+---
+
+Toute la feuille utilise la base `bibliotheque`. Commencez par lire son schéma (bouton *Tables*, ou la page [Bases d'exemple](../bases.qmd#bibliotheque)).
+
+> auteurs(<u>id_auteur</u>, nom, prenom, nationalite) \
+> livres(<u>id_livre</u>, titre, #id_auteur, annee_parution, genre, exemplaires) \
+> adherents(<u>id_adherent</u>, nom, prenom, annee_naissance, ville) \
+> emprunts(<u>id_emprunt</u>, #id_livre, #id_adherent, date_emprunt, rendu)
+
+Dans la table `emprunts`, `rendu` vaut 1 si le livre a été rendu et 0 sinon.
+
+::: mode-emploi
+**Comment travailler cette feuille.** Écrivez votre requête dans le cadre, puis cliquez sur *Vérifier*. Si vous bloquez, ouvrez *Indice 1*, puis *Indice 2* (il apparaît une fois le premier indice ouvert). [Gardez le corrigé pour la fin : il sert à comparer, pas à démarrer.]{.content-visible when-profile="corrige"}
+:::
+
+## Exercice 1 · Découvrir les tables
+
+Affichez successivement le contenu complet de chacune des quatre tables. Combien de livres, d'adhérents et d'emprunts compte la base ?
+
+::: {.sql-sandbox base="bibliotheque"}
+```sql
+SELECT * FROM livres;
+```
+:::
+
+::: indice
+Une requête par table : `SELECT * FROM …;` affiche toutes les colonnes et toutes les lignes.
+:::
+
+::: indice
+Remplacez `livres` par `auteurs`, `adherents`, puis `emprunts`. Le nombre de lignes s’affiche juste au-dessus du résultat.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+`SELECT * FROM auteurs;` puis `livres`, `adherents`, `emprunts`. Il y a 14 livres, 11 adhérents et 24 emprunts (le compteur de lignes s'affiche au-dessus du résultat).
+:::
+:::
+
+## Exercice 2 · Livres anciens
+
+Le titre et l'année de parution des livres parus avant 1900.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT titre, annee_parution FROM livres WHERE annee_parution < 1900;"}
+```sql
+
+```
+:::
+
+::: indice
+Le titre et l’année sont tous les deux dans la table `livres` : une seule table suffit.
+:::
+
+::: indice
+La condition porte sur `annee_parution`. « Avant 1900 » se traduit par une comparaison stricte : `<`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT titre, annee_parution
+FROM livres
+WHERE annee_parution < 1900;
+```
+:::
+:::
+
+## Exercice 3 · Adhérents massicois
+
+Le nom et le prénom des adhérents qui habitent à Massy.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT nom, prenom FROM adherents WHERE ville = 'Massy';"}
+```sql
+
+```
+:::
+
+::: indice
+Quelle table contient la ville des adhérents ? C’est elle qui vient après `FROM`.
+:::
+
+::: indice
+La condition compare `ville` à un texte : il faut des apostrophes autour de `'Massy'`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT nom, prenom
+FROM adherents
+WHERE ville = 'Massy';
+```
+Ne pas oublier les apostrophes autour de `'Massy'`.
+:::
+:::
+
+## Exercice 4 · Romans d'après-guerre
+
+Les titres des romans parus entre 1940 et 1950 (bornes comprises).
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT titre FROM livres WHERE genre = 'roman' AND annee_parution >= 1940 AND annee_parution <= 1950;"}
+```sql
+
+```
+:::
+
+::: indice
+Deux conditions doivent être vraies en même temps : une sur le genre, une sur l’année. Quel opérateur logique les relie ?
+:::
+
+::: indice
+« Entre 1940 et 1950, bornes comprises » donne deux comparaisons, `>= 1940` et `<= 1950`, à relier avec `AND` à la condition `genre = 'roman'`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT titre
+FROM livres
+WHERE genre = 'roman' AND annee_parution >= 1940 AND annee_parution <= 1950;
+```
+:::
+:::
+
+## Exercice 5 · Emprunts en cours
+
+L'identifiant, le livre (`id_livre`) et la date des emprunts qui n'ont pas encore été rendus.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT id_emprunt, id_livre, date_emprunt FROM emprunts WHERE rendu = 0;"}
+```sql
+
+```
+:::
+
+::: indice
+Relisez la phrase sous le schéma : que vaut `rendu` pour un livre qui n’a pas encore été rendu ?
+:::
+
+::: indice
+Table `emprunts`, trois colonnes dans le `SELECT`, et la condition `rendu = 0`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT id_emprunt, id_livre, date_emprunt
+FROM emprunts
+WHERE rendu = 0;
+```
+:::
+:::
+
+## Exercice 6 · Tout sauf des romans
+
+Les titres et genres des livres qui ne sont pas des romans. Écrivez deux versions : l'une avec `<>`, l'autre avec `NOT`.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT titre, genre FROM livres WHERE genre <> 'roman';"}
+```sql
+
+```
+:::
+
+::: indice
+« Différent de » s’écrit `<>` en SQL. `NOT`, lui, se place devant une condition et la rend fausse quand elle est vraie.
+:::
+
+::: indice
+Version 1 : `WHERE genre <> 'roman'`. Version 2 : placez `NOT` devant la condition `genre = 'roman'`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT titre, genre FROM livres WHERE genre <> 'roman';
+SELECT titre, genre FROM livres WHERE NOT genre = 'roman';
+```
+:::
+:::
+
+## Exercice 7 · Conditions combinées
+
+Le nom, le prénom et la ville des adhérents nés en 2006 ou en 2007 qui habitent à Orsay ou à Palaiseau.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT nom, prenom, ville FROM adherents WHERE (annee_naissance = 2006 OR annee_naissance = 2007) AND (ville = 'Orsay' OR ville = 'Palaiseau');"}
+```sql
+
+```
+:::
+
+::: indice
+La phrase contient deux « ou » (sur l’année, sur la ville) reliés par un « et ».
+:::
+
+::: indice
+`AND` passe avant `OR`. Entourez chaque « ou » de parenthèses, puis reliez les deux parenthèses par `AND`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT nom, prenom, ville
+FROM adherents
+WHERE (annee_naissance = 2006 OR annee_naissance = 2007)
+  AND (ville = 'Orsay' OR ville = 'Palaiseau');
+```
+Sans parenthèses, `AND` serait évalué avant `OR` et le résultat serait faux.
+:::
+:::
+
+## Exercice 8 · Les nationalités [non exigible]{.statut .nex}
+
+La liste des nationalités des auteurs, sans doublon, par ordre alphabétique.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT DISTINCT nationalite FROM auteurs ORDER BY nationalite;"}
+```sql
+
+```
+:::
+
+::: indice
+`DISTINCT`, écrit juste après `SELECT`, supprime les doublons du résultat.
+:::
+
+::: indice
+Ajoutez `ORDER BY nationalite` à la fin de la requête pour trier par ordre alphabétique.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT DISTINCT nationalite
+FROM auteurs
+ORDER BY nationalite;
+```
+:::
+:::
+
+## Exercice 9 · Âge des adhérents [non exigible]{.statut .nex}
+
+Le nom, le prénom et l'âge atteint en 2026 de chaque adhérent, du plus jeune au plus âgé, puis par ordre alphabétique des noms.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT nom, prenom, 2026 - annee_naissance FROM adherents ORDER BY annee_naissance DESC, nom;"}
+```sql
+
+```
+:::
+
+::: indice
+L’âge n’est pas stocké dans la table : on le calcule dans le `SELECT`, avec `2026 - annee_naissance`.
+:::
+
+::: indice
+Deux critères de tri, séparés par une virgule. D’abord l’année de naissance en ordre décroissant (`DESC` : les plus jeunes sont nés le plus tard), puis le nom.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT nom, prenom, 2026 - annee_naissance AS age
+FROM adherents
+ORDER BY annee_naissance DESC, nom;
+```
+Trier par `age` croissant revient au même que trier par `annee_naissance` décroissante.
+:::
+:::

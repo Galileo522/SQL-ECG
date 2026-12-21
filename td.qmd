@@ -1,0 +1,20 @@
+---
+title: "TD"
+subtitle: ""
+toc: false
+listing:
+  contents: "td/*.qmd"
+  type: table
+  sort: "title"
+  fields: [title, subtitle]
+  field-display-names:
+    title: "Titre"
+    subtitle: "Description"
+  sort-ui: false
+  filter-ui: false
+  table-striped: true
+  table-hover: true
+body-classes: bandeau
+---
+
+Chaque exercice se fait dans un cadre exécutable : le bouton *Vérifier* compare votre résultat au résultat attendu. Si vous bloquez, deux indices successifs vous mettent sur la voie. Le corrigé est à la fin de chaque exercice : gardez-le SEULEMENT pour comparer.

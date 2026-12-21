@@ -1,0 +1,351 @@
+---
+title: "TD 4 · Sujet type concours"
+subtitle: "Un service de vélos en libre-service · environ 45 minutes · base velos"
+---
+
+::: {.callout-note}
+## Mode d'emploi
+Ce sujet est écrit dans le style des épreuves de mathématiques appliquées. Traitez-le d'abord **sur papier**, en temps limité, sans revenir au cours. Utilisez ensuite les cadres pour tester et vérifier vos réponses. Si vous bloquez sur une question, ouvrez *Indice 1*, puis *Indice 2*.
+:::
+
+## Énoncé
+
+Une agglomération gère un service de vélos en libre-service. Les vélos sont garés dans des stations ; un abonné emprunte un vélo dans une station de départ et le dépose dans une station d'arrivée. Les données sont stockées dans une base de données relationnelle formée des quatre tables suivantes.
+
+- La table `stations` décrit les stations : identifiant `id_station` (entier, clé primaire), nom `nom` (texte), quartier `quartier` (texte), nombre de places `capacite` (entier).
+- La table `velos` décrit les vélos : identifiant `id_velo` (entier, clé primaire), modèle `modele` (texte), `electrique` (entier valant 1 si le vélo est électrique, 0 sinon), année de mise en service `annee_mise_en_service` (entier).
+- La table `abonnes` décrit les abonnés : identifiant `id_abonne` (entier, clé primaire), `nom`, `prenom`, formule d'abonnement `formule` (texte valant `'annuel'` ou `'mensuel'`), année de naissance `annee_naissance` (entier).
+- La table `trajets` enregistre chaque trajet : identifiant `id_trajet` (entier, clé primaire), vélo utilisé `id_velo`, abonné `id_abonne`, station de départ `id_depart`, station d'arrivée `id_arrivee`, date `date_trajet` (texte au format `'AAAA-MM-JJ'`) et durée `duree` en minutes (entier).
+
+Voici un extrait de la table `stations` :
+
+| id_station | nom | quartier | capacite |
+|--:|:--|:--|--:|
+| 1 | Gare | Centre | 30 |
+| 2 | Université | Campus | 25 |
+| 3 | Marché | Centre | 20 |
+
+## Partie A · Le schéma
+
+**1.** Quelles sont les clés étrangères de la table `trajets` ? Pour chacune, préciser la table et l'attribut auxquels elle fait référence.
+
+::: indice
+Cherchez dans `trajets` les attributs qui contiennent l’identifiant d’une autre table.
+:::
+
+::: indice
+Il y en a quatre : `id_velo`, `id_abonne`, `id_depart` et `id_arrivee`. Les deux dernières désignent une station.
+:::
+
+**2.** Pourquoi la table `trajets` contient-elle deux clés étrangères qui font référence à la même table ?
+
+::: indice
+Que représentent `id_depart` et `id_arrivee` dans un trajet ?
+:::
+
+::: indice
+Un trajet a une station de départ et une station d’arrivée : ce sont en général deux lignes différentes de `stations`.
+:::
+
+**3.** Écrire la requête SQL qui a permis de créer la table `abonnes`.
+
+::: indice
+Reprenez le modèle `CREATE TABLE` du cours : un type par attribut, puis la clé primaire.
+:::
+
+::: indice
+Cinq attributs : `id_abonne`, `nom`, `prenom`, `formule` et `annee_naissance`. Clé primaire : `id_abonne`. Cette table n’a pas de clé étrangère.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé de la partie A
+**1.** `id_velo` fait référence à `velos(id_velo)`, `id_abonne` à `abonnes(id_abonne)`, `id_depart` et `id_arrivee` à `stations(id_station)`.
+
+**2.** Un trajet relie **deux** stations, en général différentes : celle de départ et celle d'arrivée. Chacune doit être une station existante, d'où deux références à `stations`.
+
+**3.**
+```sql
+CREATE TABLE abonnes (
+  id_abonne       INTEGER PRIMARY KEY,
+  nom             TEXT,
+  prenom          TEXT,
+  formule         TEXT,
+  annee_naissance INTEGER
+);
+```
+:::
+:::
+
+## Partie B · Interroger la base
+
+**4.** Écrire une requête qui renvoie le modèle et l'année de mise en service des vélos électriques.
+
+::: {.sql-sandbox base="velos" check="SELECT modele, annee_mise_en_service FROM velos WHERE electrique = 1;"}
+```sql
+
+```
+:::
+
+::: indice
+Une seule table suffit. Que vaut `electrique` pour un vélo électrique ?
+:::
+
+::: indice
+`WHERE electrique = 1`.
+:::
+
+**5.** Écrire une requête qui renvoie les identifiants des trajets de plus de 40 minutes effectués le 4 mars 2026.
+
+::: {.sql-sandbox base="velos" check="SELECT id_trajet FROM trajets WHERE duree > 40 AND date_trajet = '2026-03-04';"}
+```sql
+
+```
+:::
+
+::: indice
+Deux conditions reliées par `AND`. La date est un texte au format `'AAAA-MM-JJ'`.
+:::
+
+::: indice
+`WHERE duree > 40 AND date_trajet = '2026-03-04'`.
+:::
+
+**6.** Écrire une requête qui renvoie le nom et le prénom des abonnés ayant effectué un trajet au départ de la station nommée « Gare » (on ne cherchera pas à éliminer les éventuels doublons).
+
+::: {.sql-sandbox base="velos" check="SELECT abonnes.nom, abonnes.prenom FROM trajets INNER JOIN abonnes ON trajets.id_abonne = abonnes.id_abonne INNER JOIN stations ON trajets.id_depart = stations.id_station WHERE stations.nom = 'Gare';"}
+```sql
+
+```
+:::
+
+::: indice
+Le nom de la station est dans `stations`, celui de l’abonné dans `abonnes` : `trajets` fait le lien entre les deux.
+:::
+
+::: indice
+Joignez `trajets` à `abonnes` (sur `id_abonne`) et à `stations` sur `trajets.id_depart = stations.id_station`, puis gardez `stations.nom = 'Gare'`.
+:::
+
+**7.** Écrire une requête qui renvoie, pour chaque trajet effectué avec un vélo électrique, l'identifiant du trajet, sa durée et le nom de l'abonné.
+
+::: {.sql-sandbox base="velos" check="SELECT trajets.id_trajet, trajets.duree, abonnes.nom FROM trajets INNER JOIN velos ON trajets.id_velo = velos.id_velo INNER JOIN abonnes ON trajets.id_abonne = abonnes.id_abonne WHERE velos.electrique = 1;"}
+```sql
+
+```
+:::
+
+::: indice
+Trois tables : `trajets`, `velos` (pour savoir si le vélo est électrique) et `abonnes` (pour le nom).
+:::
+
+::: indice
+Deux `INNER JOIN` à partir de `trajets` : vers `velos` sur `id_velo`, vers `abonnes` sur `id_abonne`. Puis la condition `velos.electrique = 1`.
+:::
+
+**8.** Écrire une requête qui renvoie, pour chaque trajet, son identifiant, le nom de la station de départ et le nom de la station d'arrivée. On pourra utiliser deux fois la table `stations`, en la renommant avec `AS`.
+
+::: {.sql-sandbox base="velos" check="SELECT t.id_trajet, d.nom, a.nom FROM trajets AS t INNER JOIN stations AS d ON t.id_depart = d.id_station INNER JOIN stations AS a ON t.id_arrivee = a.id_station;"}
+```sql
+
+```
+:::
+
+::: indice
+Chaque ligne du résultat contient deux noms de station différents : la table `stations` doit donc apparaître deux fois.
+:::
+
+::: indice
+Donnez-lui deux alias : `stations AS d` (départ), jointe sur `t.id_depart`, et `stations AS a` (arrivée), jointe sur `t.id_arrivee`. Affichez `d.nom` et `a.nom`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé de la partie B
+```sql
+-- 4.
+SELECT modele, annee_mise_en_service FROM velos WHERE electrique = 1;
+
+-- 5.
+SELECT id_trajet FROM trajets
+WHERE duree > 40 AND date_trajet = '2026-03-04';
+
+-- 6.
+SELECT abonnes.nom, abonnes.prenom
+FROM trajets
+INNER JOIN abonnes  ON trajets.id_abonne = abonnes.id_abonne
+INNER JOIN stations ON trajets.id_depart = stations.id_station
+WHERE stations.nom = 'Gare';
+
+-- 7.
+SELECT trajets.id_trajet, trajets.duree, abonnes.nom
+FROM trajets
+INNER JOIN velos   ON trajets.id_velo = velos.id_velo
+INNER JOIN abonnes ON trajets.id_abonne = abonnes.id_abonne
+WHERE velos.electrique = 1;
+
+-- 8. La table stations joue deux rôles : départ (d) et arrivée (a).
+SELECT t.id_trajet, d.nom, a.nom
+FROM trajets AS t
+INNER JOIN stations AS d ON t.id_depart  = d.id_station
+INNER JOIN stations AS a ON t.id_arrivee = a.id_station;
+```
+La question 8 est la plus délicate : avec une seule jointure sur `stations`, on ne pourrait récupérer qu'un seul des deux noms.
+:::
+:::
+
+## Partie C · Mettre à jour la base
+
+**9.** La station « Marché » est agrandie et compte désormais 24 places. Écrire la requête correspondante.
+
+::: {.sql-sandbox base="velos" check="UPDATE stations SET capacite = 24 WHERE nom = 'Marché';" verify="SELECT * FROM stations"}
+```sql
+
+```
+:::
+
+::: indice
+On modifie une ligne qui existe déjà : c’est un `UPDATE`.
+:::
+
+::: indice
+`UPDATE stations SET capacite = … WHERE nom = 'Marché';`
+:::
+
+**10.** Le 12 mars 2026, l'abonné n° 8 effectue son premier trajet (identifiant 33) avec le vélo n° 3, de la station n° 1 à la station n° 6, en 18 minutes. Écrire la requête qui l'enregistre.
+
+::: {.sql-sandbox base="velos" check="INSERT INTO trajets VALUES (33, 3, 8, 1, 6, '2026-03-12', 18);" verify="SELECT * FROM trajets"}
+```sql
+
+```
+:::
+
+::: indice
+On ajoute une ligne : `INSERT INTO trajets VALUES (…);`, en respectant l’ordre des colonnes donné dans l’énoncé.
+:::
+
+::: indice
+Ordre : `id_trajet`, `id_velo`, `id_abonne`, `id_depart`, `id_arrivee`, `date_trajet`, `duree`. La date s’écrit entre apostrophes.
+:::
+
+**11.** Le vélo n° 5, trop usé, est retiré du service. Expliquer pourquoi la requête `DELETE FROM velos WHERE id_velo = 5;` échoue. Proposer une modification du schéma qui permettrait de retirer un vélo du service sans perdre l'historique de ses trajets.
+
+::: indice
+Pensez aux clés étrangères : quelle table fait référence aux vélos ?
+:::
+
+::: indice
+Des trajets pointent vers le vélo n° 5. Plutôt que supprimer sa ligne, on peut ajouter à `velos` un attribut qui indique si le vélo est encore en service.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé de la partie C
+```sql
+-- 9.
+UPDATE stations SET capacite = 24 WHERE nom = 'Marché';
+
+-- 10. Ordre des colonnes : id_trajet, id_velo, id_abonne, id_depart, id_arrivee, date_trajet, duree
+INSERT INTO trajets VALUES (33, 3, 8, 1, 6, '2026-03-12', 18);
+```
+**11.** Des trajets font référence au vélo n° 5 par leur clé étrangère `id_velo` ; le supprimer laisserait ces trajets pointer vers un vélo inexistant, ce que le SGBD refuse. Plutôt que de supprimer la ligne, on peut ajouter à `velos` un attribut `en_service` (entier valant 1 ou 0), puis écrire `UPDATE velos SET en_service = 0 WHERE id_velo = 5;`.
+:::
+:::
+
+## Partie D · Statistiques
+
+On rappelle que `COUNT(*)` renvoie le nombre de lignes du résultat, que `AVG(attribut)` en renvoie la moyenne des valeurs de l'attribut, et que `R1 EXCEPT R2` renvoie les lignes du résultat de la requête `R1` qui ne figurent pas dans celui de `R2`.
+
+**12.** Écrire une requête qui renvoie la durée moyenne des trajets effectués avec un vélo électrique.
+
+::: {.sql-sandbox base="velos" check="SELECT AVG(trajets.duree) FROM trajets INNER JOIN velos ON trajets.id_velo = velos.id_velo WHERE velos.electrique = 1;"}
+```sql
+
+```
+:::
+
+::: indice
+Une moyenne se calcule avec `AVG`. L’information « électrique » est dans la table `velos`.
+:::
+
+::: indice
+`AVG(trajets.duree)`, une jointure `trajets`–`velos` sur `id_velo`, puis `WHERE velos.electrique = 1`.
+:::
+
+**13.** Écrire une requête qui renvoie le nombre de trajets arrivés à la station « Université ».
+
+::: {.sql-sandbox base="velos" check="SELECT COUNT(*) FROM trajets INNER JOIN stations ON trajets.id_arrivee = stations.id_station WHERE stations.nom = 'Université';"}
+```sql
+
+```
+:::
+
+::: indice
+`COUNT(*)` après une jointure avec `stations`. Mais sur quelle clé étrangère de `trajets` faut-il joindre ?
+:::
+
+::: indice
+On compte les arrivées : la jointure se fait sur `id_arrivee` (et non sur `id_depart`), puis `WHERE stations.nom = 'Université'`.
+:::
+
+**14.** Écrire une requête qui renvoie les identifiants des abonnés qui n'ont effectué aucun trajet.
+
+::: {.sql-sandbox base="velos" check="SELECT id_abonne FROM abonnes EXCEPT SELECT id_abonne FROM trajets;"}
+```sql
+
+```
+:::
+
+::: indice
+« Aucun trajet » = tous les abonnés, sauf ceux qui apparaissent dans `trajets`.
+:::
+
+::: indice
+`SELECT id_abonne FROM abonnes`, puis `EXCEPT`, puis les identifiants d’abonnés présents dans `trajets`.
+:::
+
+**15.** *(Plus difficile.)* On admet que la requête `SELECT a, SUM(b) FROM T GROUP BY a` renvoie, pour chaque valeur de l'attribut `a`, la somme des valeurs de `b` sur les lignes de `T` correspondantes. Écrire une requête qui renvoie, pour chaque abonné ayant roulé, son nom et la durée totale de ses trajets.
+
+::: {.sql-sandbox base="velos" check="SELECT abonnes.nom, SUM(trajets.duree) FROM trajets INNER JOIN abonnes ON trajets.id_abonne = abonnes.id_abonne GROUP BY abonnes.id_abonne;"}
+```sql
+
+```
+:::
+
+::: indice
+Joignez `trajets` et `abonnes`, puis utilisez le `GROUP BY` défini dans l’énoncé pour regrouper les trajets par abonné.
+:::
+
+::: indice
+`SUM(trajets.duree)` dans le `SELECT`, et `GROUP BY abonnes.id_abonne` : on regroupe par identifiant, car deux abonnés peuvent porter le même nom.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé de la partie D
+```sql
+-- 12.
+SELECT AVG(trajets.duree)
+FROM trajets
+INNER JOIN velos ON trajets.id_velo = velos.id_velo
+WHERE velos.electrique = 1;
+
+-- 13. La jointure se fait sur la station d'ARRIVÉE.
+SELECT COUNT(*)
+FROM trajets
+INNER JOIN stations ON trajets.id_arrivee = stations.id_station
+WHERE stations.nom = 'Université';
+
+-- 14.
+SELECT id_abonne FROM abonnes
+EXCEPT
+SELECT id_abonne FROM trajets;
+
+-- 15. On regroupe par abonné (par son identifiant : deux abonnés peuvent avoir le même nom).
+SELECT abonnes.nom, SUM(trajets.duree)
+FROM trajets
+INNER JOIN abonnes ON trajets.id_abonne = abonnes.id_abonne
+GROUP BY abonnes.id_abonne;
+```
+:::
+:::

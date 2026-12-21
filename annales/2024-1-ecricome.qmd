@@ -1,0 +1,81 @@
+---
+title: "ECRICOME 2024"
+subtitle: "Exercice 1, questions 9 et 10 · comptage, mise à jour"
+toc-title: "Questions"
+---
+
+::: mode-emploi
+Répondez d'abord **sur papier**, puis testez votre requête. L'énoncé est reformulé et limité au SQL ; les données des tables sont inventées pour l'entraînement.
+:::
+
+## Les tables
+
+- `ordinateur` : une ligne par ordinateur produit, avec son numéro `id`, son année de fabrication `annee_fabrication`, son adresse `adresse_ip` et l'année `annee_panne` où il a cessé de fonctionner. Si l'ordinateur fonctionne encore, `annee_panne` vaut −1.
+- La colonne `duree_vie` sert à la question 10 : elle vaut −1 partout au départ.
+
+## Question 9 a
+
+Afficher le nombre total d'ordinateurs produits.
+
+::: {.sql-sandbox base="ordinateurs" check="SELECT COUNT(*) FROM ordinateur;"}
+```sql
+
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT COUNT(*)
+FROM ordinateur;
+```
+:::
+:::
+
+## Question 9 b
+
+Afficher le nombre d'ordinateurs tombés en panne exactement un an après leur fabrication.
+
+::: {.sql-sandbox base="ordinateurs" check="SELECT COUNT(*) FROM ordinateur WHERE annee_panne = annee_fabrication + 1;"}
+```sql
+
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT COUNT(*)
+FROM ordinateur
+WHERE annee_panne = annee_fabrication + 1;
+```
+:::
+:::
+
+## Question 10
+
+Remplir la colonne `duree_vie` avec la durée de vie de chaque ordinateur, en années. Elle doit rester égale à −1 pour ceux qui fonctionnent encore.
+
+::: {.sql-sandbox base="ordinateurs" check="UPDATE ordinateur SET duree_vie = annee_panne - annee_fabrication WHERE annee_panne <> -1;" verify="SELECT * FROM ordinateur"}
+```sql
+
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+UPDATE ordinateur
+SET duree_vie = annee_panne - annee_fabrication
+WHERE annee_panne <> -1;
+```
+Sans le `WHERE`, les ordinateurs encore en marche recevraient une durée de vie négative absurde, par exemple −1 − 2016.
+:::
+:::
+
+::: sujet-officiel
+[Ouvrir le sujet officiel](https://www.ecricome.org/wp-content/uploads/2024/04/SUJET-MATHS-APPLIQUE%CC%81ES-2024.pdf){.bouton .plein} [ECRICOME 2024, mathématiques appliquées, en PDF]{.d} [Toutes les annales](../annales.qmd)
+:::

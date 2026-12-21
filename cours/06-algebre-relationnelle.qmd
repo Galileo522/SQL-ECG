@@ -1,0 +1,117 @@
+---
+title: "6. Algèbre relationnelle"
+subtitle: "Les opérations mathématiques qui se cachent derrière chaque requête"
+statut: "Facultatif"
+---
+
+::: {.callout-note}
+## Statut
+Les opérateurs de ce chapitre sont cités par le programme parmi les notions **non exigibles**. Ils donnent pourtant le sens précis de ce que fait une requête, et certains sujets emploient leur vocabulaire (« projection », « sélection »).
+:::
+
+Une table est un ensemble de n-uplets. L'algèbre relationnelle définit des opérations qui prennent une ou deux tables et renvoient une nouvelle table. Toute requête `SELECT … FROM … WHERE` se décompose en ces opérations.
+
+## Les quatre opérateurs
+
+| Opérateur | Notation | Effet | En SQL |
+|:--|:--:|:--|:--|
+| Projection | $\pi_{A_1,\dots,A_k}(R)$ | garde seulement les colonnes $A_1,\dots,A_k$ | `SELECT A1, …, Ak FROM R` |
+| Sélection (ou restriction) | $\sigma_{C}(R)$ | garde seulement les lignes qui vérifient $C$ | `SELECT * FROM R WHERE C` |
+| Renommage | $\rho_{A \to B}(R)$ | change le nom de l'attribut $A$ en $B$ | `SELECT A AS B FROM R` |
+| Produit cartésien | $R \times S$ | accole chaque ligne de $R$ à chaque ligne de $S$ | `SELECT * FROM R, S` |
+
+### Projection et sélection
+
+Les clients nés après 2003, dont on ne garde que le nom et la ville :
+
+$$\pi_{\text{nom},\,\text{ville}}\big(\sigma_{\text{annee\_naissance} > 2003}(\text{clients})\big)$$
+
+On lit de l'intérieur vers l'extérieur : d'abord la sélection des lignes (`WHERE`), ensuite la projection sur les colonnes (`SELECT`).
+
+::: {.sql-sandbox base="boutique"}
+```sql
+SELECT nom, ville
+FROM clients
+WHERE annee_naissance > 2003;
+```
+:::
+
+::: {.callout-tip}
+## Projection et doublons
+En algèbre relationnelle, le résultat d'une projection est un ensemble : les doublons disparaissent. En SQL, `SELECT ville FROM clients` les conserve ; il faut `SELECT DISTINCT` pour obtenir la vraie projection.
+:::
+
+### Produit cartésien
+
+Si $R$ a $n$ lignes et $S$ en a $m$, $R \times S$ en a $n \times m$ : toutes les combinaisons possibles. Avec 20 commandes et 12 clients :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+SELECT COUNT(*)
+FROM commandes, clients;
+```
+:::
+
+La plupart de ces 240 lignes n'ont aucun sens : elles associent une commande à un client qui ne l'a pas passée.
+
+## La jointure, un produit suivi d'une sélection
+
+La jointure du chapitre 3 n'est rien d'autre qu'un produit cartésien dont on ne garde que les lignes cohérentes :
+
+$$\text{commandes} \bowtie_{C} \text{clients} \;=\; \sigma_{C}(\text{commandes} \times \text{clients})
+\quad\text{avec } C : \text{commandes.id\_client} = \text{clients.id\_client}.$$
+
+Les deux requêtes suivantes donnent donc le même résultat (20 lignes) :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Produit cartésien puis sélection
+SELECT *
+FROM commandes, clients
+WHERE commandes.id_client = clients.id_client;
+```
+:::
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Jointure : la forme attendue au programme
+SELECT *
+FROM commandes
+INNER JOIN clients ON commandes.id_client = clients.id_client;
+```
+:::
+
+Le SGBD n'effectue pas réellement le produit cartésien (ce serait trop coûteux sur de grosses tables), mais le résultat est celui de cette définition.
+
+## Exercices
+
+**Exercice 1.** Traduisez en SQL : $\pi_{\text{libelle}}\big(\sigma_{\text{prix} > 50 \,\wedge\, \text{stock} > 0}(\text{produits})\big)$.
+
+::: {.sql-sandbox base="boutique" check="SELECT libelle FROM produits WHERE prix > 50 AND stock > 0;"}
+```sql
+
+```
+:::
+
+**Exercice 2.** Écrivez en algèbre relationnelle la requête `SELECT prenom FROM clients WHERE ville = 'Lille'`.
+
+::: {.callout-tip collapse="true"}
+## Réponse
+$\pi_{\text{prenom}}\big(\sigma_{\text{ville} = \text{'Lille'}}(\text{clients})\big)$
+:::
+
+**Exercice 3.** Combien de lignes compte le produit cartésien `produits × lignes` ? Vérifiez avec une requête.
+
+::: {.sql-sandbox base="boutique" check="SELECT COUNT(*) FROM produits, lignes;"}
+```sql
+
+```
+:::
+
+::: {.callout-tip collapse="true"}
+## Corrigés
+Exercice 1 : `SELECT libelle FROM produits WHERE prix > 50 AND stock > 0;`
+
+Exercice 3 : la table `produits` a 12 lignes et `lignes` en a 34, donc le produit en a $12 \times 34 = 408$ :
+`SELECT COUNT(*) FROM produits, lignes;`
+:::

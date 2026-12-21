@@ -1,0 +1,34 @@
+/*-- scss:defaults --*/
+// Thème clair. Pour changer l'allure du site, il suffit en général
+// de modifier les quatre couleurs ci-dessous.
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+$encre:   #16283d;   // titres
+$accent:  #1d5fa8;   // liens, boutons
+$lateral: #eef2f6;   // fond du menu de gauche
+$filet:   #d5dde6;   // bordures fines
+
+$font-family-sans-serif: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$font-size-root: 17px;
+
+$body-color: #1f2933;
+$primary: $accent;
+$link-color: $accent;
+$headings-color: $encre;
+$headings-font-weight: 700;
+$code-color: #9a3412;
+$sidebar-bg: $lateral;
+$sidebar-fg: #3b4754;
+$sidebar-active: $accent;
+$footer-bg: $lateral;
+$border-color: $filet;
+$table-border-color: $filet;
+
+/*-- scss:rules --*/
+h1.title { letter-spacing: -0.01em; }
+h2 { margin-top: 2.2rem; padding-bottom: .25rem; border-bottom: 1px solid $filet; }
+.sidebar-title { font-weight: 700; color: $encre; }
+.sidebar-item-section > .sidebar-item-container .sidebar-item-text { font-weight: 700; }
+.quarto-title-meta-heading { color: #5b6672; }
+table { font-variant-numeric: tabular-nums; }

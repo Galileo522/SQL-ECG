@@ -1,0 +1,190 @@
+---
+title: "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE"
+subtitle: "Définir une table, puis ajouter, modifier et supprimer des lignes"
+statut: "Exigible"
+---
+
+Jusqu'ici, on a seulement **lu** la base. Les commandes de ce chapitre la **modifient**. Pour tester tout ça, il y a le bac à sable. Les modifications restent en mémoire tant que vous ne cliquez pas sur *Réinitialiser* : vous pouvez enchaîner un `INSERT` puis un `SELECT` pour voir l'effet.
+
+## Créer une table : CREATE TABLE
+
+```sql
+CREATE TABLE nom_de_table (
+  attribut1 TYPE,
+  attribut2 TYPE,
+  ...
+  PRIMARY KEY (attribut_cle),
+  FOREIGN KEY (attribut) REFERENCES autre_table(cle_primaire)
+);
+```
+
+Chaque attribut reçoit un type : `INTEGER` ou `TEXT` au programme. Voici comment la table `commandes` a été créée :
+
+```sql
+CREATE TABLE commandes (
+  id_commande   INTEGER,
+  id_client     INTEGER,
+  date_commande TEXT,
+  PRIMARY KEY (id_commande),
+  FOREIGN KEY (id_client) REFERENCES clients(id_client)
+);
+```
+
+Quand la clé primaire est un seul attribut, on peut aussi l'écrire directement sur sa ligne : `id_commande INTEGER PRIMARY KEY`. Pour une clé formée de plusieurs attributs, la forme `PRIMARY KEY (a, b)` est obligatoire (voir la table `lignes`).
+
+Créez une table, puis vérifiez qu'elle existe avec le bouton *Tables* :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+CREATE TABLE fournisseurs (
+  id_fournisseur INTEGER PRIMARY KEY,
+  nom            TEXT,
+  pays           TEXT
+);
+```
+:::
+
+## Ajouter des lignes : INSERT INTO
+
+```sql
+INSERT INTO nom_de_table VALUES (valeur1, valeur2, ...);
+```
+
+Les valeurs sont données **dans l'ordre des colonnes** de la table, et il en faut autant que de colonnes. On peut aussi nommer les colonnes à remplir, dans l'ordre qu'on veut :
+
+```sql
+INSERT INTO clients (id_client, nom, prenom, ville, annee_naissance)
+VALUES (13, 'Roche', 'Yasmine', 'Nice', 2005);
+```
+
+::: {.sql-sandbox base="boutique"}
+```sql
+INSERT INTO clients VALUES (13, 'Roche', 'Yasmine', 'Nice', 2005);
+SELECT * FROM clients WHERE id_client >= 10;
+```
+:::
+
+Le SGBD fait respecter les clés. Exécutez ces deux requêtes une à une et lisez les messages d'erreur :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Le client n° 1 existe déjà : refusé (clé primaire)
+INSERT INTO clients VALUES (1, 'Durand', 'Paul', 'Rennes', 2001);
+```
+:::
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Il n'y a pas de client n° 99 : refusé (clé étrangère)
+INSERT INTO commandes VALUES (21, 99, '2026-02-01');
+```
+:::
+
+## Modifier des lignes : UPDATE
+
+```sql
+UPDATE nom_de_table
+SET attribut1 = nouvelle_valeur1, attribut2 = nouvelle_valeur2
+WHERE condition;
+```
+
+Seules les lignes qui vérifient la condition sont modifiées. La nouvelle valeur peut dépendre de l'ancienne :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Réassort : 50 gourdes isothermes arrivent
+UPDATE produits
+SET stock = stock + 50
+WHERE id_produit = 12;
+
+SELECT * FROM produits WHERE id_produit = 12;
+```
+:::
+
+## Supprimer des lignes : DELETE FROM
+
+```sql
+DELETE FROM nom_de_table
+WHERE condition;
+```
+
+::: {.sql-sandbox base="boutique"}
+```sql
+DELETE FROM lignes WHERE id_commande = 13;
+SELECT * FROM lignes WHERE id_commande >= 12;
+```
+:::
+
+::: {.callout-warning}
+## Ne jamais oublier le WHERE
+Sans `WHERE`, `UPDATE` modifie **toutes** les lignes de la table et `DELETE FROM` les supprime **toutes**. Le SGBD ne demande pas de confirmation.
+:::
+
+La suppression aussi est contrôlée par les clés étrangères : on ne peut pas supprimer un client qui a des commandes, car ces commandes feraient alors référence à un client inexistant. Il faut d'abord supprimer (ou réaffecter) les lignes qui le référencent.
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Refusé : la commande n° 10 a encore des lignes
+DELETE FROM commandes WHERE id_commande = 10;
+```
+:::
+
+## Exercices
+
+**Exercice 1.** Ajoutez le produit n° 13 : « Agenda 2026 », catégorie « Papeterie », 12 euros, 100 exemplaires en stock.
+
+::: {.sql-sandbox base="boutique" check="INSERT INTO produits VALUES (13, 'Agenda 2026', 'Papeterie', 12, 100);" verify="SELECT * FROM produits"}
+```sql
+
+```
+:::
+
+**Exercice 2.** Augmentez de 5 euros le prix de tous les produits de la catégorie « Audio ».
+
+::: {.sql-sandbox base="boutique" check="UPDATE produits SET prix = prix + 5 WHERE categorie = 'Audio';" verify="SELECT * FROM produits"}
+```sql
+
+```
+:::
+
+**Exercice 3.** Supprimez la commande n° 10 (indice : deux requêtes, dans le bon ordre).
+
+::: {.sql-sandbox base="boutique" check="DELETE FROM lignes WHERE id_commande = 10; DELETE FROM commandes WHERE id_commande = 10;" verify="SELECT 'commandes' AS table_, COUNT(*) AS nb_lignes FROM commandes UNION ALL SELECT 'lignes', COUNT(*) FROM lignes"}
+```sql
+
+```
+:::
+
+**Exercice 4.** Créez une table `avis` pour enregistrer les avis des clients sur les produits, avec, dans cet ordre : `id_avis` (entier, clé primaire), `id_client` (entier, clé étrangère vers `clients`), `id_produit` (entier, clé étrangère vers `produits`), `note` (entier) et `commentaire` (texte).
+
+::: {.sql-sandbox base="boutique" check="CREATE TABLE avis (id_avis INTEGER PRIMARY KEY, id_client INTEGER, id_produit INTEGER, note INTEGER, commentaire TEXT, FOREIGN KEY (id_client) REFERENCES clients(id_client), FOREIGN KEY (id_produit) REFERENCES produits(id_produit));" verify="SELECT c.name, c.type, c.pk, f.[table] FROM pragma_table_info('avis') AS c LEFT JOIN pragma_foreign_key_list('avis') AS f ON f.[from] = c.name ORDER BY c.cid"}
+```sql
+
+```
+:::
+
+::: {.callout-tip collapse="true"}
+## Corrigés
+```sql
+-- Exercice 1
+INSERT INTO produits VALUES (13, 'Agenda 2026', 'Papeterie', 12, 100);
+
+-- Exercice 2
+UPDATE produits SET prix = prix + 5 WHERE categorie = 'Audio';
+
+-- Exercice 3 : d'abord les lignes qui font référence à la commande
+DELETE FROM lignes WHERE id_commande = 10;
+DELETE FROM commandes WHERE id_commande = 10;
+
+-- Exercice 4
+CREATE TABLE avis (
+  id_avis     INTEGER PRIMARY KEY,
+  id_client   INTEGER,
+  id_produit  INTEGER,
+  note        INTEGER,
+  commentaire TEXT,
+  FOREIGN KEY (id_client)  REFERENCES clients(id_client),
+  FOREIGN KEY (id_produit) REFERENCES produits(id_produit)
+);
+```
+:::

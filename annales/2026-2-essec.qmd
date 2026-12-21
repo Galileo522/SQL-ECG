@@ -1,0 +1,102 @@
+---
+title: "ESSEC 2026 · Maths 2"
+subtitle: "Question 8 · filtres, comptage, moyenne"
+toc-title: "Questions"
+---
+
+::: mode-emploi
+Répondez d'abord **sur papier**, puis testez votre requête. L'énoncé est reformulé et limité au SQL ; les données des tables sont inventées pour l'entraînement.
+:::
+
+## Les tables
+
+- `Bandit` : un joueur choisit à chaque étape l'action 1 ou l'action 2, et reçoit ou non une récompense. Chaque ligne donne le numéro d'étape `Numero`, l'action choisie `Action` (1 ou 2) et la récompense obtenue `Recompense`. Ici, les 1200 étapes sont simulées, avec des récompenses valant 0 ou 1.
+
+## Question 8 a
+
+Quelle action a été choisie à la 100^e^ étape ?
+
+::: {.sql-sandbox base="bandit" check="SELECT Action FROM Bandit WHERE Numero = 100;"}
+```sql
+
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT Action
+FROM Bandit
+WHERE Numero = 100;
+```
+:::
+:::
+
+## Question 8 b
+
+Afficher les numéros des étapes où l'action 2 a rapporté une récompense non nulle.
+
+::: {.sql-sandbox base="bandit" check="SELECT Numero FROM Bandit WHERE Action = 2 AND Recompense <> 0;"}
+```sql
+
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT Numero
+FROM Bandit
+WHERE Action = 2 AND Recompense <> 0;
+```
+:::
+:::
+
+## Question 8 c
+
+Combien de fois l'action 1 a-t-elle été choisie au cours des 100 premières étapes ?
+
+::: {.sql-sandbox base="bandit" check="SELECT COUNT(*) FROM Bandit WHERE Action = 1 AND Numero <= 100;"}
+```sql
+
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT COUNT(*)
+FROM Bandit
+WHERE Action = 1 AND Numero <= 100;
+```
+:::
+:::
+
+## Question 8 d
+
+Calculer la récompense moyenne obtenue avec l'action 2. Quel paramètre cette valeur permet-elle d'estimer ?
+
+::: {.sql-sandbox base="bandit" check="SELECT AVG(Recompense) FROM Bandit WHERE Action = 2;"}
+```sql
+
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT AVG(Recompense)
+FROM Bandit
+WHERE Action = 2;
+```
+C'est une moyenne empirique : si l'action 2 a été choisie un grand nombre de fois, elle estime l'**espérance** de la récompense associée à cette action.
+:::
+:::
+
+::: sujet-officiel
+[Ouvrir le sujet officiel](https://www.concours-bce.com/sites/default/files/2026-04/287%20-%20MATHEMATIQUES_2_APPLIQUEES_ESSEC_BS.pdf){.bouton .plein} [ESSEC 2026, mathématiques 2 appliquées, en PDF]{.d} [Toutes les annales](../annales.qmd)
+:::

@@ -1,0 +1,334 @@
+---
+title: "TD 3 · Modifier la base et résumer les données"
+subtitle: "CREATE, INSERT, UPDATE, DELETE · agrégats et EXCEPT · base bibliotheque · après les chapitres 4 et 5"
+---
+
+> auteurs(<u>id_auteur</u>, nom, prenom, nationalite) \
+> livres(<u>id_livre</u>, titre, #id_auteur, annee_parution, genre, exemplaires) \
+> adherents(<u>id_adherent</u>, nom, prenom, annee_naissance, ville) \
+> emprunts(<u>id_emprunt</u>, #id_livre, #id_adherent, date_emprunt, rendu)
+
+Pour les exercices de modification, le bouton *Vérifier* compare **l'état de la table** après votre requête à l'état attendu.
+
+::: mode-emploi
+**Comment travailler cette feuille.** Écrivez votre requête dans le cadre, puis cliquez sur *Vérifier*. Si vous bloquez, ouvrez *Indice 1*, puis *Indice 2* (il apparaît une fois le premier indice ouvert). [Gardez le corrigé pour la fin : il sert à comparer, pas à démarrer.]{.content-visible when-profile="corrige"}
+:::
+
+## Partie A · Mettre à jour la base
+
+### Exercice 1 · Une nouvelle inscription
+
+Inès Morel, née en 2006 et habitant Massy, s'inscrit ; on lui attribue l'identifiant 12.
+
+::: {.sql-sandbox base="bibliotheque" check="INSERT INTO adherents VALUES (12, 'Morel', 'Inès', 2006, 'Massy');" verify="SELECT * FROM adherents"}
+```sql
+
+```
+:::
+
+::: indice
+Ajouter une ligne : `INSERT INTO … VALUES (…);`.
+:::
+
+::: indice
+Les valeurs se donnent dans l’ordre des colonnes de `adherents` : `id_adherent`, `nom`, `prenom`, `annee_naissance`, `ville`. Les textes entre apostrophes.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+INSERT INTO adherents VALUES (12, 'Morel', 'Inès', 2006, 'Massy');
+```
+:::
+:::
+
+### Exercice 2 · Un retour
+
+Sofia Garcia rapporte *Cent ans de solitude* : c'est l'emprunt n° 22. Mettez la base à jour.
+
+::: {.sql-sandbox base="bibliotheque" check="UPDATE emprunts SET rendu = 1 WHERE id_emprunt = 22;" verify="SELECT * FROM emprunts"}
+```sql
+
+```
+:::
+
+::: indice
+Rendre un livre ne crée pas de nouvelle ligne : on modifie une ligne qui existe déjà, avec `UPDATE`.
+:::
+
+::: indice
+`UPDATE emprunts SET … WHERE …;` : quelle colonne passe à 1, et quelle condition désigne l’emprunt n° 22 ?
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+UPDATE emprunts SET rendu = 1 WHERE id_emprunt = 22;
+```
+:::
+:::
+
+### Exercice 3 · Réassort
+
+La bibliothèque achète deux exemplaires supplémentaires de chaque livre d'Albert Camus (`id_auteur` = 3).
+
+::: {.sql-sandbox base="bibliotheque" check="UPDATE livres SET exemplaires = exemplaires + 2 WHERE id_auteur = 3;" verify="SELECT * FROM livres"}
+```sql
+
+```
+:::
+
+::: indice
+La nouvelle valeur dépend de l’ancienne : `SET exemplaires = exemplaires + …`.
+:::
+
+::: indice
+Seuls les livres de Camus sont concernés : la condition est `WHERE id_auteur = 3`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+UPDATE livres SET exemplaires = exemplaires + 2 WHERE id_auteur = 3;
+```
+:::
+:::
+
+### Exercice 4 · Une désinscription
+
+Nour Chevalier (identifiant 11) quitte la bibliothèque. Supprimez-la de la base.
+
+::: {.sql-sandbox base="bibliotheque" check="DELETE FROM adherents WHERE id_adherent = 11;" verify="SELECT * FROM adherents"}
+```sql
+
+```
+:::
+
+::: indice
+Supprimer une ligne : `DELETE FROM … WHERE …;`.
+:::
+
+::: indice
+Désignez l’adhérente par sa clé primaire : `id_adherent = 11`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+DELETE FROM adherents WHERE id_adherent = 11;
+```
+La suppression est acceptée car Nour Chevalier n'a jamais emprunté de livre : aucune ligne d'`emprunts` ne fait référence à elle.
+:::
+:::
+
+### Exercice 5 · Une suppression impossible
+
+Essayez de supprimer l'adhérente n° 1. Que se passe-t-il, et pourquoi ? Que faudrait-il faire, et quel inconvénient cela aurait-il ?
+
+::: {.sql-sandbox base="bibliotheque"}
+```sql
+DELETE FROM adherents WHERE id_adherent = 1;
+```
+:::
+
+::: indice
+Lisez le message d’erreur : il parle de clé étrangère. Quelle table fait référence aux adhérents ?
+:::
+
+::: indice
+Des lignes de `emprunts` contiennent `id_adherent = 1`. Que deviendraient-elles si l’adhérente disparaissait ? Et que perdrait-on en les supprimant d’abord ?
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+La requête est refusée : des lignes de `emprunts` ont `id_adherent = 1`, et la clé étrangère interdit qu'elles désignent un adhérent qui n'existe plus. Il faudrait d'abord supprimer ses emprunts (`DELETE FROM emprunts WHERE id_adherent = 1;`), ce qui effacerait aussi l'historique des prêts : en pratique, on préfère souvent garder l'adhérent et marquer son compte comme fermé.
+:::
+:::
+
+### Exercice 6 · Une nouvelle table
+
+Créez la table `reservations` avec, dans cet ordre : `id_reservation` (entier, clé primaire), `id_livre` (entier, clé étrangère vers `livres`), `id_adherent` (entier, clé étrangère vers `adherents`) et `date_reservation` (texte).
+
+::: {.sql-sandbox base="bibliotheque" check="CREATE TABLE reservations (id_reservation INTEGER PRIMARY KEY, id_livre INTEGER, id_adherent INTEGER, date_reservation TEXT, FOREIGN KEY (id_livre) REFERENCES livres(id_livre), FOREIGN KEY (id_adherent) REFERENCES adherents(id_adherent));" verify="SELECT c.name, c.type, c.pk, f.[table] FROM pragma_table_info('reservations') AS c LEFT JOIN pragma_foreign_key_list('reservations') AS f ON f.[from] = c.name ORDER BY c.cid"}
+```sql
+
+```
+:::
+
+::: indice
+Reprenez le modèle du cours : `CREATE TABLE nom (colonne TYPE, …);`, avec `INTEGER` ou `TEXT` comme types.
+:::
+
+::: indice
+Clé primaire : `id_reservation INTEGER PRIMARY KEY`. Puis une ligne `FOREIGN KEY (…) REFERENCES table(colonne)` pour chacune des deux clés étrangères.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+CREATE TABLE reservations (
+  id_reservation   INTEGER PRIMARY KEY,
+  id_livre         INTEGER,
+  id_adherent      INTEGER,
+  date_reservation TEXT,
+  FOREIGN KEY (id_livre)    REFERENCES livres(id_livre),
+  FOREIGN KEY (id_adherent) REFERENCES adherents(id_adherent)
+);
+```
+:::
+:::
+
+## Partie B · Résumer les données [non exigible]{.statut .nex}
+
+### Exercice 7 · Le fonds
+
+Le nombre total d'exemplaires possédés par la bibliothèque.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT SUM(exemplaires) FROM livres;"}
+```sql
+
+```
+:::
+
+::: indice
+On veut une seule valeur qui résume toute une colonne : c’est le rôle d’une fonction d’agrégation.
+:::
+
+::: indice
+`SUM(exemplaires)` additionne la colonne `exemplaires` de la table `livres`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT SUM(exemplaires) FROM livres;
+```
+:::
+:::
+
+### Exercice 8 · Prêts en cours
+
+Le nombre d'emprunts non rendus.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT COUNT(*) FROM emprunts WHERE rendu = 0;"}
+```sql
+
+```
+:::
+
+::: indice
+Pour compter des lignes : `COUNT(*)`. Le `WHERE` s’applique avant le comptage.
+:::
+
+::: indice
+Gardez seulement les emprunts où `rendu = 0`, puis comptez-les.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT COUNT(*) FROM emprunts WHERE rendu = 0;
+```
+Puisque `rendu` vaut 0 ou 1, `SELECT COUNT(*) - SUM(rendu) FROM emprunts` donne aussi la réponse.
+:::
+:::
+
+### Exercice 9 · Le premier Hugo
+
+L'année de parution du plus ancien livre de Victor Hugo présent dans la base.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT MIN(livres.annee_parution) FROM livres INNER JOIN auteurs ON livres.id_auteur = auteurs.id_auteur WHERE auteurs.nom = 'Hugo';"}
+```sql
+
+```
+:::
+
+::: indice
+« Le plus ancien » correspond à la plus petite année : `MIN(annee_parution)`. Mais le nom « Hugo » est dans une autre table…
+:::
+
+::: indice
+Joignez `livres` et `auteurs` sur `id_auteur`, gardez `auteurs.nom = 'Hugo'`, puis prenez le `MIN`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT MIN(livres.annee_parution)
+FROM livres
+INNER JOIN auteurs ON livres.id_auteur = auteurs.id_auteur
+WHERE auteurs.nom = 'Hugo';
+```
+:::
+:::
+
+### Exercice 10 · Jamais empruntés
+
+Les titres des livres qui n'ont jamais été empruntés.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT titre FROM livres EXCEPT SELECT livres.titre FROM livres INNER JOIN emprunts ON emprunts.id_livre = livres.id_livre;"}
+```sql
+
+```
+:::
+
+::: indice
+« Jamais empruntés » = tous les livres, sauf ceux qui apparaissent dans `emprunts`. Quel opérateur ensembliste traduit « sauf » ?
+:::
+
+::: indice
+Première requête : les titres de tous les livres. Seconde requête : les titres des livres joints à `emprunts`. Reliez-les par `EXCEPT` (même nombre de colonnes des deux côtés).
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+Tous les titres, privés des titres qui apparaissent dans au moins un emprunt :
+```sql
+SELECT titre FROM livres
+EXCEPT
+SELECT livres.titre
+FROM livres
+INNER JOIN emprunts ON emprunts.id_livre = livres.id_livre;
+```
+:::
+:::
+
+### Exercice 11 · Les livres de Massy
+
+Le nombre d'emprunts effectués par des adhérents habitant à Massy.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT COUNT(*) FROM emprunts INNER JOIN adherents ON emprunts.id_adherent = adherents.id_adherent WHERE adherents.ville = 'Massy';"}
+```sql
+
+```
+:::
+
+::: indice
+La ville est dans `adherents`, les emprunts dans `emprunts` : il faut une jointure avant de compter.
+:::
+
+::: indice
+`FROM emprunts INNER JOIN adherents ON …`, la condition `adherents.ville = 'Massy'`, et `COUNT(*)` dans le `SELECT`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT COUNT(*)
+FROM emprunts
+INNER JOIN adherents ON emprunts.id_adherent = adherents.id_adherent
+WHERE adherents.ville = 'Massy';
+```
+:::
+:::

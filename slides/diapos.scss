@@ -1,0 +1,24 @@
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+$encre:  #16283d;
+$accent: #1d5fa8;
+
+$font-family-sans-serif: "Atkinson Hyperlegible", system-ui, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+$presentation-font-size-root: 34px;
+$presentation-heading-font: "Atkinson Hyperlegible", system-ui, sans-serif;
+$presentation-heading-color: $encre;
+$presentation-heading-font-weight: 700;
+$presentation-h2-font-size: 1.5em;
+$link-color: $accent;
+$body-color: #1f2933;
+$code-block-font-size: 0.72em;
+
+/*-- scss:rules --*/
+.reveal .slides section h2 { padding-bottom: .2em; border-bottom: 3px solid $accent; }
+.reveal table { font-size: .72em; }
+.reveal .footer { font-size: .45em; color: #5b6672; }
+.reveal .slide-number { font-size: .5em; }
+.reveal section.title-slide h1 { font-size: 2em; color: $encre; }
+.reveal .callout { font-size: .8em; }

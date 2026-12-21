@@ -1,0 +1,52 @@
+---
+title: "Le programme officiel"
+toc: false
+body-classes: bandeau
+subtitle: "Ce qui est exigible au concours, et ce qui ne l'est pas"
+---
+
+Le SQL est le grand "nouveau" des programmes d'ECG et des sujets de concours. Pour faire simple, c'est l'outil qu'utilisent les administrations, les banques, les assurances ou la finance pour stocker et interroger de grands volumes de données, à travers un logiciel spécialisé (le **SGBD**) et un langage de requêtes (**SQL**). (C'est notamment très utile pour éviter d'avoir à chercher dans un tableur de plusieurs milliers de lignes.)
+
+## Notions et vocabulaire
+
+| Notion | Ce qu'il faut savoir | Sur le site |
+|:--|:--|:--|
+| Modèle relationnel | relation, attribut, domaine, clé primaire, clé étrangère, schéma relationnel | [Chapitre 1](cours/01-modele-relationnel.qmd) |
+| Vocabulaire des tables | table, champ, colonne, schéma de table, enregistrement (ligne), types de données | [Chapitre 1](cours/01-modele-relationnel.qmd) |
+| Domaines | traités de façon informelle : seulement les entiers (`INTEGER`) et le texte (`TEXT`) | [Chapitre 1](cours/01-modele-relationnel.qmd) |
+| Opérateurs | arithmétiques `+ - *` ; comparaison `= <> < <= > >=` ; logiques `AND OR NOT` | [Chapitre 2](cours/02-selection.qmd) |
+
+: {.programme}
+
+## Commandes
+
+| Commande | Statut | Sur le site |
+|:--|:--|:--|
+| `SELECT colonnes FROM table` | [exigible]{.statut .ex} | [Chapitre 2](cours/02-selection.qmd) |
+| `WHERE` | [exigible]{.statut .ex} | [Chapitre 2](cours/02-selection.qmd) |
+| `SELECT * FROM t1 INNER JOIN t2 ON …` (condition : conjonction d'égalités) | [exigible]{.statut .ex} | [Chapitre 3](cours/03-jointures.qmd) |
+| `CREATE TABLE` | [exigible]{.statut .ex} | [Chapitre 4](cours/04-creer-modifier.qmd) |
+| `INSERT INTO … VALUES` | [exigible]{.statut .ex} | [Chapitre 4](cours/04-creer-modifier.qmd) |
+| `UPDATE … SET … WHERE` | [exigible]{.statut .ex} | [Chapitre 4](cours/04-creer-modifier.qmd) |
+| `DELETE FROM … WHERE` | [exigible]{.statut .ex} | [Chapitre 4](cours/04-creer-modifier.qmd) |
+| `MIN`, `MAX`, `SUM`, `AVG`, `COUNT` | [non exigible]{.statut .nex} | [Chapitre 5](cours/05-agregats-ensembles.qmd) |
+| `DISTINCT`, `ORDER BY` | [non exigible]{.statut .nex} | [Chapitre 2](cours/02-selection.qmd) |
+| `UNION`, `INTERSECT`, `EXCEPT` | [non exigible]{.statut .nex} | [Chapitre 5](cours/05-agregats-ensembles.qmd) |
+| Projection, sélection, renommage, produit cartésien | [non exigible]{.statut .nex} | [Chapitre 6](cours/06-algebre-relationnelle.qmd) |
+| `GROUP BY`, sous-requêtes | [hors programme]{.statut .hors} | [Chapitre 5](cours/05-agregats-ensembles.qmd#pour-aller-plus-loin) |
+
+: {.programme}
+
+Le programme précise qu'**aucune autre jointure** que `INNER JOIN … ON` n'est au programme. (la jointure étant l'opération qui permet de fusionner plusieurs tables.)
+
+## Exigible, non exigible : ce que ça change
+
+- **Exigible** : vous devez savoir les écrire sans aide le jour du concours.
+- **Non exigible** : le programme autorise l'utilisation de ces commandes, elles seront d'ailleurs très probablement rappelées en annexe.
+- **Hors programme** : un sujet peut quand même proposer une commande en la définissant dans l'énoncé (par exemple `GROUP BY`). Il suffit alors de suivre la définition donnée.
+
+::: {.callout-note collapse="true"}
+## Source
+[Programmes de mathématiques appliquées -
+informatique](https://cache.media.education.gouv.fr/file/SPE1-MEN-MESRI-4-2-2021/64/0/spe776_annexe_1373640.pdf)
+:::

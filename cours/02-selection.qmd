@@ -1,0 +1,232 @@
+---
+title: "2. Interroger une table : SELECT et WHERE"
+subtitle: "Choisir des colonnes, filtrer des lignes, combiner des conditions"
+statut: "Exigible"
+---
+
+## La forme de base
+
+Une requête d'interrogation commence toujours par `SELECT` :
+
+```sql
+SELECT colonne1, colonne2, ...
+FROM nom_de_table
+WHERE condition;
+```
+
+- `SELECT` dit **quelles colonnes** on veut voir ;
+- `FROM` dit **dans quelle table** on cherche ;
+- `WHERE` (facultatif) dit **quelles lignes** on garde.
+
+Le résultat d'une requête est lui-même une table, qui n'est pas enregistrée dans la base.
+
+::: {.callout-note}
+## Petites règles d'écriture
+Les mots-clés (`SELECT`, `FROM`…) s'écrivent par convention en majuscules, mais SQL ne fait pas la différence. Les retours à la ligne sont libres. En revanche, le point-virgule termine la requête.
+:::
+
+## Choisir les colonnes
+
+`*` signifie « toutes les colonnes » :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+SELECT * FROM produits;
+```
+:::
+
+Pour n'afficher que certaines colonnes, on les énumère, séparées par des virgules, dans l'ordre souhaité :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+SELECT libelle, prix
+FROM produits;
+```
+:::
+
+### Colonnes calculées
+
+On peut calculer à partir des colonnes avec `+`, `-` et `*`. Ici, la valeur du stock de chaque produit :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+SELECT libelle, prix * stock AS valeur_stock
+FROM produits;
+```
+:::
+
+`AS` **renomme** la colonne calculée. Le renommage n'est pas exigible, mais il rend le résultat lisible.
+
+## Filtrer les lignes avec WHERE
+
+`WHERE` garde seulement les lignes qui vérifient une condition. Les opérateurs de comparaison sont :
+
+| Opérateur | Sens |
+|:--:|:--|
+| `=` | égal à |
+| `<>` | différent de |
+| `<`, `<=` | strictement inférieur, inférieur ou égal |
+| `>`, `>=` | strictement supérieur, supérieur ou égal |
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- On veut, par exemple, les produits à moins de 30 euros
+SELECT libelle, prix
+FROM produits
+WHERE prix < 30;
+```
+:::
+
+### Comparer du texte
+
+Une chaîne de caractères s'écrit **entre apostrophes** : `'Paris'`. Sans apostrophes, SQL croit que `Paris` est un nom de colonne et renvoie une erreur. La comparaison respecte majuscules et accents : `'paris'` est différent de `'Paris'`.
+
+::: {.sql-sandbox base="boutique"}
+```sql
+SELECT prenom, nom
+FROM clients
+WHERE ville = 'Paris';
+```
+:::
+
+Pour écrire une apostrophe **dans** un texte, on la double : `'L''Étranger'`.
+
+### Comparer des dates
+
+Les dates sont stockées comme du texte au format `'AAAA-MM-JJ'`. Ce format a une propriété précieuse : l'ordre alphabétique coïncide avec l'ordre chronologique. On peut donc écrire :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Les commandes passées en 2026
+SELECT *
+FROM commandes
+WHERE date_commande >= '2026-01-01';
+```
+:::
+
+## Combiner des conditions : AND, OR, NOT
+
+- `c1 AND c2` : les deux conditions sont vraies ;
+- `c1 OR c2` : au moins l'une des deux est vraie ;
+- `NOT c` : la condition `c` est fausse.
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Les produits informatiques à moins de 50 euros
+SELECT libelle, prix
+FROM produits
+WHERE categorie = 'Informatique' AND prix < 50;
+```
+:::
+
+::: {.callout-warning}
+## Attention aux priorités
+`AND` est prioritaire sur `OR`, comme la multiplication sur l'addition. La condition
+
+`WHERE ville = 'Paris' OR ville = 'Lyon' AND annee_naissance > 2002`
+
+se lit `ville = 'Paris' OR (ville = 'Lyon' AND annee_naissance > 2002)`. En cas de doute, **mettez des parenthèses** :
+
+`WHERE (ville = 'Paris' OR ville = 'Lyon') AND annee_naissance > 2002`
+:::
+
+Testez les deux versions : elles ne donnent pas le même résultat.
+
+::: {.sql-sandbox base="boutique"}
+```sql
+SELECT prenom, nom, ville, annee_naissance
+FROM clients
+WHERE (ville = 'Paris' OR ville = 'Lyon') AND annee_naissance > 2002;
+```
+:::
+
+## Supprimer les doublons : DISTINCT [non exigible]{.statut .nex}
+
+Quelles sont les villes des clients ? `SELECT ville FROM clients` renvoie une ligne par client, donc des villes répétées. `DISTINCT` ne garde qu'un exemplaire de chaque ligne du résultat :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+SELECT DISTINCT ville
+FROM clients;
+```
+:::
+
+## Trier : ORDER BY [non exigible]{.statut .nex}
+
+`ORDER BY` trie le résultat, par ordre croissant (`ASC`, par défaut) ou décroissant (`DESC`). Il se place **à la fin** de la requête.
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Les produits, du plus cher au moins cher
+SELECT libelle, prix
+FROM produits
+ORDER BY prix DESC;
+```
+:::
+
+On peut trier selon plusieurs critères : `ORDER BY ville, nom` trie par ville, puis par nom au sein d'une même ville.
+
+## Exercices
+
+Écrivez chaque requête dans le cadre, puis cliquez sur *Vérifier*.
+
+**Exercice 1.** Les libellés et les prix des produits de la catégorie `'Papeterie'`.
+
+::: {.sql-sandbox base="boutique" check="SELECT libelle, prix FROM produits WHERE categorie = 'Papeterie';"}
+```sql
+
+```
+:::
+
+**Exercice 2.** Les libellés des produits en rupture de stock (stock nul).
+
+::: {.sql-sandbox base="boutique" check="SELECT libelle FROM produits WHERE stock = 0;"}
+```sql
+
+```
+:::
+
+**Exercice 3.** Le nom, le prénom et la ville des clients nés en 2003 ou après, qui n'habitent pas à Paris.
+
+::: {.sql-sandbox base="boutique" check="SELECT nom, prenom, ville FROM clients WHERE annee_naissance >= 2003 AND ville <> 'Paris';"}
+```sql
+
+```
+:::
+
+**Exercice 4.** Les identifiants des commandes passées au mois d'octobre 2025.
+
+::: {.sql-sandbox base="boutique" check="SELECT id_commande FROM commandes WHERE date_commande >= '2025-10-01' AND date_commande <= '2025-10-31';"}
+```sql
+
+```
+:::
+
+**Exercice 5.** Le libellé et le prix TTC (prix × 120 / 100, en gardant le calcul entier) des produits audio, du moins cher au plus cher.
+
+::: {.sql-sandbox base="boutique" check="SELECT libelle, prix * 120 / 100 FROM produits WHERE categorie = 'Audio' ORDER BY prix;"}
+```sql
+
+```
+:::
+
+::: {.callout-tip collapse="true"}
+## Corrigés
+```sql
+-- Exercice 1
+SELECT libelle, prix FROM produits WHERE categorie = 'Papeterie';
+-- Exercice 2
+SELECT libelle FROM produits WHERE stock = 0;
+-- Exercice 3
+SELECT nom, prenom, ville FROM clients
+WHERE annee_naissance >= 2003 AND ville <> 'Paris';
+-- Exercice 4 (on peut aussi écrire date_commande < '2025-11-01')
+SELECT id_commande FROM commandes
+WHERE date_commande >= '2025-10-01' AND date_commande <= '2025-10-31';
+-- Exercice 5
+SELECT libelle, prix * 120 / 100 FROM produits
+WHERE categorie = 'Audio'
+ORDER BY prix;
+```
+Remarque sur l'exercice 5 : en SQLite, la division de deux entiers est une division entière (`79 * 120 / 100` donne `94`).
+:::

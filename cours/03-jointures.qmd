@@ -1,0 +1,171 @@
+---
+title: "3. Croiser des tables : les jointures"
+subtitle: "INNER JOIN … ON : la commande qui relie les tables entre elles"
+statut: "Exigible"
+---
+
+## Le problème
+
+Qui a passé la commande n° 2 ? La table `commandes` ne contient que l'identifiant du client (4) ; son nom est dans la table `clients`. Pour répondre, il faut imaginer que l'on met **côte à côte** les lignes des deux tables qui se correspondent : c'est une **jointure**.
+
+## INNER JOIN … ON
+
+```sql
+SELECT *
+FROM table1
+INNER JOIN table2 ON table1.cle_etrangere = table2.cle_primaire;
+```
+
+Pour chaque ligne de `table1`, le SGBD cherche les lignes de `table2` qui vérifient la condition après `ON`, et les accole. Les lignes sans correspondance disparaissent du résultat.
+
+::: {.sql-sandbox base="boutique"}
+```sql
+SELECT *
+FROM commandes
+INNER JOIN clients ON commandes.id_client = clients.id_client;
+```
+:::
+
+Le résultat a les colonnes des deux tables : `id_commande`, `id_client`, `date_commande`, puis `id_client` (une seconde fois), `nom`, `prenom`… Chaque commande est complétée par la fiche de son client.
+
+::: {.callout-important}
+## La condition suit la flèche du schéma
+Dans presque toutes les jointures, la condition `ON` égale une **clé étrangère** et la **clé primaire** qu'elle référence. Regardez le schéma (bouton *Tables*) : la jointure suit une flèche.
+:::
+
+## Préciser la table : table.colonne
+
+Quand deux tables ont une colonne de même nom (ici `id_client`), il faut écrire `table.colonne` pour lever l'ambiguïté. Sinon, SQLite renvoie l'erreur *ambiguous column name*. Pour les colonnes qui n'existent que dans une table, le préfixe est facultatif, mais il ne coûte rien et clarifie la lecture.
+
+On peut ensuite filtrer et choisir les colonnes comme d'habitude :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Qui a passé la commande n° 2, et quand ?
+SELECT clients.prenom, clients.nom, commandes.date_commande
+FROM commandes
+INNER JOIN clients ON commandes.id_client = clients.id_client
+WHERE commandes.id_commande = 2;
+```
+:::
+
+### Alias de tables
+
+Pour alléger l'écriture, on peut donner un nom court à chaque table dans le `FROM` (c'est un renommage, non exigible) :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+SELECT c.prenom, c.nom, co.date_commande
+FROM commandes AS co
+INNER JOIN clients AS c ON co.id_client = c.id_client
+WHERE co.id_commande = 2;
+```
+:::
+
+## Joindre plus de deux tables
+
+On enchaîne les `INNER JOIN`, chacun avec sa condition. Pour connaître les produits achetés par chaque client, on suit le chemin `clients` → `commandes` → `lignes` → `produits` :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+SELECT clients.nom, commandes.date_commande, produits.libelle, lignes.quantite
+FROM clients
+INNER JOIN commandes ON commandes.id_client = clients.id_client
+INNER JOIN lignes    ON lignes.id_commande = commandes.id_commande
+INNER JOIN produits  ON produits.id_produit = lignes.id_produit
+WHERE clients.ville = 'Lyon';
+```
+:::
+
+### Condition à plusieurs égalités
+
+Le programme autorise une condition `ON` qui est une **conjonction d'égalités**, utile quand une clé est formée de plusieurs attributs :
+
+```sql
+SELECT *
+FROM t1
+INNER JOIN t2 ON t1.a = t2.a AND t1.b = t2.b;
+```
+
+Aucune autre forme de jointure n'est au programme.
+
+## La méthode, en quatre questions
+
+1. **Quelles informations** veut-on afficher, et quelles conditions impose-t-on ? Dans quelles tables sont-elles ?
+2. **Quel chemin** de clés relie ces tables dans le schéma ? Les tables intermédiaires du chemin doivent figurer dans la jointure, même si on n'affiche rien d'elles.
+3. Écrire le `FROM … INNER JOIN … ON …` en suivant ce chemin.
+4. Ajouter le `WHERE`, puis choisir les colonnes du `SELECT`.
+
+::: {.callout-warning}
+## Les erreurs classiques
+- **Oublier le `ON`** : SQLite accepte `FROM a INNER JOIN b` sans condition et renvoie alors toutes les combinaisons de lignes (le *produit cartésien*). Avec 20 commandes et 12 clients, on obtient 240 lignes au lieu de 20.
+- **Relier les mauvaises colonnes** : `ON commandes.id_commande = clients.id_client` ne veut rien dire, même si SQL l'exécute sans broncher.
+- **Oublier une table intermédiaire** : on ne peut pas joindre directement `clients` et `produits`, car aucune clé ne les relie.
+:::
+
+## Exercices
+
+**Exercice 1.** Les dates des commandes passées par Hugo Bernard.
+
+::: {.sql-sandbox base="boutique" check="SELECT commandes.date_commande FROM commandes INNER JOIN clients ON commandes.id_client = clients.id_client WHERE clients.nom = 'Bernard' AND clients.prenom = 'Hugo';"}
+```sql
+
+```
+:::
+
+**Exercice 2.** Le libellé et la quantité de chaque produit de la commande n° 1.
+
+::: {.sql-sandbox base="boutique" check="SELECT produits.libelle, lignes.quantite FROM lignes INNER JOIN produits ON lignes.id_produit = produits.id_produit WHERE lignes.id_commande = 1;"}
+```sql
+
+```
+:::
+
+**Exercice 3.** Le nom et le prénom des clients qui ont acheté un « Casque audio ».
+
+::: {.sql-sandbox base="boutique" check="SELECT clients.nom, clients.prenom FROM clients INNER JOIN commandes ON commandes.id_client = clients.id_client INNER JOIN lignes ON lignes.id_commande = commandes.id_commande INNER JOIN produits ON produits.id_produit = lignes.id_produit WHERE produits.libelle = 'Casque audio';"}
+```sql
+
+```
+:::
+
+**Exercice 4.** Pour chaque article commandé par un client lyonnais : le nom du client, le libellé du produit et le montant de la ligne (prix × quantité).
+
+::: {.sql-sandbox base="boutique" check="SELECT clients.nom, produits.libelle, produits.prix * lignes.quantite FROM clients INNER JOIN commandes ON commandes.id_client = clients.id_client INNER JOIN lignes ON lignes.id_commande = commandes.id_commande INNER JOIN produits ON produits.id_produit = lignes.id_produit WHERE clients.ville = 'Lyon';"}
+```sql
+
+```
+:::
+
+::: {.callout-tip collapse="true"}
+## Corrigés
+```sql
+-- Exercice 1
+SELECT commandes.date_commande
+FROM commandes
+INNER JOIN clients ON commandes.id_client = clients.id_client
+WHERE clients.nom = 'Bernard' AND clients.prenom = 'Hugo';
+
+-- Exercice 2 : inutile de passer par commandes, id_commande est déjà dans lignes
+SELECT produits.libelle, lignes.quantite
+FROM lignes
+INNER JOIN produits ON lignes.id_produit = produits.id_produit
+WHERE lignes.id_commande = 1;
+
+-- Exercice 3 : quatre tables, en suivant les clés
+SELECT clients.nom, clients.prenom
+FROM clients
+INNER JOIN commandes ON commandes.id_client = clients.id_client
+INNER JOIN lignes    ON lignes.id_commande = commandes.id_commande
+INNER JOIN produits  ON produits.id_produit = lignes.id_produit
+WHERE produits.libelle = 'Casque audio';
+
+-- Exercice 4
+SELECT clients.nom, produits.libelle, produits.prix * lignes.quantite
+FROM clients
+INNER JOIN commandes ON commandes.id_client = clients.id_client
+INNER JOIN lignes    ON lignes.id_commande = commandes.id_commande
+INNER JOIN produits  ON produits.id_produit = lignes.id_produit
+WHERE clients.ville = 'Lyon';
+```
+:::

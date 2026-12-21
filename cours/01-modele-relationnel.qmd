@@ -1,0 +1,141 @@
+---
+title: "1. Bases de données et modèle relationnel"
+subtitle: "Tables, attributs, clés"
+statut: "Exigible"
+---
+
+## Pourquoi une base de données ?
+
+Pour proposer des points de fidélités, une boutique doit retenir ses clients, ses produits et chaque commande passée. Pour faire ça, on pourrait tout ranger dans un seul grand tableur, mais on recopierait l'adresse d'un client à chacune de ses commandes : c'est lourd, et la moindre faute de frappe crée des incohérences.
+
+C'est tout l'intérêt d'une **base de données relationnelle**. Elle range plutôt l'information dans **plusieurs tableaux reliés entre eux**. Le logiciel qui la gère s'appelle un **SGBD** (système de gestion de bases de données) : il stocke les données, vérifie qu'elles restent cohérentes, et répond aux questions qu'on lui pose dans un langage dédié, **SQL** (*Structured Query Language*).
+
+## Le vocabulaire
+
+Voici la table `clients` de la base d'exemple `boutique` (ses quatre premières lignes) :
+
+| id_client | nom | prenom | ville | annee_naissance |
+|--:|:--|:--|:--|--:|
+| 1 | Martin | Léa | Paris | 2004 |
+| 2 | Bernard | Hugo | Lyon | 2003 |
+| 3 | Dubois | Chloé | Lille | 2005 |
+| 4 | Thomas | Nathan | Paris | 1998 |
+
+| Terme | Signification | Dans l'exemple |
+|:--|:--|:--|
+| **Table** (ou **relation**) | un tableau de données portant sur un même sujet | `clients` |
+| **Attribut** (ou **champ**, **colonne**) | une caractéristique, avec un nom | `ville` |
+| **Enregistrement** (ou **ligne**) | une entrée de la table, décrite par une valeur de chaque attribut | Léa Martin, de Paris, née en 2004 |
+| **Domaine** (ou **type**) | l'ensemble des valeurs permises pour un attribut | `INTEGER` pour `annee_naissance`, `TEXT` pour `ville` |
+| **Schéma de la table** | son nom et la liste de ses attributs avec leurs domaines | `clients(id_client, nom, prenom, ville, annee_naissance)` |
+
+Au programme d'ECG, seuls deux domaines sont utilisés : les **entiers** (`INTEGER`) et les **chaînes de caractères** (`TEXT`). Les autres seront donnés en Annexe. 
+
+::: {.callout-note}
+## Une table n'a pas d'ordre
+Les lignes d'une table ne sont pas rangées dans un ordre particulier, et deux lignes ne peuvent pas être identiques. Mathématiquement, une relation est un **ensemble** de n-uplets.
+:::
+
+## Clé primaire
+
+Deux clients peuvent avoir le même nom, habiter la même ville, être nés la même année. Pour les distinguer sans ambiguïté, chaque table possède une **clé primaire** : un attribut (ou un groupe d'attributs) dont la valeur **identifie chaque ligne de façon unique**.
+
+Dans `clients`, la clé primaire est `id_client` : deux lignes ne peuvent jamais avoir le même `id_client`. Dans les schémas, on **souligne** la clé primaire :
+
+> clients(<u>id_client</u>, nom, prenom, ville, annee_naissance)
+
+Le SGBD refuse toute insertion qui créerait un doublon de clé primaire.
+
+## Clé étrangère
+
+La table `commandes` enregistre qui a commandé et quand :
+
+| id_commande | id_client | date_commande |
+|--:|--:|:--|
+| 1 | 1 | 2025-09-02 |
+| 2 | 4 | 2025-09-05 |
+| 3 | 2 | 2025-09-12 |
+
+Plutôt que de recopier le nom du client, on écrit seulement son identifiant. L'attribut `id_client` de `commandes` est une **clé étrangère** : ses valeurs **font référence à la clé primaire d'une autre table**, ici `clients`. La commande n° 2 a été passée par le client n° 4, c'est-à-dire Nathan Thomas.
+
+Le SGBD vérifie qu'une clé étrangère désigne toujours une ligne qui existe : impossible d'enregistrer une commande pour un client n° 99 qui n'existe pas. On note souvent les clés étrangères avec un `#` :
+
+> commandes(<u>id_commande</u>, #id_client, date_commande)
+
+## Le schéma relationnel
+
+Le **schéma relationnel** d'une base, c'est la liste des schémas de toutes ses tables, avec leurs clés. Celui de la base `boutique` :
+
+> clients(<u>id_client</u>, nom, prenom, ville, annee_naissance) \
+> produits(<u>id_produit</u>, libelle, categorie, prix, stock) \
+> commandes(<u>id_commande</u>, #id_client, date_commande) \
+> lignes(<u>#id_commande, #id_produit</u>, quantite)
+
+```{mermaid}
+%%| fig-cap: "Schéma de la base boutique : chaque flèche va d'une clé étrangère vers la clé primaire qu'elle référence."
+erDiagram
+  clients ||--o{ commandes : "passe"
+  commandes ||--|{ lignes : "contient"
+  produits ||--o{ lignes : "figure dans"
+  clients {
+    INTEGER id_client PK
+    TEXT nom
+    TEXT prenom
+    TEXT ville
+    INTEGER annee_naissance
+  }
+  commandes {
+    INTEGER id_commande PK
+    INTEGER id_client FK
+    TEXT date_commande
+  }
+  lignes {
+    INTEGER id_commande PK, FK
+    INTEGER id_produit PK, FK
+    INTEGER quantite
+  }
+  produits {
+    INTEGER id_produit PK
+    TEXT libelle
+    TEXT categorie
+    INTEGER prix
+    INTEGER stock
+  }
+```
+
+La table `lignes` mérite qu'on s'y arrête : une commande peut contenir plusieurs produits, et un produit apparaît dans plusieurs commandes. Chaque ligne de `lignes` dit « dans la commande *c*, il y a *q* exemplaires du produit *p* ». Sa clé primaire est le **couple** (`id_commande`, `id_produit`) : un même produit n'apparaît qu'une fois par commande, mais chacun des deux attributs, pris seul, peut se répéter.
+
+
+## Exercices
+
+**Exercice 1.** Dans la table `produits`, quel attribut est la clé primaire ? Pourquoi `libelle` ferait-il une moins bonne clé primaire ?
+
+::: {.callout-tip collapse="true"}
+## Réponse
+La clé primaire est `id_produit`. Le libellé pourrait changer (on renomme un produit) ou être partagé par deux produits différents (deux « Sac à dos » de tailles différentes) : il n'identifie pas les lignes de façon sûre et durable.
+:::
+
+**Exercice 2.** Quelles sont les clés étrangères de la table `lignes`, et vers quelles tables pointent-elles ?
+
+::: {.callout-tip collapse="true"}
+## Réponse
+`id_commande` fait référence à `commandes(id_commande)` et `id_produit` à `produits(id_produit)`. Ici, les deux clés étrangères forment ensemble la clé primaire de `lignes`.
+:::
+
+**Exercice 3.** Une association veut gérer ses adhérents et les activités auxquelles ils s'inscrivent (un adhérent peut suivre plusieurs activités, une activité accueille plusieurs adhérents). Propose un schéma relationnel en trois tables, avec clés primaires et étrangères.
+
+::: {.callout-tip collapse="true"}
+## Une solution
+> adherents(<u>id_adherent</u>, nom, prenom, telephone) \
+> activites(<u>id_activite</u>, intitule, jour, tarif) \
+> inscriptions(<u>#id_adherent, #id_activite</u>, annee)
+
+C'est le même principe que `lignes` dans la base `boutique` : une table d'association dont la clé primaire est formée des deux clés étrangères.
+:::
+
+**Exercice 4.** Pourquoi stocke-t-on `id_client` dans `commandes`, plutôt que le nom et la ville du client ?
+
+::: {.callout-tip collapse="true"}
+## Réponse
+Pour ne stocker chaque information qu'**une seule fois**. Si Léa Martin déménage, on modifie une seule ligne de `clients`, et toutes ses commandes restent à jour automatiquement. Recopier la ville dans chaque commande créerait des doublons, puis des incohérences dès qu'une copie ne serait pas modifiée.
+:::

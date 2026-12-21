@@ -1,0 +1,104 @@
+---
+title: "ECRICOME 2026"
+subtitle: "Exercice 1, question 10 · comptage, jointure, moyennes par groupe"
+toc-title: "Questions"
+---
+
+::: mode-emploi
+Répondez d'abord **sur papier**, puis testez votre requête. L'énoncé est reformulé et limité au SQL ; les données des tables sont inventées pour l'entraînement.
+:::
+
+## Les tables
+
+- `adherent` : une ligne par assuré, avec son numéro `assure` et les codes `id_2025` et `id_2026` des compagnies d'assurances choisies en 2025 et en 2026 ;
+- `compagnie` : le code `id` et le nom `nom` de chaque compagnie ;
+- `avis` : les avis déposés en ligne, avec `id`, `usr`, `compagnie`, `note` et `commentaire`.
+
+## Question 10 a
+
+Combien d'assurés ont gardé la même compagnie en 2025 et en 2026 ? Écrire la requête qui affiche ce nombre.
+
+::: {.sql-sandbox base="compagnies" check="SELECT COUNT(*) FROM adherent WHERE id_2025 = id_2026;"}
+```sql
+
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT COUNT(*)
+FROM adherent
+WHERE id_2025 = id_2026;
+```
+On compare deux colonnes de la même ligne : aucune jointure n'est nécessaire.
+:::
+:::
+
+## Question 10 b
+
+Que renvoie la requête suivante ? Répondre avant de l'exécuter.
+
+::: {.sql-sandbox base="compagnies"}
+```sql
+SELECT assure, nom
+FROM adherent
+INNER JOIN compagnie ON adherent.id_2026 = compagnie.id;
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+Elle affiche, pour chaque assuré, son numéro et le **nom** de la compagnie qu'il a choisie **en 2026**. La jointure remplace le code `id_2026` par le nom correspondant dans `compagnie`.
+:::
+:::
+
+## Question 10 c
+
+Afficher, pour chaque compagnie évaluée dans `avis`, son nom et la moyenne de ses notes, cette moyenne étant nommée `note`. (`GROUP BY` est hors programme : il est rappelé en annexe du sujet.)
+
+::: {.sql-sandbox base="compagnies" check="SELECT compagnie, AVG(note) AS note FROM avis GROUP BY compagnie;"}
+```sql
+
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT compagnie, AVG(note) AS note
+FROM avis
+GROUP BY compagnie;
+```
+`GROUP BY compagnie` forme un paquet de lignes par compagnie ; `AVG` calcule la moyenne de chaque paquet.
+:::
+:::
+
+## Question 10 d
+
+Le résultat précédent est enregistré dans une table `moyenne(compagnie, note)`. Afficher les compagnies de la mieux notée à la moins bien notée.
+
+::: {.sql-sandbox base="compagnies" check="SELECT * FROM moyenne ORDER BY note DESC;"}
+```sql
+
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT *
+FROM moyenne
+ORDER BY note DESC;
+```
+Sans `DESC`, le tri serait croissant.
+:::
+:::
+
+::: sujet-officiel
+[Ouvrir le sujet officiel](https://www.ecricome.org/wp-content/uploads/2026/04/01-MATH-APPLIQUE%CC%81ES-2026.pdf){.bouton .plein} [ECRICOME 2026, mathématiques appliquées, en PDF]{.d} [Toutes les annales](../annales.qmd)
+:::

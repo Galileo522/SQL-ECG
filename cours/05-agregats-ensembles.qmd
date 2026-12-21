@@ -1,0 +1,187 @@
+---
+title: "5. Agrégats et opérations ensemblistes"
+subtitle: "COUNT, SUM, AVG, MIN, MAX · UNION, INTERSECT, EXCEPT · et un peu plus loin"
+statut: "Facultatif"
+---
+
+::: {.callout-note}
+## Statut
+Tout ce chapitre est **non exigible** : un sujet qui s'en sert le rappelle en principe dans l'énoncé. Ces commandes reviennent pourtant très souvent, et elles rendent les requêtes bien plus utiles. La dernière partie (`GROUP BY`, sous-requêtes) est **hors programme**.
+:::
+
+## Fonctions d'agrégation
+
+Une fonction d'agrégation **résume toute une colonne en une seule valeur** :
+
+| Fonction | Résultat |
+|:--|:--|
+| `COUNT(*)` | le nombre de lignes |
+| `SUM(colonne)` | la somme des valeurs |
+| `AVG(colonne)` | la moyenne des valeurs |
+| `MIN(colonne)`, `MAX(colonne)` | la plus petite, la plus grande valeur |
+
+::: {.sql-sandbox base="boutique"}
+```sql
+SELECT COUNT(*), MIN(prix), MAX(prix), AVG(prix)
+FROM produits;
+```
+:::
+
+Le `WHERE` s'applique **avant** l'agrégation : on résume seulement les lignes retenues.
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Nombre de clients parisiens
+SELECT COUNT(*) AS nb_parisiens
+FROM clients
+WHERE ville = 'Paris';
+```
+:::
+
+On peut agréger le résultat d'une jointure, ou une expression calculée :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Montant total de la commande n° 1
+SELECT SUM(produits.prix * lignes.quantite) AS montant
+FROM lignes
+INNER JOIN produits ON produits.id_produit = lignes.id_produit
+WHERE lignes.id_commande = 1;
+```
+:::
+
+`COUNT(DISTINCT colonne)` compte les valeurs **différentes** : `SELECT COUNT(DISTINCT ville) FROM clients` donne le nombre de villes distinctes.
+
+::: {.callout-warning}
+## Deux pièges
+- Une fonction d'agrégation ne peut pas figurer dans un `WHERE` : `WHERE prix = MAX(prix)` est refusé.
+- Ne mélangez pas une colonne ordinaire et un agrégat dans le `SELECT` (`SELECT libelle, MAX(prix) …`) : la norme SQL l'interdit, et SQLite, qui l'accepte, renvoie une ligne choisie selon ses propres règles. Pour trouver le produit le plus cher, triez avec `ORDER BY prix DESC` et lisez la première ligne, ou utilisez une sous-requête (voir plus bas).
+:::
+
+## Opérations ensemblistes
+
+Le résultat d'une requête est un ensemble de lignes. On peut combiner les résultats de **deux requêtes qui ont le même nombre de colonnes** (de types compatibles) :
+
+| Opérateur | Résultat | En maths |
+|:--|:--|:--:|
+| `R1 UNION R2` | les lignes de R1 ou de R2 | $R_1 \cup R_2$ |
+| `R1 INTERSECT R2` | les lignes à la fois dans R1 et dans R2 | $R_1 \cap R_2$ |
+| `R1 EXCEPT R2` | les lignes de R1 qui ne sont pas dans R2 | $R_1 \setminus R_2$ |
+
+Comme des ensembles, ces résultats ne contiennent pas de doublons.
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Les clients qui n'ont jamais commandé
+SELECT id_client FROM clients
+EXCEPT
+SELECT id_client FROM commandes;
+```
+:::
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Les clients qui ont commandé en 2025 ET en 2026
+SELECT id_client FROM commandes WHERE date_commande < '2026-01-01'
+INTERSECT
+SELECT id_client FROM commandes WHERE date_commande >= '2026-01-01';
+```
+:::
+
+::: {.callout-tip}
+## Avec une jointure, sans opération ensembliste
+Une intersection sur une même table s'écrit souvent plus simplement avec `AND`. Mais attention : « les clients qui ont commandé en 2025 et en 2026 » ne s'écrit **pas** `WHERE date_commande < '2026-01-01' AND date_commande >= '2026-01-01'`, qui ne renvoie rien (aucune commande n'a deux dates). La condition porte sur deux lignes différentes : `INTERSECT` est alors l'outil naturel.
+:::
+
+## Exercices
+
+**Exercice 1.** Le nombre de commandes passées en 2025.
+
+::: {.sql-sandbox base="boutique" check="SELECT COUNT(*) FROM commandes WHERE date_commande >= '2025-01-01' AND date_commande < '2026-01-01';"}
+```sql
+
+```
+:::
+
+**Exercice 2.** Le prix moyen des produits de la catégorie « Informatique ».
+
+::: {.sql-sandbox base="boutique" check="SELECT AVG(prix) FROM produits WHERE categorie = 'Informatique';"}
+```sql
+
+```
+:::
+
+**Exercice 3.** Le nombre total de cahiers grands carreaux vendus (somme des quantités).
+
+::: {.sql-sandbox base="boutique" check="SELECT SUM(lignes.quantite) FROM lignes INNER JOIN produits ON produits.id_produit = lignes.id_produit WHERE produits.libelle = 'Cahier grands carreaux';"}
+```sql
+
+```
+:::
+
+**Exercice 4.** Les identifiants des produits qui n'ont jamais été commandés par un client parisien.
+
+::: {.sql-sandbox base="boutique" check="SELECT id_produit FROM produits EXCEPT SELECT lignes.id_produit FROM lignes INNER JOIN commandes ON commandes.id_commande = lignes.id_commande INNER JOIN clients ON clients.id_client = commandes.id_client WHERE clients.ville = 'Paris';"}
+```sql
+
+```
+:::
+
+::: {.callout-tip collapse="true"}
+## Corrigés
+```sql
+-- Exercice 1
+SELECT COUNT(*) FROM commandes
+WHERE date_commande >= '2025-01-01' AND date_commande < '2026-01-01';
+
+-- Exercice 2
+SELECT AVG(prix) FROM produits WHERE categorie = 'Informatique';
+
+-- Exercice 3
+SELECT SUM(lignes.quantite)
+FROM lignes
+INNER JOIN produits ON produits.id_produit = lignes.id_produit
+WHERE produits.libelle = 'Cahier grands carreaux';
+
+-- Exercice 4 : tous les produits, privés de ceux achetés par des Parisiens
+SELECT id_produit FROM produits
+EXCEPT
+SELECT lignes.id_produit
+FROM lignes
+INNER JOIN commandes ON commandes.id_commande = lignes.id_commande
+INNER JOIN clients   ON clients.id_client = commandes.id_client
+WHERE clients.ville = 'Paris';
+```
+:::
+
+## Pour aller plus loin {#pour-aller-plus-loin}
+
+Ces deux outils sont **hors programme**. Un sujet peut les introduire en les définissant dans l'énoncé : savoir les lire vous fera gagner du temps.
+
+### Regrouper : GROUP BY [hors programme]{.statut .hors}
+
+`GROUP BY` découpe les lignes en groupes (une valeur de la colonne = un groupe) et calcule l'agrégat **dans chaque groupe** :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Nombre de produits et prix moyen par catégorie
+SELECT categorie, COUNT(*) AS nb_produits, AVG(prix) AS prix_moyen
+FROM produits
+GROUP BY categorie;
+```
+:::
+
+`HAVING` filtre ensuite les groupes, comme `WHERE` filtre les lignes : ajoutez `HAVING COUNT(*) >= 3` à la requête ci-dessus.
+
+### Sous-requêtes [hors programme]{.statut .hors}
+
+Une requête qui renvoie une seule valeur peut servir **à l'intérieur** d'une autre :
+
+::: {.sql-sandbox base="boutique"}
+```sql
+-- Le ou les produits les plus chers
+SELECT libelle, prix
+FROM produits
+WHERE prix = (SELECT MAX(prix) FROM produits);
+```
+:::

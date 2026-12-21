@@ -1,0 +1,13 @@
+<script>
+/* Charge l'agenda seulement sur les pages qui l'affichent. */
+(function () {
+  if (!document.querySelector('#calendrier, .prochaines-dates')) return;
+  var meta = document.querySelector('meta[name="quarto:offset"]');
+  var dir = (meta ? meta.getAttribute('content') : './') + 'assets/';
+  ['agenda.js', 'calendrier.js'].forEach(function (f) {
+    var s = document.createElement('script');
+    s.src = dir + f; s.async = false;
+    document.body.appendChild(s);
+  });
+})();
+</script>

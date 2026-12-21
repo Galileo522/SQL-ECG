@@ -1,0 +1,8 @@
+---
+title: "Page introuvable"
+toc: false
+---
+
+La page demandée n'existe pas, ou elle a été déplacée.
+
+Retourner à l'[accueil](index.qmd), ou utiliser la recherche en haut du menu.

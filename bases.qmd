@@ -1,0 +1,71 @@
+---
+title: "Bases d'exemple"
+subtitle: "Les trois bases utilisées dans le cours et les TD"
+toc: false
+body-classes: bandeau
+---
+
+Toutes les données sont des exemples.
+
+## boutique {#boutique}
+
+Une boutique en ligne : 12 clients, 12 produits, 20 commandes. Utilisée dans les chapitres du cours.
+
+[Script SQL](bases/boutique.sql){download="boutique.sql"} · [Fichier SQLite](bases/boutique.db){download="boutique.db"}
+
+> clients(<u>id_client</u>, nom, prenom, ville, annee_naissance) \
+> produits(<u>id_produit</u>, libelle, categorie, prix, stock) \
+> commandes(<u>id_commande</u>, #id_client, date_commande) \
+> lignes(<u>#id_commande, #id_produit</u>, quantite)
+
+```{mermaid}
+erDiagram
+  clients ||--o{ commandes : "passe"
+  commandes ||--|{ lignes : "contient"
+  produits ||--o{ lignes : "figure dans"
+```
+
+## bibliotheque {#bibliotheque}
+
+Une bibliothèque municipale : 8 auteurs, 14 livres, 11 adhérents, 24 emprunts. Utilisée dans les TD 1 à 3.
+
+[Script SQL](bases/bibliotheque.sql){download="bibliotheque.sql"} · [Fichier SQLite](bases/bibliotheque.db){download="bibliotheque.db"}
+
+> auteurs(<u>id_auteur</u>, nom, prenom, nationalite) \
+> livres(<u>id_livre</u>, titre, #id_auteur, annee_parution, genre, exemplaires) \
+> adherents(<u>id_adherent</u>, nom, prenom, annee_naissance, ville) \
+> emprunts(<u>id_emprunt</u>, #id_livre, #id_adherent, date_emprunt, rendu)
+
+```{mermaid}
+erDiagram
+  auteurs ||--o{ livres : "écrit"
+  livres ||--o{ emprunts : "est emprunté"
+  adherents ||--o{ emprunts : "emprunte"
+```
+
+## velos {#velos}
+
+Un service de vélos en libre-service : 6 stations, 10 vélos, 8 abonnés, 32 trajets. Utilisée dans le [sujet type concours](td/td4-sujet-concours.qmd).
+
+[Script SQL](bases/velos.sql){download="velos.sql"} · [Fichier SQLite](bases/velos.db){download="velos.db"}
+
+> stations(<u>id_station</u>, nom, quartier, capacite) \
+> velos(<u>id_velo</u>, modele, electrique, annee_mise_en_service) \
+> abonnes(<u>id_abonne</u>, nom, prenom, formule, annee_naissance) \
+> trajets(<u>id_trajet</u>, #id_velo, #id_abonne, #id_depart, #id_arrivee, date_trajet, duree)
+
+```{mermaid}
+erDiagram
+  velos ||--o{ trajets : "sert à"
+  abonnes ||--o{ trajets : "effectue"
+  stations ||--o{ trajets : "départ (id_depart)"
+  stations ||--o{ trajets : "arrivée (id_arrivee)"
+```
+
+## Explorer une base
+
+::: {.sql-sandbox base="bibliotheque" choice="oui"}
+```sql
+SELECT * FROM livres;
+```
+:::

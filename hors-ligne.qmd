@@ -1,0 +1,49 @@
+---
+title: "Travailler hors ligne"
+subtitle: "DB Browser for SQLite, ou Python et son module sqlite3"
+toc: false
+body-classes: bandeau
+---
+
+Le bac à sable du site suffit largement pour couvrir tout le programme. Néanmoins, si j'ai réussi à piquer la curiosité de certains d'entre vous et que vous avez du temps libre, voici quelques outils pour travailler sur une base de données plus grosse.
+
+## DB Browser for SQLite
+
+[DB Browser for SQLite](https://sqlitebrowser.org){target="_blank"} est un logiciel gratuit (Windows, macOS, Linux) qui ouvre un fichier de base SQLite et l'affiche comme un tableur.
+
+1. Télécharger un fichier `.db`.
+2. Dans DB Browser : *Ouvrir une base de données*, choisir le fichier.
+3. L'onglet *Structure de la base* montre le schéma ; *Parcourir les données* affiche le contenu des tables.
+4. L'onglet *Exécuter le SQL* permet de taper une requête et de la lancer (triangle ou Ctrl + Entrée).
+
+::: {.callout-warning}
+## Enregistrer ou non
+Après un `INSERT`, un `UPDATE` ou un `DELETE`, DB Browser demande d'*écrire les modifications* dans le fichier. Tant qu'on ne l'a pas fait, on peut revenir en arrière.
+:::
+
+## Python et le module sqlite3
+
+SQLite est inclus dans Python : rien à installer. C'est utile pour mêler SQL et calculs Python, par exemple pour tracer un graphique à partir d'une requête.
+
+```python
+import sqlite3
+
+connexion = sqlite3.connect("bibliotheque.db")   # ouvre le fichier
+curseur = connexion.cursor()
+
+curseur.execute("SELECT titre, annee_parution FROM livres WHERE annee_parution < 1900")
+for titre, annee in curseur.fetchall():           # liste de n-uplets
+    print(titre, annee)
+
+connexion.close()
+```
+
+Pour une requête qui modifie la base, il faut valider avec `connexion.commit()` avant de fermer, sinon la modification est perdue.
+
+Pour passer une valeur venant de Python, on utilise un `?` plutôt que de coller des morceaux de texte :
+
+```python
+ville = "Massy"
+curseur.execute("SELECT nom, prenom FROM adherents WHERE ville = ?", (ville,))
+print(curseur.fetchall())
+```

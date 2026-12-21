@@ -1,0 +1,249 @@
+---
+title: "TD 2 · Jointures"
+subtitle: "INNER JOIN … ON sur deux, trois et quatre tables · base bibliotheque · après le chapitre 3"
+---
+
+> auteurs(<u>id_auteur</u>, nom, prenom, nationalite) \
+> livres(<u>id_livre</u>, titre, #id_auteur, annee_parution, genre, exemplaires) \
+> adherents(<u>id_adherent</u>, nom, prenom, annee_naissance, ville) \
+> emprunts(<u>id_emprunt</u>, #id_livre, #id_adherent, date_emprunt, rendu)
+
+Pour chaque question, commencez par repérer **les tables nécessaires** et **le chemin de clés** qui les relie.
+
+::: mode-emploi
+**Comment travailler cette feuille.** Écrivez votre requête dans le cadre, puis cliquez sur *Vérifier*. Si vous bloquez, ouvrez *Indice 1*, puis *Indice 2* (il apparaît une fois le premier indice ouvert). [Gardez le corrigé pour la fin : il sert à comparer, pas à démarrer.]{.content-visible when-profile="corrige"}
+:::
+
+## Exercice 1 · Livres et auteurs
+
+Le titre de chaque livre, avec le nom de son auteur.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT livres.titre, auteurs.nom FROM livres INNER JOIN auteurs ON livres.id_auteur = auteurs.id_auteur;"}
+```sql
+
+```
+:::
+
+::: indice
+Le titre est dans `livres`, le nom de l’auteur dans `auteurs` : il faut relier ces deux tables par une jointure.
+:::
+
+::: indice
+La clé étrangère `id_auteur` de `livres` pointe vers `auteurs` : `ON livres.id_auteur = auteurs.id_auteur`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT livres.titre, auteurs.nom
+FROM livres
+INNER JOIN auteurs ON livres.id_auteur = auteurs.id_auteur;
+```
+:::
+:::
+
+## Exercice 2 · Littérature française
+
+Les titres des livres écrits par des auteurs de nationalité française.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT livres.titre FROM livres INNER JOIN auteurs ON livres.id_auteur = auteurs.id_auteur WHERE auteurs.nationalite = 'française';"}
+```sql
+
+```
+:::
+
+::: indice
+C’est la même jointure qu’à l’exercice 1 : il suffit d’ajouter une condition.
+:::
+
+::: indice
+La nationalité est un attribut de la table `auteurs` : `WHERE auteurs.nationalite = 'française'`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT livres.titre
+FROM livres
+INNER JOIN auteurs ON livres.id_auteur = auteurs.id_auteur
+WHERE auteurs.nationalite = 'française';
+```
+:::
+:::
+
+## Exercice 3 · Ce qui n'est pas rentré
+
+Pour chaque emprunt non rendu : le titre du livre et la date de l'emprunt.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT livres.titre, emprunts.date_emprunt FROM emprunts INNER JOIN livres ON emprunts.id_livre = livres.id_livre WHERE emprunts.rendu = 0;"}
+```sql
+
+```
+:::
+
+::: indice
+Dans quelles tables se trouvent la date de l’emprunt, l’information « rendu ou non » et le titre du livre ?
+:::
+
+::: indice
+Joignez `emprunts` et `livres` sur `id_livre`, puis gardez les lignes où `emprunts.rendu = 0`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT livres.titre, emprunts.date_emprunt
+FROM emprunts
+INNER JOIN livres ON emprunts.id_livre = livres.id_livre
+WHERE emprunts.rendu = 0;
+```
+:::
+:::
+
+## Exercice 4 · Les lecteurs de 1984
+
+Le nom et le prénom des adhérents qui ont emprunté *1984*.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT adherents.nom, adherents.prenom FROM emprunts INNER JOIN livres ON emprunts.id_livre = livres.id_livre INNER JOIN adherents ON emprunts.id_adherent = adherents.id_adherent WHERE livres.titre = '1984';"}
+```sql
+
+```
+:::
+
+::: indice
+On part d’un titre (table `livres`) pour arriver à des noms (table `adherents`). Aucune clé ne relie directement ces deux tables : laquelle fait le lien ?
+:::
+
+::: indice
+La table `emprunts` contient `id_livre` et `id_adherent`. Partez de `FROM emprunts`, puis faites une jointure vers `livres` et une autre vers `adherents`. Attention : `'1984'` est un titre, donc un texte entre apostrophes.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+La table `emprunts` est au centre : elle relie livres et adhérents.
+```sql
+SELECT adherents.nom, adherents.prenom
+FROM emprunts
+INNER JOIN livres    ON emprunts.id_livre = livres.id_livre
+INNER JOIN adherents ON emprunts.id_adherent = adherents.id_adherent
+WHERE livres.titre = '1984';
+```
+Attention : `'1984'` est un titre, donc un texte, entre apostrophes.
+:::
+:::
+
+## Exercice 5 · L'historique de Sofia
+
+Les titres et les dates d'emprunt des livres empruntés par Sofia Garcia.
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT livres.titre, emprunts.date_emprunt FROM emprunts INNER JOIN livres ON emprunts.id_livre = livres.id_livre INNER JOIN adherents ON emprunts.id_adherent = adherents.id_adherent WHERE adherents.nom = 'Garcia' AND adherents.prenom = 'Sofia';"}
+```sql
+
+```
+:::
+
+::: indice
+Le chemin est le même qu’à l’exercice 4 : `livres` ← `emprunts` → `adherents`.
+:::
+
+::: indice
+Deux conditions dans le `WHERE`, sur `adherents.nom` et sur `adherents.prenom`, reliées par `AND`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT livres.titre, emprunts.date_emprunt
+FROM emprunts
+INNER JOIN livres    ON emprunts.id_livre = livres.id_livre
+INNER JOIN adherents ON emprunts.id_adherent = adherents.id_adherent
+WHERE adherents.nom = 'Garcia' AND adherents.prenom = 'Sofia';
+```
+:::
+:::
+
+## Exercice 6 · Quatre tables
+
+Le nom des auteurs dont au moins un livre a été emprunté par un adhérent habitant à Massy, sans doublon (`DISTINCT`, non exigible).
+
+::: {.sql-sandbox base="bibliotheque" check="SELECT DISTINCT auteurs.nom FROM auteurs INNER JOIN livres ON livres.id_auteur = auteurs.id_auteur INNER JOIN emprunts ON emprunts.id_livre = livres.id_livre INNER JOIN adherents ON adherents.id_adherent = emprunts.id_adherent WHERE adherents.ville = 'Massy';"}
+```sql
+
+```
+:::
+
+::: indice
+Avant d’écrire la requête, notez le chemin de clés entre `auteurs` (ce qu’on affiche) et `adherents` (la ville sur laquelle on filtre).
+:::
+
+::: indice
+Chemin : `auteurs` → `livres` → `emprunts` → `adherents`, donc trois `INNER JOIN`. Écrivez `DISTINCT` après `SELECT` pour éviter les doublons.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+Chemin : `auteurs` → `livres` → `emprunts` → `adherents`.
+```sql
+SELECT DISTINCT auteurs.nom
+FROM auteurs
+INNER JOIN livres    ON livres.id_auteur = auteurs.id_auteur
+INNER JOIN emprunts  ON emprunts.id_livre = livres.id_livre
+INNER JOIN adherents ON adherents.id_adherent = emprunts.id_adherent
+WHERE adherents.ville = 'Massy';
+```
+:::
+:::
+
+## Exercice 7 · Trouver l'erreur
+
+Chacune de ces requêtes veut afficher le titre des livres empruntés par l'adhérent n° 3. Exécutez-les, expliquez ce qui ne va pas, puis corrigez-les.
+
+::: {.sql-sandbox base="bibliotheque"}
+```sql
+-- Requête A
+SELECT titre
+FROM emprunts
+INNER JOIN livres ON id_livre = id_livre
+WHERE id_adherent = 3;
+```
+:::
+
+::: {.sql-sandbox base="bibliotheque"}
+```sql
+-- Requête B
+SELECT livres.titre
+FROM emprunts
+INNER JOIN livres ON emprunts.id_emprunt = livres.id_livre
+WHERE emprunts.id_adherent = 3;
+```
+:::
+
+::: indice
+Exécutez chaque requête et lisez attentivement le message ou le résultat. Pour la requête A, SQLite indique ce qui le gêne.
+:::
+
+::: indice
+A : à quelle table appartient `id_livre` ? Il y en a deux. B : la condition `ON` relie-t-elle une clé étrangère à la clé primaire qu’elle référence ?
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+**Requête A** : `id_livre` existe dans les deux tables ; SQLite refuse la requête (*ambiguous column name*). Il faut préfixer : `ON emprunts.id_livre = livres.id_livre`.
+
+**Requête B** : elle s'exécute, mais relie l'identifiant de l'**emprunt** à celui du **livre**, ce qui n'a aucun sens : le résultat est faux sans le moindre message d'erreur. La condition doit suivre la clé étrangère.
+
+```sql
+SELECT livres.titre
+FROM emprunts
+INNER JOIN livres ON emprunts.id_livre = livres.id_livre
+WHERE emprunts.id_adherent = 3;
+```
+:::
+:::

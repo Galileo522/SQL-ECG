@@ -1,0 +1,17 @@
+<script>
+/* Charge le bac à sable SQL seulement sur les pages qui en contiennent un :
+   d'abord les bases d'exemple (assets/bases.js), puis le script du bac à sable. */
+(function () {
+  if (!document.querySelector('.sql-sandbox')) return;
+  var meta = document.querySelector('meta[name="quarto:offset"]');
+  var dir = (meta ? meta.getAttribute('content') : './') + 'assets/';
+  var bases = document.createElement('script');
+  bases.src = dir + 'bases.js';
+  bases.onload = function () {
+    var s = document.createElement('script');
+    s.src = dir + 'sql-sandbox.js';
+    document.body.appendChild(s);
+  };
+  document.body.appendChild(bases);
+})();
+</script>

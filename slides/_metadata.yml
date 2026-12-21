@@ -1,0 +1,16 @@
+# Réglages communs à toutes les présentations du dossier slides/
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    theme: [default, diapos.scss]
+    slide-number: c/t
+    show-slide-number: all
+    transition: none
+    width: 1280
+    height: 720
+    highlight-style: github
+    code-line-numbers: false
+    footer: "SQL en ECG · mathématiques appliquées"
+    logo: ../images/logo.svg
+    menu: false
+    hash-type: number

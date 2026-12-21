@@ -1,0 +1,75 @@
+---
+title: "Mémo SQL"
+subtitle: "Toute la syntaxe du programme sur une page · à imprimer"
+toc: false
+body-classes: bandeau
+---
+
+::: {.memo}
+
+## Interroger
+
+| Syntaxe | Rôle |
+|:--|:--|
+| `SELECT a, b FROM t;` | afficher les colonnes `a` et `b` de la table `t` |
+| `SELECT * FROM t;` | afficher toutes les colonnes |
+| `SELECT a, b * 2 FROM t;` | colonne calculée (`+`, `-`, `*`) |
+| `SELECT … FROM t WHERE condition;` | garder les lignes qui vérifient la condition |
+| `=  <>  <  <=  >  >=` | comparaisons (`<>` : différent) |
+| `AND  OR  NOT` | combiner des conditions (`AND` avant `OR` : mettre des parenthèses) |
+| `'Paris'`, `'L''Étranger'` | texte entre apostrophes ; apostrophe doublée à l'intérieur |
+| `'2026-03-01'` | date en texte `AAAA-MM-JJ` : l'ordre alphabétique suit l'ordre chronologique |
+
+## Joindre
+
+```sql
+SELECT t1.a, t2.b
+FROM t1
+INNER JOIN t2 ON t1.cle_etrangere = t2.cle_primaire
+INNER JOIN t3 ON t2.cle_etrangere = t3.cle_primaire
+WHERE condition;
+```
+
+- La condition `ON` suit une flèche du schéma : clé étrangère = clé primaire.
+- Colonne présente dans deux tables : écrire `table.colonne`.
+- Condition sur plusieurs attributs : `ON t1.a = t2.a AND t1.b = t2.b`.
+- Même table utilisée deux fois : la renommer, `INNER JOIN stations AS d ON …`.
+
+## Créer et modifier
+
+```sql
+CREATE TABLE t (
+  id   INTEGER,
+  nom  TEXT,
+  id_x INTEGER,
+  PRIMARY KEY (id),
+  FOREIGN KEY (id_x) REFERENCES x(id_x)
+);
+
+INSERT INTO t VALUES (1, 'texte', 4);
+UPDATE t SET nom = 'autre', id_x = id_x + 1 WHERE id = 1;
+DELETE FROM t WHERE id = 1;
+```
+
+Sans `WHERE`, `UPDATE` et `DELETE` touchent **toutes** les lignes.
+
+## Non exigible
+
+| Syntaxe | Rôle |
+|:--|:--|
+| `SELECT DISTINCT a FROM t;` | supprimer les doublons |
+| `… ORDER BY a;` / `ORDER BY a DESC;` | trier (croissant / décroissant), en fin de requête |
+| `COUNT(*)`, `SUM(a)`, `AVG(a)`, `MIN(a)`, `MAX(a)` | résumer une colonne en une valeur (jamais dans un `WHERE`) |
+| `R1 UNION R2` · `R1 INTERSECT R2` · `R1 EXCEPT R2` | réunion, intersection, différence (même nombre de colonnes) |
+| `SELECT a AS b FROM t;` | renommer une colonne |
+
+## Ordre des clauses
+
+`SELECT` → `FROM` → `INNER JOIN … ON` → `WHERE` → `ORDER BY`
+
+:::
+
+::: {.callout-tip}
+## Pour imprimer
+Ctrl + P (ou Cmd + P) depuis votre navigateur : le menu et la table des matières n'apparaissent pas sur la feuille.
+:::

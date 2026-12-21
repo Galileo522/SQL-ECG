@@ -1,0 +1,71 @@
+---
+title: "ECRICOME 2023 · sujet zéro n° 2"
+subtitle: "Exercice 3, partie I · clés, filtre, jointure"
+toc-title: "Questions"
+---
+
+::: mode-emploi
+Répondez d'abord **sur papier**, puis testez votre requête. L'énoncé est reformulé et limité au SQL ; les données des tables sont inventées pour l'entraînement.
+:::
+
+## Les tables
+
+- `vehicule` : une ligne par modèle, avec `id_vehicule`, la marque `marque`, le nom `modele` et le prix neuf `prix_neuf` ;
+- `annonce` : une ligne par annonce de vente d'occasion, avec `id_annonce`, le modèle vendu `id_vehicule`, l'année de mise en circulation `annee`, le kilométrage `km` et le prix demandé `prix_occasion`.
+
+## Question 1
+
+Donner une clé primaire pour chaque table, et une clé étrangère de `annonce`.
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+Clés primaires : `id_vehicule` pour `vehicule` et `id_annonce` pour `annonce`. Dans `annonce`, `id_vehicule` est une clé étrangère qui fait référence à `vehicule(id_vehicule)`.
+:::
+:::
+
+## Question 2
+
+Afficher le nom de tous les modèles de la marque Dubreuil Motors.
+
+::: {.sql-sandbox base="voitures" check="SELECT modele FROM vehicule WHERE marque = 'Dubreuil Motors';"}
+```sql
+
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT modele
+FROM vehicule
+WHERE marque = 'Dubreuil Motors';
+```
+:::
+:::
+
+## Question 4
+
+Afficher, pour chaque annonce, son identifiant, le kilométrage, le prix neuf du modèle et le prix d'occasion. (La question 3, qui demande d'expliquer une requête `UPDATE` donnée, est à lire dans le sujet.)
+
+::: {.sql-sandbox base="voitures" check="SELECT annonce.id_annonce, annonce.km, vehicule.prix_neuf, annonce.prix_occasion FROM annonce INNER JOIN vehicule ON annonce.id_vehicule = vehicule.id_vehicule;"}
+```sql
+
+```
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT annonce.id_annonce, annonce.km, vehicule.prix_neuf, annonce.prix_occasion
+FROM annonce
+INNER JOIN vehicule ON annonce.id_vehicule = vehicule.id_vehicule;
+```
+:::
+:::
+
+::: sujet-officiel
+[Ouvrir le sujet officiel](https://www.ecricome.org/wp-content/uploads/2022/11/Sujet-Zero2-2023-math-appli.pdf){.bouton .plein} [ECRICOME, sujet zéro n° 2, en PDF]{.d} [Toutes les annales](../annales.qmd)
+:::

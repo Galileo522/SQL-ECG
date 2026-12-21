@@ -1,0 +1,28 @@
+---
+title: "Bac à sable"
+subtitle: "Un moteur complet rien que pour vous, pour tester tout ce que vous voulez"
+toc: false
+body-classes: bandeau
+---
+
+Choisissez une base, écrivez une ou plusieurs requêtes séparées par des points-virgules, puis *Exécuter* (ou Ctrl + Entrée).
+
+::: {.sql-sandbox base="boutique" choice="oui"}
+```sql
+-- Le chiffre d'affaires de chaque commande (GROUP BY : hors programme)
+SELECT commandes.id_commande, commandes.date_commande,
+       SUM(produits.prix * lignes.quantite) AS montant
+FROM commandes
+INNER JOIN lignes   ON lignes.id_commande = commandes.id_commande
+INNER JOIN produits ON produits.id_produit = lignes.id_produit
+GROUP BY commandes.id_commande
+ORDER BY montant DESC;
+```
+:::
+
+::: {.callout-note}
+## Pour les plus curieux
+- Le moteur est **SQLite**, le même que celui du module `sqlite3` de Python.
+- Les modifications (`INSERT`, `UPDATE`, `DELETE`, `CREATE TABLE`) restent en mémoire jusqu'à *Réinitialiser* ou au rechargement de la page. Pour repartir à zéro faites donc *réinitialiser*.
+- Les contraintes de clés étrangères sont activées : la base refuse une référence vers une ligne qui n'existe pas.
+:::

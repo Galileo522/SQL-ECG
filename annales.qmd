@@ -1,0 +1,38 @@
+---
+title: "Annales"
+subtitle: ""
+toc: false
+body-classes: bandeau
+---
+
+Seules les questions de SQL sont reprises, avec une petite base pour tester vos requêtes et un corrigé. Le lien vers le sujet complet est en bas de chaque page.
+
+:::: annees
+
+::: annee
+2026
+
+- [ECRICOME](annales/2026-1-ecricome.qmd) [Comptage, jointure, moyennes par groupe]{.d}
+- [ESSEC · Maths 2](annales/2026-2-essec.qmd) [Filtres, comptage, moyenne]{.d}
+:::
+
+::: annee
+2025
+
+- [ECRICOME](annales/2025-1-ecricome.qmd) [Clés, schéma relationnel, jointure]{.d}
+- [emlyon](annales/2025-2-emlyon.qmd) [Filtres, ajout d'une ligne]{.d}
+:::
+
+::: annee
+2024
+
+- [ECRICOME](annales/2024-1-ecricome.qmd) [Comptage, mise à jour]{.d}
+:::
+
+::: annee
+2023
+
+- [ECRICOME · sujet zéro n° 2](annales/2023-1-ecricome-zero.qmd) [Clés, filtre, jointure]{.d}
+:::
+
+::::

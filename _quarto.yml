@@ -1,0 +1,97 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "cours/*.qmd"
+    - "td/*.qmd"
+    - "annales/*.qmd"
+    - "slides/*.qmd"
+  resources:            
+    - "assets/*"
+    - "bases/*.sql"
+    - "bases/*.db"
+
+# Les corrigés des TD et des annales sont publiés. Pour une version sans corrigés :
+#   quarto render --profile eleves
+profile:
+  default: corrige
+
+lang: fr
+
+website:
+  title: "SQL en ECG"
+  description: "Bases de données et SQL pour les CPGE ECG, option mathématiques appliquées."
+  site-url: "https://Galileo522.github.io/SQL-ECG/"
+  repo-url: "https://github.com/Galileo522/SQL-ECG"
+  page-navigation: false       # remplacé par le parcours « Étape suivante » (_includes/parcours.html)
+  open-graph: true
+  favicon: images/logo.svg
+  bread-crumbs: false
+
+  sidebar:
+    title: "SQL en ECG"
+    style: docked
+    logo: images/logo.svg
+    logo-alt: "SQL en ECG"
+    search: true
+    tools:
+      - icon: github
+        href: "https://github.com/Galileo522/SQL-ECG"
+        text: "Code source du site"
+    contents:
+      - href: index.qmd
+        text: Accueil
+      # « Cours », « TD » et « Annales » mènent à une page d'ensemble. Les pages
+      # de ces dossiers restent déclarées ici (pour que le menu s'affiche dessus)
+      # mais sont masquées par styles.css : pas de menu dépliant.
+      - section: "Cours"
+        href: cours.qmd
+        contents: "cours/*.qmd"
+      - section: "TD"
+        href: td.qmd
+        contents: "td/*.qmd"
+      - section: "Annales"
+        href: annales.qmd
+        contents: "annales/*.qmd"
+      - href: calendrier.qmd
+        text: Calendrier
+      - text: "---"
+      - href: bac-a-sable.qmd
+        text: Bac à sable
+      - href: memo.qmd
+        text: Mémo SQL
+      - href: diapos.qmd
+        text: Diapositives
+      - href: bases.qmd
+        text: Bases d'exemple
+      - href: hors-ligne.qmd
+        text: Travailler hors ligne
+      - text: "---"
+      - href: programme.qmd
+        text: Le programme
+
+  page-footer:
+    left: "© 2026 Galileo522 · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr) (je tiens néanmoins à préciser que la structure de ce site est très, très fortement inspirée des sites de cours de l'UP Cité, notamment ceux de Stéphane Boucheron et de Bertrand Gentou)."
+    right: "[Faire part d'un problème](https://github.com/Galileo522/SQL-ECG/issues/new)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme.scss]
+      dark: [cosmo, theme-dark.scss]
+    css: styles.css
+    include-after-body:
+      - _includes/sandbox.html
+      - _includes/parcours.html
+      - _includes/agenda.html
+    highlight-style: github
+    toc: true
+    toc-title: "Sur cette page"
+    toc-depth: 2
+    number-sections: false
+    code-copy: true
+    code-overflow: wrap
+    link-external-newwindow: true
+    smooth-scroll: true
+    anchor-sections: true

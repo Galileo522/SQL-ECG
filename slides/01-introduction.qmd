@@ -1,0 +1,111 @@
+---
+title: "Bases de données et SQL"
+subtitle: "Introduction · ECG mathématiques appliquées, 2^e^ année"
+date: "2026-09-07"
+description: "Pourquoi des bases de données, le modèle relationnel, la forme d'une requête et la jointure."
+---
+
+## Le problème
+
+Une boutique en ligne doit retenir :
+
+- ses **clients** (nom, ville…)
+- ses **produits** (prix, stock…)
+- chaque **commande** : qui, quand, quoi, combien
+
+. . .
+
+Un seul grand tableur ? On recopierait la ville d'un client à **chacune** de ses commandes : lourd, et source d'incohérences.
+
+## L'idée relationnelle
+
+Ranger l'information dans **plusieurs tables**, reliées par des **identifiants**.
+
+| id_commande | id_client | date_commande |
+|--:|--:|:--|
+| 1 | 1 | 2025-09-02 |
+| 2 | 4 | 2025-09-05 |
+
+La commande n° 2 a été passée par le client n° 4, dont la fiche est dans la table `clients`.
+
+## Le vocabulaire
+
+| Terme | Exemple |
+|:--|:--|
+| table, ou relation | `clients` |
+| attribut, champ, colonne | `ville` |
+| enregistrement, ligne | Léa Martin, Paris, 2004 |
+| domaine, type | `INTEGER`, `TEXT` |
+| schéma | `clients(id_client, nom, prenom, ville, annee_naissance)` |
+
+## Les clés
+
+**Clé primaire** : identifie chaque ligne de façon unique.
+
+> clients(<u>id_client</u>, nom, prenom, ville, annee_naissance)
+
+. . .
+
+**Clé étrangère** : fait référence à la clé primaire d'une autre table.
+
+> commandes(<u>id_commande</u>, #id_client, date_commande)
+
+Le SGBD refuse une commande pour un client qui n'existe pas.
+
+## Le schéma de la base boutique
+
+> clients(<u>id_client</u>, nom, prenom, ville, annee_naissance) \
+> produits(<u>id_produit</u>, libelle, categorie, prix, stock) \
+> commandes(<u>id_commande</u>, #id_client, date_commande) \
+> lignes(<u>#id_commande, #id_produit</u>, quantite)
+
+`lignes` : « dans la commande *c*, il y a *q* exemplaires du produit *p* ».
+
+## Interroger : SELECT … FROM … WHERE
+
+```sql
+SELECT prenom, nom          -- quelles colonnes ?
+FROM clients                -- dans quelle table ?
+WHERE ville = 'Lyon';       -- quelles lignes ?
+```
+
+. . .
+
+- Comparaisons : `=  <>  <  <=  >  >=`
+- Logique : `AND  OR  NOT` (parenthèses !)
+- Texte entre apostrophes : `'Lyon'`
+
+## Joindre deux tables
+
+Qui a passé la commande n° 2 ?
+
+```sql
+SELECT clients.prenom, clients.nom
+FROM commandes
+INNER JOIN clients ON commandes.id_client = clients.id_client
+WHERE commandes.id_commande = 2;
+```
+
+La condition `ON` suit la clé étrangère : **clé étrangère = clé primaire**.
+
+## Modifier la base
+
+```sql
+CREATE TABLE fournisseurs (id_fournisseur INTEGER PRIMARY KEY, nom TEXT);
+INSERT INTO fournisseurs VALUES (1, 'Papeteries Réunies');
+UPDATE produits SET stock = stock + 50 WHERE id_produit = 12;
+DELETE FROM lignes WHERE id_commande = 13;
+```
+
+::: {.callout-warning}
+Sans `WHERE`, `UPDATE` et `DELETE` touchent **toutes** les lignes.
+:::
+
+## Ce qui est au programme
+
+- **Exigible** : `SELECT`, `WHERE`, `INNER JOIN … ON`, `CREATE TABLE`, `INSERT`, `UPDATE`, `DELETE`
+- **Non exigible** : `DISTINCT`, `ORDER BY`, `COUNT` `SUM` `AVG` `MIN` `MAX`, `UNION` `INTERSECT` `EXCEPT`
+
+. . .
+
+À vous : chapitre 1 du cours, puis le TD 1, sur le site.

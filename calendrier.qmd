@@ -1,0 +1,12 @@
+---
+title: "Calendrier"
+subtitle: "Concours BCE et ECRICOME - Session 2027"
+toc: false
+body-classes: bandeau
+---
+
+::: {#calendrier}
+Le calendrier a besoin de JavaScript pour s'afficher.
+:::
+
+Cliquez sur un événement pour voir le détail. L'administrateur se réserve le droit de modifier ces dates, ces dernières ayant été relevées le 21 décembre 2026 : **seuls font foi votre convocation et les sites officiels, [concours-bce.com](https://www.concours-bce.com/le-calendrier-des-epreuves-ecrites-2027) et [ecricome.org](https://www.ecricome.org/concours-ecricome-ecole-de-commerce-apres-prepa/)**.
