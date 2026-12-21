@@ -1,0 +1,369 @@
+/* ---------- Bac à sable SQL ---------- */
+.sql-sandbox {
+  margin: 1.2rem 0 1.6rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+  background: var(--bs-body-bg);
+  overflow: hidden;
+}
+.sb-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .45rem .75rem;
+  background: color-mix(in srgb, var(--bs-primary) 7%, var(--bs-body-bg));
+  border-bottom: 1px solid var(--bs-border-color);
+  font-size: .85rem;
+}
+.sb-base { display: inline-flex; align-items: center; gap: .4rem; }
+.sb-base select { width: auto; font-size: .85rem; padding-block: .15rem; }
+.sb-code {
+  display: block; width: 100%; min-height: 64px; resize: vertical;
+  padding: .7rem .85rem; border: 0; outline: 0;
+  font: .9rem/1.5 var(--bs-font-monospace);
+  color: var(--bs-body-color); background: transparent;
+  tab-size: 2;
+}
+.sb-code:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--bs-primary) 55%, transparent); }
+.sb-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  padding: .5rem .75rem; border-top: 1px solid var(--bs-border-color);
+}
+.sb-btn {
+  min-height: 36px; padding: .3rem .9rem; border-radius: 6px;
+  font-size: .88rem; font-weight: 700; cursor: pointer;
+  border: 1px solid var(--bs-border-color); background: var(--bs-body-bg); color: var(--bs-body-color);
+}
+.sb-btn:hover { border-color: var(--bs-primary); }
+.sb-btn:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+.sb-btn:disabled { opacity: .6; cursor: progress; }
+.sb-primary { background: var(--bs-primary); border-color: var(--bs-primary); color: #fff; }
+[data-bs-theme="dark"] .sb-primary, .quarto-dark .sb-primary { color: #0d1620; }
+.sb-check { border-color: var(--bs-primary); color: var(--bs-primary); }
+.sb-ghost { font-weight: 400; }
+.sb-head .sb-ghost { min-height: 30px; padding: .1rem .6rem; font-size: .8rem; }
+.sb-hint { margin-left: auto; font-size: .78rem; color: var(--bs-secondary-color); }
+@media (max-width: 600px) { .sb-hint { display: none; } }
+.sb-out:empty { display: none; }
+.sb-out { padding: .6rem .75rem .8rem; border-top: 1px solid var(--bs-border-color); }
+.sb-count { font-size: .8rem; color: var(--bs-secondary-color); margin: .2rem 0 .35rem; }
+.sb-table { overflow-x: auto; max-height: 26rem; overflow-y: auto; }
+.sb-table table { margin: 0; font-size: .86rem; border-collapse: collapse; width: auto; min-width: 40%; }
+.sb-table th, .sb-table td { padding: .28rem .7rem; border-bottom: 1px solid var(--bs-border-color); text-align: left; white-space: nowrap; }
+.sb-table th { position: sticky; top: 0; background: var(--bs-body-bg); font-family: var(--bs-font-monospace); font-size: .8rem; }
+.sb-table td.sb-num { text-align: right; font-variant-numeric: tabular-nums; }
+.sb-table td.sb-null { font-style: italic; color: var(--bs-secondary-color); }
+.sb-msg { padding: .5rem .7rem; border-radius: 6px; font-size: .9rem; font-weight: 700; margin-bottom: .4rem; }
+.sb-detail { font-weight: 400; font-size: .82rem; margin-top: .2rem; }
+.sb-ok { background: color-mix(in srgb, #1a9e5a 13%, var(--bs-body-bg)); }
+.sb-warn { background: color-mix(in srgb, #d97706 14%, var(--bs-body-bg)); }
+.sb-err { background: color-mix(in srgb, #dc2626 13%, var(--bs-body-bg)); }
+.sb-schema { padding: .55rem .75rem; border-top: 1px dashed var(--bs-border-color); font: .84rem/1.6 var(--bs-font-monospace); overflow-x: auto; }
+.sb-rel b { color: var(--bs-primary); }
+.sb-pk { text-decoration: underline; text-underline-offset: 3px; }
+.sb-fk { border-bottom: 1px dotted currentColor; cursor: help; }
+.sb-legend { font-family: var(--bs-body-font-family); font-size: .78rem; color: var(--bs-secondary-color); margin-top: .3rem; }
+
+/* ---------- Mise en page générale ---------- */
+.sidebar-logo { max-width: 56px; }
+@media (min-width: 992px) {
+  #quarto-document-content { padding-left: 2.5rem; }
+}
+.sb-code { white-space: pre; overflow-x: auto; }
+.lead-box { font-size: 1.08rem; }
+.programme td:first-child, .programme th:first-child, .programme td:last-child, .programme th:last-child { white-space: nowrap; }
+.statut { display: inline-block; padding: .05rem .5rem; border-radius: 99px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.statut.ex { background: color-mix(in srgb, #1a9e5a 16%, transparent); }
+.statut.nex { background: color-mix(in srgb, #64748b 18%, transparent); }
+.statut.hors { background: color-mix(in srgb, #d97706 18%, transparent); }
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .9rem; margin: 1rem 0 1.5rem; }
+.cartes > div, .cartes > section { border: 1px solid var(--bs-border-color); border-radius: 8px; padding: .9rem 1rem; }
+.cartes > div p:last-child, .cartes > section p:last-child { margin-bottom: 0; }
+.cartes h3 { font-size: 1.05rem; margin: 0 0 .35rem; }
+.memo table { font-size: .92rem; }
+.memo td:first-child code { white-space: nowrap; }
+/* ---------- Petits écrans ---------- */
+p code, li code, td code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.math.display, mjx-container[display="true"] { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 700px) {
+  main table:not(.sb-table table) { display: block; max-width: 100%; overflow-x: auto; font-size: .88rem; }
+  .programme td:first-child, .programme th:first-child { white-space: normal; }
+}
+@media print {
+  .sql-sandbox .sb-bar, .sql-sandbox .sb-head button { display: none; }
+  .aide, .parcours-nav, .mode-emploi { display: none !important; }
+}
+
+/* =================================================================
+   Mise en page plus aérée
+   ================================================================= */
+/* Texte : interligne plus grand, lignes moins longues */
+main.content { line-height: 1.75; }
+main.content p { margin-bottom: 1.15rem; }
+main.content > p, main.content section > p, main.content li { max-width: 46rem; }
+main.content li { margin-bottom: .45rem; }
+main.content ul, main.content ol { margin-bottom: 1.4rem; }
+main.content .quarto-title-block { margin-bottom: 2rem; }
+main.content .quarto-title-block .subtitle { margin-top: .5rem; line-height: 1.5; }
+
+/* Titres : plus d'air avant chaque partie */
+main.content h2 { margin-top: 3.2rem; margin-bottom: 1.1rem; }
+main.content h3 { margin-top: 2.3rem; margin-bottom: .8rem; }
+
+/* Blocs : code, bacs à sable, encadrés, schémas, tableaux */
+main.content div.sourceCode { margin: 1.3rem 0 1.7rem; }
+main.content pre > code.sourceCode > span { line-height: 1.6; }
+.sql-sandbox { margin: 1.6rem 0 2.2rem; }
+.sb-code { padding: .9rem 1rem; line-height: 1.6; }
+.sb-out { padding: .8rem 1rem 1rem; }
+main.content .callout { margin: 1.8rem 0 2.1rem; }
+main.content blockquote { margin: 1.3rem 0 1.7rem; padding: .8rem 1.1rem; line-height: 1.9; }
+main.content blockquote p:last-child { margin-bottom: 0; }
+main.content table:not(.sb-table table) { margin: 1.3rem 0 1.9rem; }
+main.content table:not(.sb-table table) th,
+main.content table:not(.sb-table table) td { padding: .6rem .85rem; }
+
+/* Cartes de l'accueil */
+.cartes { gap: 1.2rem; margin: 1.4rem 0 2.4rem; }
+.cartes > div, .cartes > section { padding: 1.15rem 1.3rem; }
+.cartes h3 { margin: 0 0 .5rem !important; }
+.cartes p { line-height: 1.6; }
+
+/* Menu de gauche : « Cours » et « Exercices » sont de simples liens
+   vers les pages-tableaux ; la liste des chapitres et des TD est masquée. */
+#quarto-sidebar .sidebar-section { display: none !important; }
+#quarto-sidebar .sidebar-item-section .sidebar-item-toggle { display: none !important; }
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container .sidebar-item-text { font-weight: 400 !important; }
+
+/* Menu de gauche : un peu plus d'espace entre les rubriques */
+.sidebar-navigation .sidebar-item { margin-bottom: .2rem; }
+.sidebar-navigation .sidebar-item-container .sidebar-link { padding-top: .3rem; padding-bottom: .3rem; }
+
+/* =================================================================
+   Pages-tableaux (Cours, Exercices, Diapositives)
+   ================================================================= */
+.quarto-listing-table { margin-top: 1.5rem; }
+.quarto-listing-table thead th { padding: .75rem 1rem !important; }
+.quarto-listing-table td { padding: 1rem !important; line-height: 1.55; vertical-align: top; }
+.quarto-listing-table td:first-child { width: 38%; }
+.quarto-listing-table a { text-decoration: none; }
+.quarto-listing-table a:hover { text-decoration: underline; }
+
+/* =================================================================
+   TD : mode d'emploi et indices
+   ================================================================= */
+.mode-emploi { margin: 1.2rem 0 2rem; padding: .9rem 1.15rem; border-radius: 8px;
+  background: color-mix(in srgb, var(--bs-primary) 6%, var(--bs-body-bg)); }
+main.content .mode-emploi p { margin: 0; max-width: none; }
+.aide { display: flex; flex-direction: column; gap: .6rem; margin: 1.2rem 0 .3rem; }
+.aide + div .callout, .aide + .callout { margin-top: .7rem !important; }
+details.indice { border: 1px solid color-mix(in srgb, var(--bs-primary) 28%, var(--bs-border-color));
+  border-left: 4px solid var(--bs-primary); border-radius: 6px;
+  background: color-mix(in srgb, var(--bs-primary) 3%, var(--bs-body-bg)); margin: 0; }
+details.indice > summary { cursor: pointer; padding: .55rem 1rem; font-weight: 700; color: var(--bs-primary);
+  list-style: none; display: flex; align-items: center; gap: .5rem; }
+details.indice > summary::-webkit-details-marker { display: none; }
+details.indice > summary::before { content: "›"; display: inline-block; font-size: 1.2em; line-height: 1;
+  transition: transform .15s ease; }
+details.indice[open] > summary::before { transform: rotate(90deg); }
+details.indice > summary:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+details.indice .indice-corps { padding: 0 1rem .75rem 2.1rem; }
+details.indice .indice-corps p { margin: 0; }
+/* l'indice 2 n'apparaît qu'une fois l'indice 1 ouvert */
+.aide details.i1:not([open]) + details.i2 { display: none; }
+@media (prefers-reduced-motion: reduce) { details.indice > summary::before { transition: none; } }
+
+/* =================================================================
+   Parcours « Étape précédente / Étape suivante »
+   ================================================================= */
+nav.parcours-nav { margin-top: 3.5rem; padding-top: 1.3rem; gap: 1rem; }
+nav.parcours-nav .nav-page a { display: inline-flex; align-items: center; gap: .3rem; }
+.nav-page-kicker { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--bs-secondary-color); margin-bottom: .1rem; }
+nav.parcours-nav .nav-page-next { text-align: right; }
+
+/* =================================================================
+   Éditeur SQL façon console : calque coloré derrière la zone de saisie
+   ================================================================= */
+.sb-edit { position: relative; background: #14202e; }
+.sb-edit .sb-code, .sb-edit .sb-calque {
+  margin: 0; border: 0; border-radius: 0; padding: .9rem 1rem; width: 100%;
+  font: 400 .9rem/1.6 var(--bs-font-monospace); letter-spacing: 0; tab-size: 2; white-space: pre;
+}
+.sb-edit .sb-calque { position: absolute; inset: 0; overflow: hidden; color: #dbe6f2; background: none; pointer-events: none; }
+.sb-edit .sb-code { position: relative; color: transparent; background: transparent; caret-color: #fff; }
+.sb-edit .sb-code::selection { background: rgba(125, 179, 240, .35); color: transparent; }
+.sq-mot { color: #7cc0ff; font-weight: 600; }
+.sq-fon { color: #f0c674; }
+.sq-typ { color: #c3a6ff; }
+.sq-txt { color: #a5dd8b; }
+.sq-num { color: #ffab7a; }
+.sq-op  { color: #9fb4c9; }
+.sq-com { color: #8397ab; font-style: italic; }
+@media print { .sb-edit { background: none; } .sb-edit .sb-calque, .sb-calque span { color: #000 !important; } }
+
+/* =================================================================
+   Bandeau des pages principales (body-classes: bandeau)
+   ================================================================= */
+:root { --bandeau: #dbe8f5; --motif: #1d5fa8; --motif-op: .34; }
+.quarto-dark { --bandeau: #1a2a3c; --motif: #7db3f0; --motif-op: .3; }
+.bandeau #title-block-header {
+  position: relative; margin: 0 0 2.6rem !important; padding: 3rem 0 2.8rem;
+  background: var(--bandeau); box-shadow: 0 0 0 100vmax var(--bandeau); clip-path: inset(0 -100vmax);
+}
+.bandeau #title-block-header::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: min(33rem, 62%);
+  background: var(--motif); opacity: var(--motif-op); pointer-events: none;
+  -webkit-mask: url(images/motif.svg) right center / auto 100% no-repeat; mask: url(images/motif.svg) right center / auto 100% no-repeat;
+}
+.bandeau #title-block-header > * { position: relative; z-index: 1; }
+.bandeau #title-block-header h1.title { margin: 0; font-size: 2.2rem; }
+.bandeau #title-block-header .subtitle { margin: .5rem 0 0; font-size: 1.15rem; max-width: 34rem; }
+.bandeau #title-block-header .quarto-title-meta { display: none; }
+.bandeau main.content { margin-top: 0; padding-top: 0; }
+#quarto-sidebar { z-index: 3; }
+@media (max-width: 991px) {
+  .bandeau #title-block-header { padding: 1.6rem 0 1.5rem; margin-bottom: 1.8rem !important; }
+  .bandeau #title-block-header::after { opacity: calc(var(--motif-op) * .45); }
+}
+
+/* Séparateurs du menu */
+.sidebar-navigation hr.sidebar-divider { margin: .7rem 0; opacity: .18; }
+
+/* =================================================================
+   Accueil : boutons et tuiles
+   ================================================================= */
+.accueil #title-block-header { padding: 4.2rem 0 4rem; }
+.accueil #title-block-header h1.title { font-size: 2.9rem; }
+main.content .actions p { display: flex; flex-wrap: wrap; gap: .8rem; margin: 0 0 2.4rem; max-width: none; }
+a.bouton { display: inline-block; padding: .6rem 1.25rem; border-radius: 8px; border: 1px solid var(--bs-primary); font-weight: 700; text-decoration: none; }
+a.bouton:hover { background: color-mix(in srgb, var(--bs-primary) 10%, transparent); }
+a.bouton.plein { background: var(--bs-primary); color: #fff; }
+a.bouton.plein:hover { background: color-mix(in srgb, var(--bs-primary) 85%, #000); }
+.quarto-dark a.bouton.plein { color: #0d1620; }
+main.content .tuiles p { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.1rem; margin: 0; max-width: none; }
+a.tuile { display: block; padding: 1.25rem 1.3rem; border: 1px solid var(--bs-border-color); border-radius: 10px;
+  color: var(--bs-body-color); text-decoration: none; line-height: 1.5; transition: border-color .15s, background .15s; }
+a.tuile:hover, a.tuile:focus-visible { border-color: var(--bs-primary); background: color-mix(in srgb, var(--bs-primary) 5%, var(--bs-body-bg)); }
+.tuile .bi { display: block; font-size: 1.5rem; color: var(--bs-primary); line-height: 1; margin-bottom: .7rem; }
+.tuile .t { display: block; font-weight: 700; font-size: 1.12rem; }
+.tuile .d { display: block; font-size: .92rem; color: var(--bs-secondary-color); }
+
+/* =================================================================
+   Agenda
+   ================================================================= */
+.ev-jaune  { --f: #fbf1c9; --b: #e3b93c; --t: #453708; }
+.ev-bleu   { --f: #d6e8f8; --b: #5a9fdc; --t: #12395e; }
+.ev-vert   { --f: #d3eedd; --b: #5cb983; --t: #12432a; }
+.ev-violet { --f: #e8dcf1; --b: #a678c4; --t: #41205a; }
+.ev-gris   { --f: #e6eaee; --b: #93a1ae; --t: #2c3742; }
+.quarto-dark .ev-jaune  { --f: #3f3614; --b: #d9b23f; --t: #fbeeba; }
+.quarto-dark .ev-bleu   { --f: #173753; --b: #5a9fdc; --t: #d6e8f8; }
+.quarto-dark .ev-vert   { --f: #173d29; --b: #5cb983; --t: #d3eedd; }
+.quarto-dark .ev-violet { --f: #3a2549; --b: #a678c4; --t: #eadcf5; }
+.quarto-dark .ev-gris   { --f: #2a343e; --b: #93a1ae; --t: #e6eaee; }
+
+main.content .prochaines-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .9rem; margin: 1.2rem 0 1rem; }
+.pd { padding: .75rem 1rem; border-left: 4px solid var(--b); border-radius: 4px; background: var(--f); color: var(--t); line-height: 1.45; }
+.pd b, .pd span { display: block; }
+
+#calendrier { margin-bottom: 1.8rem; font-size: .92rem; line-height: 1.4; }
+.cal-barre { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: 1.3rem; }
+.cal-nav, .cal-vues { display: flex; gap: .35rem; }
+.cal-nav[hidden] { display: none; }
+.cal-vues { margin-left: auto; }
+.cal-titre { font-size: 1.15rem; font-weight: 700; }
+.cal-titre::first-letter { text-transform: uppercase; }
+.cal-btn { min-height: 38px; min-width: 38px; padding: .3rem .8rem; border: 1px solid color-mix(in srgb, var(--bs-primary) 45%, var(--bs-body-bg)); border-radius: 5px; background: none; color: var(--bs-primary); }
+.cal-btn:hover { background: color-mix(in srgb, var(--bs-primary) 9%, transparent); }
+.cal-btn.actif { background: var(--bs-primary); color: #fff; }
+.quarto-dark .cal-btn.actif { color: #0d1620; }
+.cal-ev { display: block; min-width: 0; margin: 0 3px 3px 2px; padding: .16rem .45rem; border: 0; border-left: 3px solid var(--b); border-radius: 3px;
+  background: var(--f); color: var(--t); font-size: .78rem; line-height: 1.35; text-align: left; overflow: hidden; position: relative; z-index: 1; }
+.cal-ev:hover { filter: brightness(.96); }
+.cal-ev:focus-visible, .cal-btn:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 1px; }
+.cal-ev.suite { border-left: 0; margin-left: 0; border-radius: 0 3px 3px 0; }
+.cal-ev.continue { margin-right: 0; border-radius: 3px 0 0 3px; }
+.cal-jours, .cal-sem { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-jours { border-block: 1px solid var(--bs-border-color); color: var(--bs-secondary-color); }
+.cal-jours span { padding: .45rem .5rem; }
+.cal-case { border-bottom: 1px solid var(--bs-border-color); border-right: 1px solid var(--bs-border-color); padding: .25rem .5rem; }
+.cal-case:first-child { border-left: 1px solid var(--bs-border-color); }
+.cal-case.hors .cal-num { opacity: .4; }
+.cal-case.we { background: color-mix(in srgb, var(--bs-border-color) 18%, transparent); }
+.cal-num { display: inline-block; min-width: 1.6rem; line-height: 1.6rem; }
+.cal-case.auj .cal-num { background: var(--bs-primary); color: var(--bs-body-bg); border-radius: 99px; text-align: center; font-weight: 700; margin-left: -.35rem; }
+.cal-defile { overflow-x: auto; }
+.cal-haut, .cal-heures { display: grid; grid-template-columns: 3.2rem repeat(7, minmax(6.2rem, 1fr)); }
+.cal-haut { border-block: 1px solid var(--bs-border-color); padding-bottom: 2px; }
+.cal-jour { grid-row: 1; padding: .35rem .5rem; color: var(--bs-secondary-color); }
+.cal-jour b { font-size: 1.4rem; font-weight: 400; color: var(--bs-body-color); }
+.cal-jour.auj, .cal-jour.auj b { color: var(--bs-primary); font-weight: 700; }
+.cal-heures { margin-top: 1.1rem; }
+.cal-axe { position: relative; }
+.cal-axe span { position: absolute; right: .5rem; transform: translateY(-50%); font-size: .75rem; color: var(--bs-secondary-color); }
+.cal-col { position: relative; border-left: 1px solid var(--bs-border-color); background-image: linear-gradient(var(--bs-border-color) 1px, transparent 1px); }
+.cal-col .cal-ev { position: absolute; margin: 0; display: flex; flex-direction: column; justify-content: flex-start; padding-top: .35rem; }
+.cal-mois { margin: 1.7rem 0 .6rem; font-weight: 700; font-size: 1.05rem; }
+.cal-mois:first-child { margin-top: 0; }
+.cal-mois::first-letter { text-transform: uppercase; }
+.cal-ligne { display: grid; grid-template-columns: 15rem 1fr; gap: .1rem 1rem; padding: .55rem .9rem; margin-bottom: .4rem; border-left: 4px solid var(--b); border-radius: 4px; background: var(--f); color: var(--t); }
+.cal-ligne div span { display: block; font-size: .85rem; }
+.cal-detail:not(.ouvert) { display: none; }
+.cal-detail { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin-top: .9rem; padding: .7rem 1rem; border-left: 4px solid var(--b); border-radius: 4px; background: var(--f); color: var(--t); }
+.cal-legende { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.cal-cle { padding: .1rem .6rem; border-left: 3px solid var(--b); border-radius: 3px; background: var(--f); color: var(--t); font-size: .82rem; }
+@media (max-width: 719px) { .cal-ligne { grid-template-columns: 1fr; } .cal-vues { margin-left: 0; } }
+
+/* =================================================================
+   Annales : une case par année
+   ================================================================= */
+.annees { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 1.2rem; margin: 1.6rem 0 2.4rem; }
+.annee { border: 1px solid var(--bs-border-color); border-radius: 10px; overflow: hidden; }
+.annee > p:first-child { margin: 0; padding: .7rem 1.2rem; background: var(--bandeau); font-size: 1.35rem; font-weight: 700; }
+main.content .annee ul { list-style: none; margin: 0; padding: .4rem 1.2rem; }
+main.content .annee li { margin: 0; padding: .7rem 0; line-height: 1.5; }
+.annee li + li { border-top: 1px solid var(--bs-border-color); }
+.annee li a { font-weight: 700; text-decoration: none; }
+.annee li a:hover { text-decoration: underline; }
+.annee li span { display: block; font-size: .9rem; color: var(--bs-secondary-color); }
+.sujet-officiel { margin-top: 3rem; padding-top: 1.6rem; border-top: 1px solid var(--bs-border-color); }
+main.content .sujet-officiel p { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
+.listing-statut.statut { font-size: .8rem; }
+.quarto-listing-table td:has(.listing-statut) { width: 9rem; }
+
+/* Bandeau : le motif s'estompe derrière le texte, et disparaît sur téléphone */
+.bandeau #title-block-header { clip-path: inset(-3rem -100vmax 0); }
+.bandeau #title-block-header::after {
+  right: -5rem; width: min(38rem, 62%);
+  -webkit-mask: url(images/motif.svg) right center / auto 100% no-repeat, linear-gradient(90deg, transparent 4%, #000 45%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  mask: url(images/motif.svg) right center / auto 100% no-repeat, linear-gradient(90deg, transparent 4%, #000 45%); mask-composite: intersect;
+}
+.bandeau #title-block-header .subtitle { max-width: 25rem; }
+@media (max-width: 991px) { .bandeau #title-block-header::after { display: none; } .accueil #title-block-header { padding: 1.6rem 0 1.5rem; } }
+.accueil .tuiles { margin-bottom: 3.2rem; }
+
+/* Pied de page : le lien « Faire part d'un problème » reste à droite, sur une ligne */
+.nav-footer .nav-footer-center { display: none; }
+.nav-footer .nav-footer-left { flex: 1 1 auto; }
+.nav-footer .nav-footer-right { flex: 0 0 auto; white-space: nowrap; padding-left: 2rem; }
+@media (max-width: 767px) { .nav-footer .nav-footer-right { padding-left: 0; } }
+
+/* Téléphone : le titre est déjà dans la barre du haut, donc pas de bandeau vide sans sous-titre */
+@media (max-width: 991px) {
+  .bandeau #title-block-header:not(:has(.subtitle:not(:empty))) { display: none; }
+  .bandeau #title-block-header:not(:has(.subtitle:not(:empty))) + * { margin-top: 1.6rem; }
+}
+@media (min-width: 768px) {
+  .nav-footer { flex-wrap: nowrap !important; align-items: center; }
+  .nav-footer .nav-footer-left { flex: 1 1 0; min-width: 0; }
+}
+@media (max-width: 767px) { .nav-footer .nav-footer-right { width: 100%; text-align: right; margin-top: .6rem; } }
+
+/* Téléphone : chaque ligne des pages-tableaux s'affiche en bloc, sans défilement */
+@media (max-width: 700px) {
+  .quarto-listing-table thead { display: none; }
+  .quarto-listing-table tbody, .quarto-listing-table tr { display: block; width: 100%; }
+  .quarto-listing-table tr { padding: .8rem 0; border-bottom: 1px solid var(--bs-border-color); }
+  main.content .quarto-listing-table td { display: block; width: auto !important; padding: .15rem .3rem !important; border: 0; background: none !important; box-shadow: none !important; }
+  .quarto-listing-table a.listing-title { font-weight: 700; }
+}

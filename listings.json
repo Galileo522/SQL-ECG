@@ -1,0 +1,28 @@
+[
+  {
+    "listing": "/td.html",
+    "items": [
+      "/td/td1-selection.html",
+      "/td/td2-jointures.html",
+      "/td/td3-modifier-agreger.html",
+      "/td/td4-sujet-concours.html"
+    ]
+  },
+  {
+    "listing": "/diapos.html",
+    "items": [
+      "/slides/01-introduction.html"
+    ]
+  },
+  {
+    "listing": "/cours.html",
+    "items": [
+      "/cours/01-modele-relationnel.html",
+      "/cours/02-selection.html",
+      "/cours/03-jointures.html",
+      "/cours/04-creer-modifier.html",
+      "/cours/05-agregats-ensembles.html",
+      "/cours/06-algebre-relationnelle.html"
+    ]
+  }
+]

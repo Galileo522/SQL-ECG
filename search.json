@@ -1,0 +1,1350 @@
+[
+  {
+    "objectID": "td/td4-sujet-concours.html",
+    "href": "td/td4-sujet-concours.html",
+    "title": "TD 4 · Sujet type concours",
+    "section": "",
+    "text": "NoteMode d’emploi\n\n\n\nCe sujet est écrit dans le style des épreuves de mathématiques appliquées. Traitez-le d’abord sur papier, en temps limité, sans revenir au cours. Utilisez ensuite les cadres pour tester et vérifier vos réponses. Si vous bloquez sur une question, ouvrez Indice 1, puis Indice 2.",
+    "crumbs": [
+      "TD",
+      "TD 4 · Sujet type concours"
+    ]
+  },
+  {
+    "objectID": "td/td4-sujet-concours.html#énoncé",
+    "href": "td/td4-sujet-concours.html#énoncé",
+    "title": "TD 4 · Sujet type concours",
+    "section": "Énoncé",
+    "text": "Énoncé\nUne agglomération gère un service de vélos en libre-service. Les vélos sont garés dans des stations ; un abonné emprunte un vélo dans une station de départ et le dépose dans une station d’arrivée. Les données sont stockées dans une base de données relationnelle formée des quatre tables suivantes.\n\nLa table stations décrit les stations : identifiant id_station (entier, clé primaire), nom nom (texte), quartier quartier (texte), nombre de places capacite (entier).\nLa table velos décrit les vélos : identifiant id_velo (entier, clé primaire), modèle modele (texte), electrique (entier valant 1 si le vélo est électrique, 0 sinon), année de mise en service annee_mise_en_service (entier).\nLa table abonnes décrit les abonnés : identifiant id_abonne (entier, clé primaire), nom, prenom, formule d’abonnement formule (texte valant 'annuel' ou 'mensuel'), année de naissance annee_naissance (entier).\nLa table trajets enregistre chaque trajet : identifiant id_trajet (entier, clé primaire), vélo utilisé id_velo, abonné id_abonne, station de départ id_depart, station d’arrivée id_arrivee, date date_trajet (texte au format 'AAAA-MM-JJ') et durée duree en minutes (entier).\n\nVoici un extrait de la table stations :\n\n\n\nid_station\nnom\nquartier\ncapacite\n\n\n\n\n1\nGare\nCentre\n30\n\n\n2\nUniversité\nCampus\n25\n\n\n3\nMarché\nCentre\n20",
+    "crumbs": [
+      "TD",
+      "TD 4 · Sujet type concours"
+    ]
+  },
+  {
+    "objectID": "td/td4-sujet-concours.html#partie-a-le-schéma",
+    "href": "td/td4-sujet-concours.html#partie-a-le-schéma",
+    "title": "TD 4 · Sujet type concours",
+    "section": "Partie A · Le schéma",
+    "text": "Partie A · Le schéma\n1. Quelles sont les clés étrangères de la table trajets ? Pour chacune, préciser la table et l’attribut auxquels elle fait référence.\n\nCherchez dans trajets les attributs qui contiennent l’identifiant d’une autre table.\n\n\nIl y en a quatre : id_velo, id_abonne, id_depart et id_arrivee. Les deux dernières désignent une station.\n\n2. Pourquoi la table trajets contient-elle deux clés étrangères qui font référence à la même table ?\n\nQue représentent id_depart et id_arrivee dans un trajet ?\n\n\nUn trajet a une station de départ et une station d’arrivée : ce sont en général deux lignes différentes de stations.\n\n3. Écrire la requête SQL qui a permis de créer la table abonnes.\n\nReprenez le modèle CREATE TABLE du cours : un type par attribut, puis la clé primaire.\n\n\nCinq attributs : id_abonne, nom, prenom, formule et annee_naissance. Clé primaire : id_abonne. Cette table n’a pas de clé étrangère.\n\n\n\n\n\n\n\nAstuceCorrigé de la partie A\n\n\n\n\n\n1. id_velo fait référence à velos(id_velo), id_abonne à abonnes(id_abonne), id_depart et id_arrivee à stations(id_station).\n2. Un trajet relie deux stations, en général différentes : celle de départ et celle d’arrivée. Chacune doit être une station existante, d’où deux références à stations.\n3.\nCREATE TABLE abonnes (\n  id_abonne       INTEGER PRIMARY KEY,\n  nom             TEXT,\n  prenom          TEXT,\n  formule         TEXT,\n  annee_naissance INTEGER\n);",
+    "crumbs": [
+      "TD",
+      "TD 4 · Sujet type concours"
+    ]
+  },
+  {
+    "objectID": "td/td4-sujet-concours.html#partie-b-interroger-la-base",
+    "href": "td/td4-sujet-concours.html#partie-b-interroger-la-base",
+    "title": "TD 4 · Sujet type concours",
+    "section": "Partie B · Interroger la base",
+    "text": "Partie B · Interroger la base\n4. Écrire une requête qui renvoie le modèle et l’année de mise en service des vélos électriques.\n\n\n\n\nUne seule table suffit. Que vaut electrique pour un vélo électrique ?\n\n\nWHERE electrique = 1.\n\n5. Écrire une requête qui renvoie les identifiants des trajets de plus de 40 minutes effectués le 4 mars 2026.\n\n\n\n\nDeux conditions reliées par AND. La date est un texte au format 'AAAA-MM-JJ'.\n\n\nWHERE duree &gt; 40 AND date_trajet = '2026-03-04'.\n\n6. Écrire une requête qui renvoie le nom et le prénom des abonnés ayant effectué un trajet au départ de la station nommée « Gare » (on ne cherchera pas à éliminer les éventuels doublons).\n\n\n\n\nLe nom de la station est dans stations, celui de l’abonné dans abonnes : trajets fait le lien entre les deux.\n\n\nJoignez trajets à abonnes (sur id_abonne) et à stations sur trajets.id_depart = stations.id_station, puis gardez stations.nom = 'Gare'.\n\n7. Écrire une requête qui renvoie, pour chaque trajet effectué avec un vélo électrique, l’identifiant du trajet, sa durée et le nom de l’abonné.\n\n\n\n\nTrois tables : trajets, velos (pour savoir si le vélo est électrique) et abonnes (pour le nom).\n\n\nDeux INNER JOIN à partir de trajets : vers velos sur id_velo, vers abonnes sur id_abonne. Puis la condition velos.electrique = 1.\n\n8. Écrire une requête qui renvoie, pour chaque trajet, son identifiant, le nom de la station de départ et le nom de la station d’arrivée. On pourra utiliser deux fois la table stations, en la renommant avec AS.\n\n\n\n\nChaque ligne du résultat contient deux noms de station différents : la table stations doit donc apparaître deux fois.\n\n\nDonnez-lui deux alias : stations AS d (départ), jointe sur t.id_depart, et stations AS a (arrivée), jointe sur t.id_arrivee. Affichez d.nom et a.nom.\n\n\n\n\n\n\n\nAstuceCorrigé de la partie B\n\n\n\n\n\n-- 4.\nSELECT modele, annee_mise_en_service FROM velos WHERE electrique = 1;\n\n-- 5.\nSELECT id_trajet FROM trajets\nWHERE duree &gt; 40 AND date_trajet = '2026-03-04';\n\n-- 6.\nSELECT abonnes.nom, abonnes.prenom\nFROM trajets\nINNER JOIN abonnes  ON trajets.id_abonne = abonnes.id_abonne\nINNER JOIN stations ON trajets.id_depart = stations.id_station\nWHERE stations.nom = 'Gare';\n\n-- 7.\nSELECT trajets.id_trajet, trajets.duree, abonnes.nom\nFROM trajets\nINNER JOIN velos   ON trajets.id_velo = velos.id_velo\nINNER JOIN abonnes ON trajets.id_abonne = abonnes.id_abonne\nWHERE velos.electrique = 1;\n\n-- 8. La table stations joue deux rôles : départ (d) et arrivée (a).\nSELECT t.id_trajet, d.nom, a.nom\nFROM trajets AS t\nINNER JOIN stations AS d ON t.id_depart  = d.id_station\nINNER JOIN stations AS a ON t.id_arrivee = a.id_station;\nLa question 8 est la plus délicate : avec une seule jointure sur stations, on ne pourrait récupérer qu’un seul des deux noms.",
+    "crumbs": [
+      "TD",
+      "TD 4 · Sujet type concours"
+    ]
+  },
+  {
+    "objectID": "td/td4-sujet-concours.html#partie-c-mettre-à-jour-la-base",
+    "href": "td/td4-sujet-concours.html#partie-c-mettre-à-jour-la-base",
+    "title": "TD 4 · Sujet type concours",
+    "section": "Partie C · Mettre à jour la base",
+    "text": "Partie C · Mettre à jour la base\n9. La station « Marché » est agrandie et compte désormais 24 places. Écrire la requête correspondante.\n\n\n\n\nOn modifie une ligne qui existe déjà : c’est un UPDATE.\n\n\nUPDATE stations SET capacite = … WHERE nom = 'Marché';\n\n10. Le 12 mars 2026, l’abonné n° 8 effectue son premier trajet (identifiant 33) avec le vélo n° 3, de la station n° 1 à la station n° 6, en 18 minutes. Écrire la requête qui l’enregistre.\n\n\n\n\nOn ajoute une ligne : INSERT INTO trajets VALUES (…);, en respectant l’ordre des colonnes donné dans l’énoncé.\n\n\nOrdre : id_trajet, id_velo, id_abonne, id_depart, id_arrivee, date_trajet, duree. La date s’écrit entre apostrophes.\n\n11. Le vélo n° 5, trop usé, est retiré du service. Expliquer pourquoi la requête DELETE FROM velos WHERE id_velo = 5; échoue. Proposer une modification du schéma qui permettrait de retirer un vélo du service sans perdre l’historique de ses trajets.\n\nPensez aux clés étrangères : quelle table fait référence aux vélos ?\n\n\nDes trajets pointent vers le vélo n° 5. Plutôt que supprimer sa ligne, on peut ajouter à velos un attribut qui indique si le vélo est encore en service.\n\n\n\n\n\n\n\nAstuceCorrigé de la partie C\n\n\n\n\n\n-- 9.\nUPDATE stations SET capacite = 24 WHERE nom = 'Marché';\n\n-- 10. Ordre des colonnes : id_trajet, id_velo, id_abonne, id_depart, id_arrivee, date_trajet, duree\nINSERT INTO trajets VALUES (33, 3, 8, 1, 6, '2026-03-12', 18);\n11. Des trajets font référence au vélo n° 5 par leur clé étrangère id_velo ; le supprimer laisserait ces trajets pointer vers un vélo inexistant, ce que le SGBD refuse. Plutôt que de supprimer la ligne, on peut ajouter à velos un attribut en_service (entier valant 1 ou 0), puis écrire UPDATE velos SET en_service = 0 WHERE id_velo = 5;.",
+    "crumbs": [
+      "TD",
+      "TD 4 · Sujet type concours"
+    ]
+  },
+  {
+    "objectID": "td/td4-sujet-concours.html#partie-d-statistiques",
+    "href": "td/td4-sujet-concours.html#partie-d-statistiques",
+    "title": "TD 4 · Sujet type concours",
+    "section": "Partie D · Statistiques",
+    "text": "Partie D · Statistiques\nOn rappelle que COUNT(*) renvoie le nombre de lignes du résultat, que AVG(attribut) en renvoie la moyenne des valeurs de l’attribut, et que R1 EXCEPT R2 renvoie les lignes du résultat de la requête R1 qui ne figurent pas dans celui de R2.\n12. Écrire une requête qui renvoie la durée moyenne des trajets effectués avec un vélo électrique.\n\n\n\n\nUne moyenne se calcule avec AVG. L’information « électrique » est dans la table velos.\n\n\nAVG(trajets.duree), une jointure trajets–velos sur id_velo, puis WHERE velos.electrique = 1.\n\n13. Écrire une requête qui renvoie le nombre de trajets arrivés à la station « Université ».\n\n\n\n\nCOUNT(*) après une jointure avec stations. Mais sur quelle clé étrangère de trajets faut-il joindre ?\n\n\nOn compte les arrivées : la jointure se fait sur id_arrivee (et non sur id_depart), puis WHERE stations.nom = 'Université'.\n\n14. Écrire une requête qui renvoie les identifiants des abonnés qui n’ont effectué aucun trajet.\n\n\n\n\n« Aucun trajet » = tous les abonnés, sauf ceux qui apparaissent dans trajets.\n\n\nSELECT id_abonne FROM abonnes, puis EXCEPT, puis les identifiants d’abonnés présents dans trajets.\n\n15. (Plus difficile.) On admet que la requête SELECT a, SUM(b) FROM T GROUP BY a renvoie, pour chaque valeur de l’attribut a, la somme des valeurs de b sur les lignes de T correspondantes. Écrire une requête qui renvoie, pour chaque abonné ayant roulé, son nom et la durée totale de ses trajets.\n\n\n\n\nJoignez trajets et abonnes, puis utilisez le GROUP BY défini dans l’énoncé pour regrouper les trajets par abonné.\n\n\nSUM(trajets.duree) dans le SELECT, et GROUP BY abonnes.id_abonne : on regroupe par identifiant, car deux abonnés peuvent porter le même nom.\n\n\n\n\n\n\n\nAstuceCorrigé de la partie D\n\n\n\n\n\n-- 12.\nSELECT AVG(trajets.duree)\nFROM trajets\nINNER JOIN velos ON trajets.id_velo = velos.id_velo\nWHERE velos.electrique = 1;\n\n-- 13. La jointure se fait sur la station d'ARRIVÉE.\nSELECT COUNT(*)\nFROM trajets\nINNER JOIN stations ON trajets.id_arrivee = stations.id_station\nWHERE stations.nom = 'Université';\n\n-- 14.\nSELECT id_abonne FROM abonnes\nEXCEPT\nSELECT id_abonne FROM trajets;\n\n-- 15. On regroupe par abonné (par son identifiant : deux abonnés peuvent avoir le même nom).\nSELECT abonnes.nom, SUM(trajets.duree)\nFROM trajets\nINNER JOIN abonnes ON trajets.id_abonne = abonnes.id_abonne\nGROUP BY abonnes.id_abonne;",
+    "crumbs": [
+      "TD",
+      "TD 4 · Sujet type concours"
+    ]
+  },
+  {
+    "objectID": "td/td2-jointures.html",
+    "href": "td/td2-jointures.html",
+    "title": "TD 2 · Jointures",
+    "section": "",
+    "text": "auteurs(id_auteur, nom, prenom, nationalite)\nlivres(id_livre, titre, #id_auteur, annee_parution, genre, exemplaires)\nadherents(id_adherent, nom, prenom, annee_naissance, ville)\nemprunts(id_emprunt, #id_livre, #id_adherent, date_emprunt, rendu)\nPour chaque question, commencez par repérer les tables nécessaires et le chemin de clés qui les relie.",
+    "crumbs": [
+      "TD",
+      "TD 2 · Jointures"
+    ]
+  },
+  {
+    "objectID": "td/td2-jointures.html#exercice-1-livres-et-auteurs",
+    "href": "td/td2-jointures.html#exercice-1-livres-et-auteurs",
+    "title": "TD 2 · Jointures",
+    "section": "Exercice 1 · Livres et auteurs",
+    "text": "Exercice 1 · Livres et auteurs\nLe titre de chaque livre, avec le nom de son auteur.\n\n\n\n\nLe titre est dans livres, le nom de l’auteur dans auteurs : il faut relier ces deux tables par une jointure.\n\n\nLa clé étrangère id_auteur de livres pointe vers auteurs : ON livres.id_auteur = auteurs.id_auteur.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT livres.titre, auteurs.nom\nFROM livres\nINNER JOIN auteurs ON livres.id_auteur = auteurs.id_auteur;",
+    "crumbs": [
+      "TD",
+      "TD 2 · Jointures"
+    ]
+  },
+  {
+    "objectID": "td/td2-jointures.html#exercice-2-littérature-française",
+    "href": "td/td2-jointures.html#exercice-2-littérature-française",
+    "title": "TD 2 · Jointures",
+    "section": "Exercice 2 · Littérature française",
+    "text": "Exercice 2 · Littérature française\nLes titres des livres écrits par des auteurs de nationalité française.\n\n\n\n\nC’est la même jointure qu’à l’exercice 1 : il suffit d’ajouter une condition.\n\n\nLa nationalité est un attribut de la table auteurs : WHERE auteurs.nationalite = 'française'.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT livres.titre\nFROM livres\nINNER JOIN auteurs ON livres.id_auteur = auteurs.id_auteur\nWHERE auteurs.nationalite = 'française';",
+    "crumbs": [
+      "TD",
+      "TD 2 · Jointures"
+    ]
+  },
+  {
+    "objectID": "td/td2-jointures.html#exercice-3-ce-qui-nest-pas-rentré",
+    "href": "td/td2-jointures.html#exercice-3-ce-qui-nest-pas-rentré",
+    "title": "TD 2 · Jointures",
+    "section": "Exercice 3 · Ce qui n’est pas rentré",
+    "text": "Exercice 3 · Ce qui n’est pas rentré\nPour chaque emprunt non rendu : le titre du livre et la date de l’emprunt.\n\n\n\n\nDans quelles tables se trouvent la date de l’emprunt, l’information « rendu ou non » et le titre du livre ?\n\n\nJoignez emprunts et livres sur id_livre, puis gardez les lignes où emprunts.rendu = 0.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT livres.titre, emprunts.date_emprunt\nFROM emprunts\nINNER JOIN livres ON emprunts.id_livre = livres.id_livre\nWHERE emprunts.rendu = 0;",
+    "crumbs": [
+      "TD",
+      "TD 2 · Jointures"
+    ]
+  },
+  {
+    "objectID": "td/td2-jointures.html#exercice-4-les-lecteurs-de-1984",
+    "href": "td/td2-jointures.html#exercice-4-les-lecteurs-de-1984",
+    "title": "TD 2 · Jointures",
+    "section": "Exercice 4 · Les lecteurs de 1984",
+    "text": "Exercice 4 · Les lecteurs de 1984\nLe nom et le prénom des adhérents qui ont emprunté 1984.\n\n\n\n\nOn part d’un titre (table livres) pour arriver à des noms (table adherents). Aucune clé ne relie directement ces deux tables : laquelle fait le lien ?\n\n\nLa table emprunts contient id_livre et id_adherent. Partez de FROM emprunts, puis faites une jointure vers livres et une autre vers adherents. Attention : '1984' est un titre, donc un texte entre apostrophes.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nLa table emprunts est au centre : elle relie livres et adhérents.\nSELECT adherents.nom, adherents.prenom\nFROM emprunts\nINNER JOIN livres    ON emprunts.id_livre = livres.id_livre\nINNER JOIN adherents ON emprunts.id_adherent = adherents.id_adherent\nWHERE livres.titre = '1984';\nAttention : '1984' est un titre, donc un texte, entre apostrophes.",
+    "crumbs": [
+      "TD",
+      "TD 2 · Jointures"
+    ]
+  },
+  {
+    "objectID": "td/td2-jointures.html#exercice-5-lhistorique-de-sofia",
+    "href": "td/td2-jointures.html#exercice-5-lhistorique-de-sofia",
+    "title": "TD 2 · Jointures",
+    "section": "Exercice 5 · L’historique de Sofia",
+    "text": "Exercice 5 · L’historique de Sofia\nLes titres et les dates d’emprunt des livres empruntés par Sofia Garcia.\n\n\n\n\nLe chemin est le même qu’à l’exercice 4 : livres ← emprunts → adherents.\n\n\nDeux conditions dans le WHERE, sur adherents.nom et sur adherents.prenom, reliées par AND.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT livres.titre, emprunts.date_emprunt\nFROM emprunts\nINNER JOIN livres    ON emprunts.id_livre = livres.id_livre\nINNER JOIN adherents ON emprunts.id_adherent = adherents.id_adherent\nWHERE adherents.nom = 'Garcia' AND adherents.prenom = 'Sofia';",
+    "crumbs": [
+      "TD",
+      "TD 2 · Jointures"
+    ]
+  },
+  {
+    "objectID": "td/td2-jointures.html#exercice-6-quatre-tables",
+    "href": "td/td2-jointures.html#exercice-6-quatre-tables",
+    "title": "TD 2 · Jointures",
+    "section": "Exercice 6 · Quatre tables",
+    "text": "Exercice 6 · Quatre tables\nLe nom des auteurs dont au moins un livre a été emprunté par un adhérent habitant à Massy, sans doublon (DISTINCT, non exigible).\n\n\n\n\nAvant d’écrire la requête, notez le chemin de clés entre auteurs (ce qu’on affiche) et adherents (la ville sur laquelle on filtre).\n\n\nChemin : auteurs → livres → emprunts → adherents, donc trois INNER JOIN. Écrivez DISTINCT après SELECT pour éviter les doublons.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nChemin : auteurs → livres → emprunts → adherents.\nSELECT DISTINCT auteurs.nom\nFROM auteurs\nINNER JOIN livres    ON livres.id_auteur = auteurs.id_auteur\nINNER JOIN emprunts  ON emprunts.id_livre = livres.id_livre\nINNER JOIN adherents ON adherents.id_adherent = emprunts.id_adherent\nWHERE adherents.ville = 'Massy';",
+    "crumbs": [
+      "TD",
+      "TD 2 · Jointures"
+    ]
+  },
+  {
+    "objectID": "td/td2-jointures.html#exercice-7-trouver-lerreur",
+    "href": "td/td2-jointures.html#exercice-7-trouver-lerreur",
+    "title": "TD 2 · Jointures",
+    "section": "Exercice 7 · Trouver l’erreur",
+    "text": "Exercice 7 · Trouver l’erreur\nChacune de ces requêtes veut afficher le titre des livres empruntés par l’adhérent n° 3. Exécutez-les, expliquez ce qui ne va pas, puis corrigez-les.\n\n-- Requête A\nSELECT titre\nFROM emprunts\nINNER JOIN livres ON id_livre = id_livre\nWHERE id_adherent = 3;\n\n\n-- Requête B\nSELECT livres.titre\nFROM emprunts\nINNER JOIN livres ON emprunts.id_emprunt = livres.id_livre\nWHERE emprunts.id_adherent = 3;\n\n\nExécutez chaque requête et lisez attentivement le message ou le résultat. Pour la requête A, SQLite indique ce qui le gêne.\n\n\nA : à quelle table appartient id_livre ? Il y en a deux. B : la condition ON relie-t-elle une clé étrangère à la clé primaire qu’elle référence ?\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nRequête A : id_livre existe dans les deux tables ; SQLite refuse la requête (ambiguous column name). Il faut préfixer : ON emprunts.id_livre = livres.id_livre.\nRequête B : elle s’exécute, mais relie l’identifiant de l’emprunt à celui du livre, ce qui n’a aucun sens : le résultat est faux sans le moindre message d’erreur. La condition doit suivre la clé étrangère.\nSELECT livres.titre\nFROM emprunts\nINNER JOIN livres ON emprunts.id_livre = livres.id_livre\nWHERE emprunts.id_adherent = 3;",
+    "crumbs": [
+      "TD",
+      "TD 2 · Jointures"
+    ]
+  },
+  {
+    "objectID": "td.html",
+    "href": "td.html",
+    "title": "TD",
+    "section": "",
+    "text": "Chaque exercice se fait dans un cadre exécutable : le bouton Vérifier compare votre résultat au résultat attendu. Si vous bloquez, deux indices successifs vous mettent sur la voie. Le corrigé est à la fin de chaque exercice : gardez-le SEULEMENT pour comparer.\n\n\n\n\n\n\n\n\n\n\nTitre\n\n\n\nDescription\n\n\n\n\n\n\n\n\nTD 1 · Interroger une table\n\n\nSELECT, WHERE, AND / OR / NOT · base bibliotheque · après le chapitre 2\n\n\n\n\n\n\nTD 2 · Jointures\n\n\nINNER JOIN … ON sur deux, trois et quatre tables · base bibliotheque · après le chapitre 3\n\n\n\n\n\n\nTD 3 · Modifier la base et résumer les données\n\n\nCREATE, INSERT, UPDATE, DELETE · agrégats et EXCEPT · base bibliotheque · après les chapitres 4 et 5\n\n\n\n\n\n\nTD 4 · Sujet type concours\n\n\nUn service de vélos en libre-service · environ 45 minutes · base velos\n\n\n\n\n\n\nAucun article correspondant",
+    "crumbs": [
+      "TD"
+    ]
+  },
+  {
+    "objectID": "programme.html",
+    "href": "programme.html",
+    "title": "Le programme officiel",
+    "section": "",
+    "text": "Le SQL est le grand “nouveau” des programmes d’ECG et des sujets de concours. Pour faire simple, c’est l’outil qu’utilisent les administrations, les banques, les assurances ou la finance pour stocker et interroger de grands volumes de données, à travers un logiciel spécialisé (le SGBD) et un langage de requêtes (SQL). (C’est notamment très utile pour éviter d’avoir à chercher dans un tableur de plusieurs milliers de lignes.)",
+    "crumbs": [
+      "Le programme"
+    ]
+  },
+  {
+    "objectID": "programme.html#notions-et-vocabulaire",
+    "href": "programme.html#notions-et-vocabulaire",
+    "title": "Le programme officiel",
+    "section": "Notions et vocabulaire",
+    "text": "Notions et vocabulaire\n\n\n\nNotion\nCe qu’il faut savoir\nSur le site\n\n\n\n\nModèle relationnel\nrelation, attribut, domaine, clé primaire, clé étrangère, schéma relationnel\nChapitre 1\n\n\nVocabulaire des tables\ntable, champ, colonne, schéma de table, enregistrement (ligne), types de données\nChapitre 1\n\n\nDomaines\ntraités de façon informelle : seulement les entiers (INTEGER) et le texte (TEXT)\nChapitre 1\n\n\nOpérateurs\narithmétiques + - * ; comparaison = &lt;&gt; &lt; &lt;= &gt; &gt;= ; logiques AND OR NOT\nChapitre 2",
+    "crumbs": [
+      "Le programme"
+    ]
+  },
+  {
+    "objectID": "programme.html#commandes",
+    "href": "programme.html#commandes",
+    "title": "Le programme officiel",
+    "section": "Commandes",
+    "text": "Commandes\n\n\n\nCommande\nStatut\nSur le site\n\n\n\n\nSELECT colonnes FROM table\nexigible\nChapitre 2\n\n\nWHERE\nexigible\nChapitre 2\n\n\nSELECT * FROM t1 INNER JOIN t2 ON … (condition : conjonction d’égalités)\nexigible\nChapitre 3\n\n\nCREATE TABLE\nexigible\nChapitre 4\n\n\nINSERT INTO … VALUES\nexigible\nChapitre 4\n\n\nUPDATE … SET … WHERE\nexigible\nChapitre 4\n\n\nDELETE FROM … WHERE\nexigible\nChapitre 4\n\n\nMIN, MAX, SUM, AVG, COUNT\nnon exigible\nChapitre 5\n\n\nDISTINCT, ORDER BY\nnon exigible\nChapitre 2\n\n\nUNION, INTERSECT, EXCEPT\nnon exigible\nChapitre 5\n\n\nProjection, sélection, renommage, produit cartésien\nnon exigible\nChapitre 6\n\n\nGROUP BY, sous-requêtes\nhors programme\nChapitre 5\n\n\n\nLe programme précise qu’aucune autre jointure que INNER JOIN … ON n’est au programme. (la jointure étant l’opération qui permet de fusionner plusieurs tables.)",
+    "crumbs": [
+      "Le programme"
+    ]
+  },
+  {
+    "objectID": "programme.html#exigible-non-exigible-ce-que-ça-change",
+    "href": "programme.html#exigible-non-exigible-ce-que-ça-change",
+    "title": "Le programme officiel",
+    "section": "Exigible, non exigible : ce que ça change",
+    "text": "Exigible, non exigible : ce que ça change\n\nExigible : vous devez savoir les écrire sans aide le jour du concours.\nNon exigible : le programme autorise l’utilisation de ces commandes, elles seront d’ailleurs très probablement rappelées en annexe.\nHors programme : un sujet peut quand même proposer une commande en la définissant dans l’énoncé (par exemple GROUP BY). Il suffit alors de suivre la définition donnée.\n\n\n\n\n\n\n\nNoteSource\n\n\n\n\n\nProgrammes de mathématiques appliquées - informatique",
+    "crumbs": [
+      "Le programme"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "SQL",
+    "section": "",
+    "text": "Commencer le cours Ouvrir le bac à sable",
+    "crumbs": [
+      "Accueil"
+    ]
+  },
+  {
+    "objectID": "index.html#prochaines-dates",
+    "href": "index.html#prochaines-dates",
+    "title": "SQL",
+    "section": "Prochaines dates",
+    "text": "Prochaines dates\n\n\n\nVoir tout le calendrier",
+    "crumbs": [
+      "Accueil"
+    ]
+  },
+  {
+    "objectID": "diapos.html",
+    "href": "diapos.html",
+    "title": "Diapositives",
+    "section": "",
+    "text": "Trier par\n      Ordre par défaut\n      \n        Date - Le plus ancien\n      \n      \n        Date - Le plus récent\n      \n      \n        Présentation\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nPrésentation\n\n\n\nContenu\n\n\n\nDate\n\n\n\n\n\n\n\n\nBases de données et SQL\n\n\nPourquoi des bases de données, le modèle relationnel, la forme d’une requête et la jointure.\n\n\n7 septembre 2026\n\n\n\n\n\n\nAucun article correspondant",
+    "crumbs": [
+      "Diapositives"
+    ]
+  },
+  {
+    "objectID": "cours/05-agregats-ensembles.html",
+    "href": "cours/05-agregats-ensembles.html",
+    "title": "5. Agrégats et opérations ensemblistes",
+    "section": "",
+    "text": "NoteStatut\n\n\n\nTout ce chapitre est non exigible : un sujet qui s’en sert le rappelle en principe dans l’énoncé. Ces commandes reviennent pourtant très souvent, et elles rendent les requêtes bien plus utiles. La dernière partie (GROUP BY, sous-requêtes) est hors programme.",
+    "crumbs": [
+      "Cours",
+      "5. Agrégats et opérations ensemblistes"
+    ]
+  },
+  {
+    "objectID": "cours/05-agregats-ensembles.html#fonctions-dagrégation",
+    "href": "cours/05-agregats-ensembles.html#fonctions-dagrégation",
+    "title": "5. Agrégats et opérations ensemblistes",
+    "section": "Fonctions d’agrégation",
+    "text": "Fonctions d’agrégation\nUne fonction d’agrégation résume toute une colonne en une seule valeur :\n\n\n\n\n\n\n\nFonction\nRésultat\n\n\n\n\nCOUNT(*)\nle nombre de lignes\n\n\nSUM(colonne)\nla somme des valeurs\n\n\nAVG(colonne)\nla moyenne des valeurs\n\n\nMIN(colonne), MAX(colonne)\nla plus petite, la plus grande valeur\n\n\n\n\nSELECT COUNT(*), MIN(prix), MAX(prix), AVG(prix)\nFROM produits;\n\nLe WHERE s’applique avant l’agrégation : on résume seulement les lignes retenues.\n\n-- Nombre de clients parisiens\nSELECT COUNT(*) AS nb_parisiens\nFROM clients\nWHERE ville = 'Paris';\n\nOn peut agréger le résultat d’une jointure, ou une expression calculée :\n\n-- Montant total de la commande n° 1\nSELECT SUM(produits.prix * lignes.quantite) AS montant\nFROM lignes\nINNER JOIN produits ON produits.id_produit = lignes.id_produit\nWHERE lignes.id_commande = 1;\n\nCOUNT(DISTINCT colonne) compte les valeurs différentes : SELECT COUNT(DISTINCT ville) FROM clients donne le nombre de villes distinctes.\n\n\n\n\n\n\nAvertissementDeux pièges\n\n\n\n\nUne fonction d’agrégation ne peut pas figurer dans un WHERE : WHERE prix = MAX(prix) est refusé.\nNe mélangez pas une colonne ordinaire et un agrégat dans le SELECT (SELECT libelle, MAX(prix) …) : la norme SQL l’interdit, et SQLite, qui l’accepte, renvoie une ligne choisie selon ses propres règles. Pour trouver le produit le plus cher, triez avec ORDER BY prix DESC et lisez la première ligne, ou utilisez une sous-requête (voir plus bas).",
+    "crumbs": [
+      "Cours",
+      "5. Agrégats et opérations ensemblistes"
+    ]
+  },
+  {
+    "objectID": "cours/05-agregats-ensembles.html#opérations-ensemblistes",
+    "href": "cours/05-agregats-ensembles.html#opérations-ensemblistes",
+    "title": "5. Agrégats et opérations ensemblistes",
+    "section": "Opérations ensemblistes",
+    "text": "Opérations ensemblistes\nLe résultat d’une requête est un ensemble de lignes. On peut combiner les résultats de deux requêtes qui ont le même nombre de colonnes (de types compatibles) :\n\n\n\n\n\n\n\n\nOpérateur\nRésultat\nEn maths\n\n\n\n\nR1 UNION R2\nles lignes de R1 ou de R2\n\\(R_1 \\cup R_2\\)\n\n\nR1 INTERSECT R2\nles lignes à la fois dans R1 et dans R2\n\\(R_1 \\cap R_2\\)\n\n\nR1 EXCEPT R2\nles lignes de R1 qui ne sont pas dans R2\n\\(R_1 \\setminus R_2\\)\n\n\n\nComme des ensembles, ces résultats ne contiennent pas de doublons.\n\n-- Les clients qui n'ont jamais commandé\nSELECT id_client FROM clients\nEXCEPT\nSELECT id_client FROM commandes;\n\n\n-- Les clients qui ont commandé en 2025 ET en 2026\nSELECT id_client FROM commandes WHERE date_commande &lt; '2026-01-01'\nINTERSECT\nSELECT id_client FROM commandes WHERE date_commande &gt;= '2026-01-01';\n\n\n\n\n\n\n\nAstuceAvec une jointure, sans opération ensembliste\n\n\n\nUne intersection sur une même table s’écrit souvent plus simplement avec AND. Mais attention : « les clients qui ont commandé en 2025 et en 2026 » ne s’écrit pas WHERE date_commande &lt; '2026-01-01' AND date_commande &gt;= '2026-01-01', qui ne renvoie rien (aucune commande n’a deux dates). La condition porte sur deux lignes différentes : INTERSECT est alors l’outil naturel.",
+    "crumbs": [
+      "Cours",
+      "5. Agrégats et opérations ensemblistes"
+    ]
+  },
+  {
+    "objectID": "cours/05-agregats-ensembles.html#exercices",
+    "href": "cours/05-agregats-ensembles.html#exercices",
+    "title": "5. Agrégats et opérations ensemblistes",
+    "section": "Exercices",
+    "text": "Exercices\nExercice 1. Le nombre de commandes passées en 2025.\n\n\n\nExercice 2. Le prix moyen des produits de la catégorie « Informatique ».\n\n\n\nExercice 3. Le nombre total de cahiers grands carreaux vendus (somme des quantités).\n\n\n\nExercice 4. Les identifiants des produits qui n’ont jamais été commandés par un client parisien.\n\n\n\n\n\n\n\n\n\nAstuceCorrigés\n\n\n\n\n\n-- Exercice 1\nSELECT COUNT(*) FROM commandes\nWHERE date_commande &gt;= '2025-01-01' AND date_commande &lt; '2026-01-01';\n\n-- Exercice 2\nSELECT AVG(prix) FROM produits WHERE categorie = 'Informatique';\n\n-- Exercice 3\nSELECT SUM(lignes.quantite)\nFROM lignes\nINNER JOIN produits ON produits.id_produit = lignes.id_produit\nWHERE produits.libelle = 'Cahier grands carreaux';\n\n-- Exercice 4 : tous les produits, privés de ceux achetés par des Parisiens\nSELECT id_produit FROM produits\nEXCEPT\nSELECT lignes.id_produit\nFROM lignes\nINNER JOIN commandes ON commandes.id_commande = lignes.id_commande\nINNER JOIN clients   ON clients.id_client = commandes.id_client\nWHERE clients.ville = 'Paris';",
+    "crumbs": [
+      "Cours",
+      "5. Agrégats et opérations ensemblistes"
+    ]
+  },
+  {
+    "objectID": "cours/05-agregats-ensembles.html#pour-aller-plus-loin",
+    "href": "cours/05-agregats-ensembles.html#pour-aller-plus-loin",
+    "title": "5. Agrégats et opérations ensemblistes",
+    "section": "Pour aller plus loin",
+    "text": "Pour aller plus loin\nCes deux outils sont hors programme. Un sujet peut les introduire en les définissant dans l’énoncé : savoir les lire vous fera gagner du temps.\n\nRegrouper : GROUP BY hors programme\nGROUP BY découpe les lignes en groupes (une valeur de la colonne = un groupe) et calcule l’agrégat dans chaque groupe :\n\n-- Nombre de produits et prix moyen par catégorie\nSELECT categorie, COUNT(*) AS nb_produits, AVG(prix) AS prix_moyen\nFROM produits\nGROUP BY categorie;\n\nHAVING filtre ensuite les groupes, comme WHERE filtre les lignes : ajoutez HAVING COUNT(*) &gt;= 3 à la requête ci-dessus.\n\n\nSous-requêtes hors programme\nUne requête qui renvoie une seule valeur peut servir à l’intérieur d’une autre :\n\n-- Le ou les produits les plus chers\nSELECT libelle, prix\nFROM produits\nWHERE prix = (SELECT MAX(prix) FROM produits);",
+    "crumbs": [
+      "Cours",
+      "5. Agrégats et opérations ensemblistes"
+    ]
+  },
+  {
+    "objectID": "cours/03-jointures.html",
+    "href": "cours/03-jointures.html",
+    "title": "3. Croiser des tables : les jointures",
+    "section": "",
+    "text": "Qui a passé la commande n° 2 ? La table commandes ne contient que l’identifiant du client (4) ; son nom est dans la table clients. Pour répondre, il faut imaginer que l’on met côte à côte les lignes des deux tables qui se correspondent : c’est une jointure.",
+    "crumbs": [
+      "Cours",
+      "3. Croiser des tables : les jointures"
+    ]
+  },
+  {
+    "objectID": "cours/03-jointures.html#le-problème",
+    "href": "cours/03-jointures.html#le-problème",
+    "title": "3. Croiser des tables : les jointures",
+    "section": "",
+    "text": "Qui a passé la commande n° 2 ? La table commandes ne contient que l’identifiant du client (4) ; son nom est dans la table clients. Pour répondre, il faut imaginer que l’on met côte à côte les lignes des deux tables qui se correspondent : c’est une jointure.",
+    "crumbs": [
+      "Cours",
+      "3. Croiser des tables : les jointures"
+    ]
+  },
+  {
+    "objectID": "cours/03-jointures.html#inner-join-on",
+    "href": "cours/03-jointures.html#inner-join-on",
+    "title": "3. Croiser des tables : les jointures",
+    "section": "INNER JOIN … ON",
+    "text": "INNER JOIN … ON\nSELECT *\nFROM table1\nINNER JOIN table2 ON table1.cle_etrangere = table2.cle_primaire;\nPour chaque ligne de table1, le SGBD cherche les lignes de table2 qui vérifient la condition après ON, et les accole. Les lignes sans correspondance disparaissent du résultat.\n\nSELECT *\nFROM commandes\nINNER JOIN clients ON commandes.id_client = clients.id_client;\n\nLe résultat a les colonnes des deux tables : id_commande, id_client, date_commande, puis id_client (une seconde fois), nom, prenom… Chaque commande est complétée par la fiche de son client.\n\n\n\n\n\n\nImportantLa condition suit la flèche du schéma\n\n\n\nDans presque toutes les jointures, la condition ON égale une clé étrangère et la clé primaire qu’elle référence. Regardez le schéma (bouton Tables) : la jointure suit une flèche.",
+    "crumbs": [
+      "Cours",
+      "3. Croiser des tables : les jointures"
+    ]
+  },
+  {
+    "objectID": "cours/03-jointures.html#préciser-la-table-table.colonne",
+    "href": "cours/03-jointures.html#préciser-la-table-table.colonne",
+    "title": "3. Croiser des tables : les jointures",
+    "section": "Préciser la table : table.colonne",
+    "text": "Préciser la table : table.colonne\nQuand deux tables ont une colonne de même nom (ici id_client), il faut écrire table.colonne pour lever l’ambiguïté. Sinon, SQLite renvoie l’erreur ambiguous column name. Pour les colonnes qui n’existent que dans une table, le préfixe est facultatif, mais il ne coûte rien et clarifie la lecture.\nOn peut ensuite filtrer et choisir les colonnes comme d’habitude :\n\n-- Qui a passé la commande n° 2, et quand ?\nSELECT clients.prenom, clients.nom, commandes.date_commande\nFROM commandes\nINNER JOIN clients ON commandes.id_client = clients.id_client\nWHERE commandes.id_commande = 2;\n\n\nAlias de tables\nPour alléger l’écriture, on peut donner un nom court à chaque table dans le FROM (c’est un renommage, non exigible) :\n\nSELECT c.prenom, c.nom, co.date_commande\nFROM commandes AS co\nINNER JOIN clients AS c ON co.id_client = c.id_client\nWHERE co.id_commande = 2;",
+    "crumbs": [
+      "Cours",
+      "3. Croiser des tables : les jointures"
+    ]
+  },
+  {
+    "objectID": "cours/03-jointures.html#joindre-plus-de-deux-tables",
+    "href": "cours/03-jointures.html#joindre-plus-de-deux-tables",
+    "title": "3. Croiser des tables : les jointures",
+    "section": "Joindre plus de deux tables",
+    "text": "Joindre plus de deux tables\nOn enchaîne les INNER JOIN, chacun avec sa condition. Pour connaître les produits achetés par chaque client, on suit le chemin clients → commandes → lignes → produits :\n\nSELECT clients.nom, commandes.date_commande, produits.libelle, lignes.quantite\nFROM clients\nINNER JOIN commandes ON commandes.id_client = clients.id_client\nINNER JOIN lignes    ON lignes.id_commande = commandes.id_commande\nINNER JOIN produits  ON produits.id_produit = lignes.id_produit\nWHERE clients.ville = 'Lyon';\n\n\nCondition à plusieurs égalités\nLe programme autorise une condition ON qui est une conjonction d’égalités, utile quand une clé est formée de plusieurs attributs :\nSELECT *\nFROM t1\nINNER JOIN t2 ON t1.a = t2.a AND t1.b = t2.b;\nAucune autre forme de jointure n’est au programme.",
+    "crumbs": [
+      "Cours",
+      "3. Croiser des tables : les jointures"
+    ]
+  },
+  {
+    "objectID": "cours/03-jointures.html#la-méthode-en-quatre-questions",
+    "href": "cours/03-jointures.html#la-méthode-en-quatre-questions",
+    "title": "3. Croiser des tables : les jointures",
+    "section": "La méthode, en quatre questions",
+    "text": "La méthode, en quatre questions\n\nQuelles informations veut-on afficher, et quelles conditions impose-t-on ? Dans quelles tables sont-elles ?\nQuel chemin de clés relie ces tables dans le schéma ? Les tables intermédiaires du chemin doivent figurer dans la jointure, même si on n’affiche rien d’elles.\nÉcrire le FROM … INNER JOIN … ON … en suivant ce chemin.\nAjouter le WHERE, puis choisir les colonnes du SELECT.\n\n\n\n\n\n\n\nAvertissementLes erreurs classiques\n\n\n\n\nOublier le ON : SQLite accepte FROM a INNER JOIN b sans condition et renvoie alors toutes les combinaisons de lignes (le produit cartésien). Avec 20 commandes et 12 clients, on obtient 240 lignes au lieu de 20.\nRelier les mauvaises colonnes : ON commandes.id_commande = clients.id_client ne veut rien dire, même si SQL l’exécute sans broncher.\nOublier une table intermédiaire : on ne peut pas joindre directement clients et produits, car aucune clé ne les relie.",
+    "crumbs": [
+      "Cours",
+      "3. Croiser des tables : les jointures"
+    ]
+  },
+  {
+    "objectID": "cours/03-jointures.html#exercices",
+    "href": "cours/03-jointures.html#exercices",
+    "title": "3. Croiser des tables : les jointures",
+    "section": "Exercices",
+    "text": "Exercices\nExercice 1. Les dates des commandes passées par Hugo Bernard.\n\n\n\nExercice 2. Le libellé et la quantité de chaque produit de la commande n° 1.\n\n\n\nExercice 3. Le nom et le prénom des clients qui ont acheté un « Casque audio ».\n\n\n\nExercice 4. Pour chaque article commandé par un client lyonnais : le nom du client, le libellé du produit et le montant de la ligne (prix × quantité).\n\n\n\n\n\n\n\n\n\nAstuceCorrigés\n\n\n\n\n\n-- Exercice 1\nSELECT commandes.date_commande\nFROM commandes\nINNER JOIN clients ON commandes.id_client = clients.id_client\nWHERE clients.nom = 'Bernard' AND clients.prenom = 'Hugo';\n\n-- Exercice 2 : inutile de passer par commandes, id_commande est déjà dans lignes\nSELECT produits.libelle, lignes.quantite\nFROM lignes\nINNER JOIN produits ON lignes.id_produit = produits.id_produit\nWHERE lignes.id_commande = 1;\n\n-- Exercice 3 : quatre tables, en suivant les clés\nSELECT clients.nom, clients.prenom\nFROM clients\nINNER JOIN commandes ON commandes.id_client = clients.id_client\nINNER JOIN lignes    ON lignes.id_commande = commandes.id_commande\nINNER JOIN produits  ON produits.id_produit = lignes.id_produit\nWHERE produits.libelle = 'Casque audio';\n\n-- Exercice 4\nSELECT clients.nom, produits.libelle, produits.prix * lignes.quantite\nFROM clients\nINNER JOIN commandes ON commandes.id_client = clients.id_client\nINNER JOIN lignes    ON lignes.id_commande = commandes.id_commande\nINNER JOIN produits  ON produits.id_produit = lignes.id_produit\nWHERE clients.ville = 'Lyon';",
+    "crumbs": [
+      "Cours",
+      "3. Croiser des tables : les jointures"
+    ]
+  },
+  {
+    "objectID": "cours/01-modele-relationnel.html",
+    "href": "cours/01-modele-relationnel.html",
+    "title": "1. Bases de données et modèle relationnel",
+    "section": "",
+    "text": "Pour proposer des points de fidélités, une boutique doit retenir ses clients, ses produits et chaque commande passée. Pour faire ça, on pourrait tout ranger dans un seul grand tableur, mais on recopierait l’adresse d’un client à chacune de ses commandes : c’est lourd, et la moindre faute de frappe crée des incohérences.\nC’est tout l’intérêt d’une base de données relationnelle. Elle range plutôt l’information dans plusieurs tableaux reliés entre eux. Le logiciel qui la gère s’appelle un SGBD (système de gestion de bases de données) : il stocke les données, vérifie qu’elles restent cohérentes, et répond aux questions qu’on lui pose dans un langage dédié, SQL (Structured Query Language).",
+    "crumbs": [
+      "Cours",
+      "1. Bases de données et modèle relationnel"
+    ]
+  },
+  {
+    "objectID": "cours/01-modele-relationnel.html#pourquoi-une-base-de-données",
+    "href": "cours/01-modele-relationnel.html#pourquoi-une-base-de-données",
+    "title": "1. Bases de données et modèle relationnel",
+    "section": "",
+    "text": "Pour proposer des points de fidélités, une boutique doit retenir ses clients, ses produits et chaque commande passée. Pour faire ça, on pourrait tout ranger dans un seul grand tableur, mais on recopierait l’adresse d’un client à chacune de ses commandes : c’est lourd, et la moindre faute de frappe crée des incohérences.\nC’est tout l’intérêt d’une base de données relationnelle. Elle range plutôt l’information dans plusieurs tableaux reliés entre eux. Le logiciel qui la gère s’appelle un SGBD (système de gestion de bases de données) : il stocke les données, vérifie qu’elles restent cohérentes, et répond aux questions qu’on lui pose dans un langage dédié, SQL (Structured Query Language).",
+    "crumbs": [
+      "Cours",
+      "1. Bases de données et modèle relationnel"
+    ]
+  },
+  {
+    "objectID": "cours/01-modele-relationnel.html#le-vocabulaire",
+    "href": "cours/01-modele-relationnel.html#le-vocabulaire",
+    "title": "1. Bases de données et modèle relationnel",
+    "section": "Le vocabulaire",
+    "text": "Le vocabulaire\nVoici la table clients de la base d’exemple boutique (ses quatre premières lignes) :\n\n\n\nid_client\nnom\nprenom\nville\nannee_naissance\n\n\n\n\n1\nMartin\nLéa\nParis\n2004\n\n\n2\nBernard\nHugo\nLyon\n2003\n\n\n3\nDubois\nChloé\nLille\n2005\n\n\n4\nThomas\nNathan\nParis\n1998\n\n\n\n\n\n\n\n\n\n\n\nTerme\nSignification\nDans l’exemple\n\n\n\n\nTable (ou relation)\nun tableau de données portant sur un même sujet\nclients\n\n\nAttribut (ou champ, colonne)\nune caractéristique, avec un nom\nville\n\n\nEnregistrement (ou ligne)\nune entrée de la table, décrite par une valeur de chaque attribut\nLéa Martin, de Paris, née en 2004\n\n\nDomaine (ou type)\nl’ensemble des valeurs permises pour un attribut\nINTEGER pour annee_naissance, TEXT pour ville\n\n\nSchéma de la table\nson nom et la liste de ses attributs avec leurs domaines\nclients(id_client, nom, prenom, ville, annee_naissance)\n\n\n\nAu programme d’ECG, seuls deux domaines sont utilisés : les entiers (INTEGER) et les chaînes de caractères (TEXT). Les autres seront donnés en Annexe.\n\n\n\n\n\n\nNoteUne table n’a pas d’ordre\n\n\n\nLes lignes d’une table ne sont pas rangées dans un ordre particulier, et deux lignes ne peuvent pas être identiques. Mathématiquement, une relation est un ensemble de n-uplets.",
+    "crumbs": [
+      "Cours",
+      "1. Bases de données et modèle relationnel"
+    ]
+  },
+  {
+    "objectID": "cours/01-modele-relationnel.html#clé-primaire",
+    "href": "cours/01-modele-relationnel.html#clé-primaire",
+    "title": "1. Bases de données et modèle relationnel",
+    "section": "Clé primaire",
+    "text": "Clé primaire\nDeux clients peuvent avoir le même nom, habiter la même ville, être nés la même année. Pour les distinguer sans ambiguïté, chaque table possède une clé primaire : un attribut (ou un groupe d’attributs) dont la valeur identifie chaque ligne de façon unique.\nDans clients, la clé primaire est id_client : deux lignes ne peuvent jamais avoir le même id_client. Dans les schémas, on souligne la clé primaire :\n\nclients(id_client, nom, prenom, ville, annee_naissance)\n\nLe SGBD refuse toute insertion qui créerait un doublon de clé primaire.",
+    "crumbs": [
+      "Cours",
+      "1. Bases de données et modèle relationnel"
+    ]
+  },
+  {
+    "objectID": "cours/01-modele-relationnel.html#clé-étrangère",
+    "href": "cours/01-modele-relationnel.html#clé-étrangère",
+    "title": "1. Bases de données et modèle relationnel",
+    "section": "Clé étrangère",
+    "text": "Clé étrangère\nLa table commandes enregistre qui a commandé et quand :\n\n\n\nid_commande\nid_client\ndate_commande\n\n\n\n\n1\n1\n2025-09-02\n\n\n2\n4\n2025-09-05\n\n\n3\n2\n2025-09-12\n\n\n\nPlutôt que de recopier le nom du client, on écrit seulement son identifiant. L’attribut id_client de commandes est une clé étrangère : ses valeurs font référence à la clé primaire d’une autre table, ici clients. La commande n° 2 a été passée par le client n° 4, c’est-à-dire Nathan Thomas.\nLe SGBD vérifie qu’une clé étrangère désigne toujours une ligne qui existe : impossible d’enregistrer une commande pour un client n° 99 qui n’existe pas. On note souvent les clés étrangères avec un # :\n\ncommandes(id_commande, #id_client, date_commande)",
+    "crumbs": [
+      "Cours",
+      "1. Bases de données et modèle relationnel"
+    ]
+  },
+  {
+    "objectID": "cours/01-modele-relationnel.html#le-schéma-relationnel",
+    "href": "cours/01-modele-relationnel.html#le-schéma-relationnel",
+    "title": "1. Bases de données et modèle relationnel",
+    "section": "Le schéma relationnel",
+    "text": "Le schéma relationnel\nLe schéma relationnel d’une base, c’est la liste des schémas de toutes ses tables, avec leurs clés. Celui de la base boutique :\n\nclients(id_client, nom, prenom, ville, annee_naissance)\nproduits(id_produit, libelle, categorie, prix, stock)\ncommandes(id_commande, #id_client, date_commande)\nlignes(#id_commande, #id_produit, quantite)\n\n\n\n\n\n\n\nerDiagram\n  clients ||--o{ commandes : \"passe\"\n  commandes ||--|{ lignes : \"contient\"\n  produits ||--o{ lignes : \"figure dans\"\n  clients {\n    INTEGER id_client PK\n    TEXT nom\n    TEXT prenom\n    TEXT ville\n    INTEGER annee_naissance\n  }\n  commandes {\n    INTEGER id_commande PK\n    INTEGER id_client FK\n    TEXT date_commande\n  }\n  lignes {\n    INTEGER id_commande PK, FK\n    INTEGER id_produit PK, FK\n    INTEGER quantite\n  }\n  produits {\n    INTEGER id_produit PK\n    TEXT libelle\n    TEXT categorie\n    INTEGER prix\n    INTEGER stock\n  }\n\n\n Schéma de la base boutique : chaque flèche va d’une clé étrangère vers la clé primaire qu’elle référence. \n\n\n\nLa table lignes mérite qu’on s’y arrête : une commande peut contenir plusieurs produits, et un produit apparaît dans plusieurs commandes. Chaque ligne de lignes dit « dans la commande c, il y a q exemplaires du produit p ». Sa clé primaire est le couple (id_commande, id_produit) : un même produit n’apparaît qu’une fois par commande, mais chacun des deux attributs, pris seul, peut se répéter.",
+    "crumbs": [
+      "Cours",
+      "1. Bases de données et modèle relationnel"
+    ]
+  },
+  {
+    "objectID": "cours/01-modele-relationnel.html#exercices",
+    "href": "cours/01-modele-relationnel.html#exercices",
+    "title": "1. Bases de données et modèle relationnel",
+    "section": "Exercices",
+    "text": "Exercices\nExercice 1. Dans la table produits, quel attribut est la clé primaire ? Pourquoi libelle ferait-il une moins bonne clé primaire ?\n\n\n\n\n\n\nAstuceRéponse\n\n\n\n\n\nLa clé primaire est id_produit. Le libellé pourrait changer (on renomme un produit) ou être partagé par deux produits différents (deux « Sac à dos » de tailles différentes) : il n’identifie pas les lignes de façon sûre et durable.\n\n\n\nExercice 2. Quelles sont les clés étrangères de la table lignes, et vers quelles tables pointent-elles ?\n\n\n\n\n\n\nAstuceRéponse\n\n\n\n\n\nid_commande fait référence à commandes(id_commande) et id_produit à produits(id_produit). Ici, les deux clés étrangères forment ensemble la clé primaire de lignes.\n\n\n\nExercice 3. Une association veut gérer ses adhérents et les activités auxquelles ils s’inscrivent (un adhérent peut suivre plusieurs activités, une activité accueille plusieurs adhérents). Propose un schéma relationnel en trois tables, avec clés primaires et étrangères.\n\n\n\n\n\n\nAstuceUne solution\n\n\n\n\n\n\nadherents(id_adherent, nom, prenom, telephone)\nactivites(id_activite, intitule, jour, tarif)\ninscriptions(#id_adherent, #id_activite, annee)\n\nC’est le même principe que lignes dans la base boutique : une table d’association dont la clé primaire est formée des deux clés étrangères.\n\n\n\nExercice 4. Pourquoi stocke-t-on id_client dans commandes, plutôt que le nom et la ville du client ?\n\n\n\n\n\n\nAstuceRéponse\n\n\n\n\n\nPour ne stocker chaque information qu’une seule fois. Si Léa Martin déménage, on modifie une seule ligne de clients, et toutes ses commandes restent à jour automatiquement. Recopier la ville dans chaque commande créerait des doublons, puis des incohérences dès qu’une copie ne serait pas modifiée.",
+    "crumbs": [
+      "Cours",
+      "1. Bases de données et modèle relationnel"
+    ]
+  },
+  {
+    "objectID": "calendrier.html",
+    "href": "calendrier.html",
+    "title": "Calendrier",
+    "section": "",
+    "text": "Le calendrier a besoin de JavaScript pour s’afficher.\n\nCliquez sur un événement pour voir le détail. L’administrateur se réserve le droit de modifier ces dates, ces dernières ayant été relevées le 21 décembre 2026 : seuls font foi votre convocation et les sites officiels, concours-bce.com et ecricome.org.",
+    "crumbs": [
+      "Calendrier"
+    ]
+  },
+  {
+    "objectID": "bac-a-sable.html",
+    "href": "bac-a-sable.html",
+    "title": "Bac à sable",
+    "section": "",
+    "text": "Choisissez une base, écrivez une ou plusieurs requêtes séparées par des points-virgules, puis Exécuter (ou Ctrl + Entrée).\n\n-- Le chiffre d'affaires de chaque commande (GROUP BY : hors programme)\nSELECT commandes.id_commande, commandes.date_commande,\n       SUM(produits.prix * lignes.quantite) AS montant\nFROM commandes\nINNER JOIN lignes   ON lignes.id_commande = commandes.id_commande\nINNER JOIN produits ON produits.id_produit = lignes.id_produit\nGROUP BY commandes.id_commande\nORDER BY montant DESC;\n\n\n\n\n\n\n\nNotePour les plus curieux\n\n\n\n\nLe moteur est SQLite, le même que celui du module sqlite3 de Python.\nLes modifications (INSERT, UPDATE, DELETE, CREATE TABLE) restent en mémoire jusqu’à Réinitialiser ou au rechargement de la page. Pour repartir à zéro faites donc réinitialiser.\nLes contraintes de clés étrangères sont activées : la base refuse une référence vers une ligne qui n’existe pas.",
+    "crumbs": [
+      "Bac à sable"
+    ]
+  },
+  {
+    "objectID": "annales/2026-1-ecricome.html",
+    "href": "annales/2026-1-ecricome.html",
+    "title": "ECRICOME 2026",
+    "section": "",
+    "text": "Répondez d’abord sur papier, puis testez votre requête. L’énoncé est reformulé et limité au SQL ; les données des tables sont inventées pour l’entraînement.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2026"
+    ]
+  },
+  {
+    "objectID": "annales/2026-1-ecricome.html#les-tables",
+    "href": "annales/2026-1-ecricome.html#les-tables",
+    "title": "ECRICOME 2026",
+    "section": "Les tables",
+    "text": "Les tables\n\nadherent : une ligne par assuré, avec son numéro assure et les codes id_2025 et id_2026 des compagnies d’assurances choisies en 2025 et en 2026 ;\ncompagnie : le code id et le nom nom de chaque compagnie ;\navis : les avis déposés en ligne, avec id, usr, compagnie, note et commentaire.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2026"
+    ]
+  },
+  {
+    "objectID": "annales/2026-1-ecricome.html#question-10-a",
+    "href": "annales/2026-1-ecricome.html#question-10-a",
+    "title": "ECRICOME 2026",
+    "section": "Question 10 a",
+    "text": "Question 10 a\nCombien d’assurés ont gardé la même compagnie en 2025 et en 2026 ? Écrire la requête qui affiche ce nombre.\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT COUNT(*)\nFROM adherent\nWHERE id_2025 = id_2026;\nOn compare deux colonnes de la même ligne : aucune jointure n’est nécessaire.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2026"
+    ]
+  },
+  {
+    "objectID": "annales/2026-1-ecricome.html#question-10-b",
+    "href": "annales/2026-1-ecricome.html#question-10-b",
+    "title": "ECRICOME 2026",
+    "section": "Question 10 b",
+    "text": "Question 10 b\nQue renvoie la requête suivante ? Répondre avant de l’exécuter.\n\nSELECT assure, nom\nFROM adherent\nINNER JOIN compagnie ON adherent.id_2026 = compagnie.id;\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nElle affiche, pour chaque assuré, son numéro et le nom de la compagnie qu’il a choisie en 2026. La jointure remplace le code id_2026 par le nom correspondant dans compagnie.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2026"
+    ]
+  },
+  {
+    "objectID": "annales/2026-1-ecricome.html#question-10-c",
+    "href": "annales/2026-1-ecricome.html#question-10-c",
+    "title": "ECRICOME 2026",
+    "section": "Question 10 c",
+    "text": "Question 10 c\nAfficher, pour chaque compagnie évaluée dans avis, son nom et la moyenne de ses notes, cette moyenne étant nommée note. (GROUP BY est hors programme : il est rappelé en annexe du sujet.)\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT compagnie, AVG(note) AS note\nFROM avis\nGROUP BY compagnie;\nGROUP BY compagnie forme un paquet de lignes par compagnie ; AVG calcule la moyenne de chaque paquet.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2026"
+    ]
+  },
+  {
+    "objectID": "annales/2026-1-ecricome.html#question-10-d",
+    "href": "annales/2026-1-ecricome.html#question-10-d",
+    "title": "ECRICOME 2026",
+    "section": "Question 10 d",
+    "text": "Question 10 d\nLe résultat précédent est enregistré dans une table moyenne(compagnie, note). Afficher les compagnies de la mieux notée à la moins bien notée.\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT *\nFROM moyenne\nORDER BY note DESC;\nSans DESC, le tri serait croissant.\n\n\n\n\nOuvrir le sujet officiel ECRICOME 2026, mathématiques appliquées, en PDF Toutes les annales",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2026"
+    ]
+  },
+  {
+    "objectID": "annales/2025-1-ecricome.html",
+    "href": "annales/2025-1-ecricome.html",
+    "title": "ECRICOME 2025",
+    "section": "",
+    "text": "Répondez d’abord sur papier, puis testez votre requête. L’énoncé est reformulé et limité au SQL ; les données des tables sont inventées pour l’entraînement.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2025"
+    ]
+  },
+  {
+    "objectID": "annales/2025-1-ecricome.html#les-tables",
+    "href": "annales/2025-1-ecricome.html#les-tables",
+    "title": "ECRICOME 2025",
+    "section": "Les tables",
+    "text": "Les tables\n\nindividu : nom i_nom, prénom i_prenom, numéro du département de résidence i_departement, numéro INSEE i_insee, code de la profession i_code_profession ;\ndepartement : numéro d_numero, nom d_nom, nombre d’habitants d_population ;\nprofession : code PCS p_pcs, catégorie socioprofessionnelle p_categorie (de 1 à 6), intitulé p_intitule.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2025"
+    ]
+  },
+  {
+    "objectID": "annales/2025-1-ecricome.html#question-8-a",
+    "href": "annales/2025-1-ecricome.html#question-8-a",
+    "title": "ECRICOME 2025",
+    "section": "Question 8 a",
+    "text": "Question 8 a\nQuelle propriété la clé primaire d’une table doit-elle vérifier ?\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nElle identifie chaque ligne sans ambiguïté : deux lignes différentes n’ont jamais la même valeur de clé primaire, et cette valeur est toujours renseignée.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2025"
+    ]
+  },
+  {
+    "objectID": "annales/2025-1-ecricome.html#question-8-b",
+    "href": "annales/2025-1-ecricome.html#question-8-b",
+    "title": "ECRICOME 2025",
+    "section": "Question 8 b",
+    "text": "Question 8 b\nProposer, pour chacune des trois tables, un attribut qui peut servir de clé primaire.\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\ni_insee pour individu, d_numero pour departement, p_pcs pour profession. Le nom ne convient pas pour individu, à cause des homonymes.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2025"
+    ]
+  },
+  {
+    "objectID": "annales/2025-1-ecricome.html#question-8-c",
+    "href": "annales/2025-1-ecricome.html#question-8-c",
+    "title": "ECRICOME 2025",
+    "section": "Question 8 c",
+    "text": "Question 8 c\nReprésenter le schéma relationnel de la base : quels attributs relient les tables ?\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\n\nindividu(i_insee, i_nom, i_prenom, #i_departement, #i_code_profession)\ndepartement(d_numero, d_nom, d_population)\nprofession(p_pcs, p_categorie, p_intitule)\n\ni_departement fait référence à departement(d_numero), et i_code_profession à profession(p_pcs).",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2025"
+    ]
+  },
+  {
+    "objectID": "annales/2025-1-ecricome.html#question-8-d",
+    "href": "annales/2025-1-ecricome.html#question-8-d",
+    "title": "ECRICOME 2025",
+    "section": "Question 8 d",
+    "text": "Question 8 d\nAfficher, sans répétition, les codes PCS des professions exercées par les habitants du département 28.\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT DISTINCT i_code_profession\nFROM individu\nWHERE i_departement = 28;\nLe code de la profession est déjà dans individu : une jointure serait inutile.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2025"
+    ]
+  },
+  {
+    "objectID": "annales/2025-1-ecricome.html#question-8-e",
+    "href": "annales/2025-1-ecricome.html#question-8-e",
+    "title": "ECRICOME 2025",
+    "section": "Question 8 e",
+    "text": "Question 8 e\nAfficher, pour chaque individu, son numéro INSEE et la catégorie socioprofessionnelle de sa profession.\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT i_insee, p_categorie\nFROM individu\nINNER JOIN profession ON i_code_profession = p_pcs;\n\n\n\n\nOuvrir le sujet officiel ECRICOME 2025, mathématiques appliquées, en PDF Toutes les annales",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2025"
+    ]
+  },
+  {
+    "objectID": "annales/2023-1-ecricome-zero.html",
+    "href": "annales/2023-1-ecricome-zero.html",
+    "title": "ECRICOME 2023 · sujet zéro n° 2",
+    "section": "",
+    "text": "Répondez d’abord sur papier, puis testez votre requête. L’énoncé est reformulé et limité au SQL ; les données des tables sont inventées pour l’entraînement.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2023 · sujet zéro n° 2"
+    ]
+  },
+  {
+    "objectID": "annales/2023-1-ecricome-zero.html#les-tables",
+    "href": "annales/2023-1-ecricome-zero.html#les-tables",
+    "title": "ECRICOME 2023 · sujet zéro n° 2",
+    "section": "Les tables",
+    "text": "Les tables\n\nvehicule : une ligne par modèle, avec id_vehicule, la marque marque, le nom modele et le prix neuf prix_neuf ;\nannonce : une ligne par annonce de vente d’occasion, avec id_annonce, le modèle vendu id_vehicule, l’année de mise en circulation annee, le kilométrage km et le prix demandé prix_occasion.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2023 · sujet zéro n° 2"
+    ]
+  },
+  {
+    "objectID": "annales/2023-1-ecricome-zero.html#question-1",
+    "href": "annales/2023-1-ecricome-zero.html#question-1",
+    "title": "ECRICOME 2023 · sujet zéro n° 2",
+    "section": "Question 1",
+    "text": "Question 1\nDonner une clé primaire pour chaque table, et une clé étrangère de annonce.\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nClés primaires : id_vehicule pour vehicule et id_annonce pour annonce. Dans annonce, id_vehicule est une clé étrangère qui fait référence à vehicule(id_vehicule).",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2023 · sujet zéro n° 2"
+    ]
+  },
+  {
+    "objectID": "annales/2023-1-ecricome-zero.html#question-2",
+    "href": "annales/2023-1-ecricome-zero.html#question-2",
+    "title": "ECRICOME 2023 · sujet zéro n° 2",
+    "section": "Question 2",
+    "text": "Question 2\nAfficher le nom de tous les modèles de la marque Dubreuil Motors.\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT modele\nFROM vehicule\nWHERE marque = 'Dubreuil Motors';",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2023 · sujet zéro n° 2"
+    ]
+  },
+  {
+    "objectID": "annales/2023-1-ecricome-zero.html#question-4",
+    "href": "annales/2023-1-ecricome-zero.html#question-4",
+    "title": "ECRICOME 2023 · sujet zéro n° 2",
+    "section": "Question 4",
+    "text": "Question 4\nAfficher, pour chaque annonce, son identifiant, le kilométrage, le prix neuf du modèle et le prix d’occasion. (La question 3, qui demande d’expliquer une requête UPDATE donnée, est à lire dans le sujet.)\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT annonce.id_annonce, annonce.km, vehicule.prix_neuf, annonce.prix_occasion\nFROM annonce\nINNER JOIN vehicule ON annonce.id_vehicule = vehicule.id_vehicule;\n\n\n\n\nOuvrir le sujet officiel ECRICOME, sujet zéro n° 2, en PDF Toutes les annales",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2023 · sujet zéro n° 2"
+    ]
+  },
+  {
+    "objectID": "annales.html",
+    "href": "annales.html",
+    "title": "Annales",
+    "section": "",
+    "text": "Seules les questions de SQL sont reprises, avec une petite base pour tester vos requêtes et un corrigé. Le lien vers le sujet complet est en bas de chaque page.\n\n\n2026\n\nECRICOME Comptage, jointure, moyennes par groupe\nESSEC · Maths 2 Filtres, comptage, moyenne\n\n\n\n2025\n\nECRICOME Clés, schéma relationnel, jointure\nemlyon Filtres, ajout d’une ligne\n\n\n\n2024\n\nECRICOME Comptage, mise à jour\n\n\n\n2023\n\nECRICOME · sujet zéro n° 2 Clés, filtre, jointure",
+    "crumbs": [
+      "Annales"
+    ]
+  },
+  {
+    "objectID": "annales/2024-1-ecricome.html",
+    "href": "annales/2024-1-ecricome.html",
+    "title": "ECRICOME 2024",
+    "section": "",
+    "text": "Répondez d’abord sur papier, puis testez votre requête. L’énoncé est reformulé et limité au SQL ; les données des tables sont inventées pour l’entraînement.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2024"
+    ]
+  },
+  {
+    "objectID": "annales/2024-1-ecricome.html#les-tables",
+    "href": "annales/2024-1-ecricome.html#les-tables",
+    "title": "ECRICOME 2024",
+    "section": "Les tables",
+    "text": "Les tables\n\nordinateur : une ligne par ordinateur produit, avec son numéro id, son année de fabrication annee_fabrication, son adresse adresse_ip et l’année annee_panne où il a cessé de fonctionner. Si l’ordinateur fonctionne encore, annee_panne vaut −1.\nLa colonne duree_vie sert à la question 10 : elle vaut −1 partout au départ.",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2024"
+    ]
+  },
+  {
+    "objectID": "annales/2024-1-ecricome.html#question-9-a",
+    "href": "annales/2024-1-ecricome.html#question-9-a",
+    "title": "ECRICOME 2024",
+    "section": "Question 9 a",
+    "text": "Question 9 a\nAfficher le nombre total d’ordinateurs produits.\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT COUNT(*)\nFROM ordinateur;",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2024"
+    ]
+  },
+  {
+    "objectID": "annales/2024-1-ecricome.html#question-9-b",
+    "href": "annales/2024-1-ecricome.html#question-9-b",
+    "title": "ECRICOME 2024",
+    "section": "Question 9 b",
+    "text": "Question 9 b\nAfficher le nombre d’ordinateurs tombés en panne exactement un an après leur fabrication.\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT COUNT(*)\nFROM ordinateur\nWHERE annee_panne = annee_fabrication + 1;",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2024"
+    ]
+  },
+  {
+    "objectID": "annales/2024-1-ecricome.html#question-10",
+    "href": "annales/2024-1-ecricome.html#question-10",
+    "title": "ECRICOME 2024",
+    "section": "Question 10",
+    "text": "Question 10\nRemplir la colonne duree_vie avec la durée de vie de chaque ordinateur, en années. Elle doit rester égale à −1 pour ceux qui fonctionnent encore.\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nUPDATE ordinateur\nSET duree_vie = annee_panne - annee_fabrication\nWHERE annee_panne &lt;&gt; -1;\nSans le WHERE, les ordinateurs encore en marche recevraient une durée de vie négative absurde, par exemple −1 − 2016.\n\n\n\n\nOuvrir le sujet officiel ECRICOME 2024, mathématiques appliquées, en PDF Toutes les annales",
+    "crumbs": [
+      "Annales",
+      "ECRICOME 2024"
+    ]
+  },
+  {
+    "objectID": "annales/2025-2-emlyon.html",
+    "href": "annales/2025-2-emlyon.html",
+    "title": "emlyon 2025",
+    "section": "",
+    "text": "Répondez d’abord sur papier, puis testez votre requête. L’énoncé est reformulé et limité au SQL ; les données des tables sont inventées pour l’entraînement.",
+    "crumbs": [
+      "Annales",
+      "emlyon 2025"
+    ]
+  },
+  {
+    "objectID": "annales/2025-2-emlyon.html#les-tables",
+    "href": "annales/2025-2-emlyon.html#les-tables",
+    "title": "emlyon 2025",
+    "section": "Les tables",
+    "text": "Les tables\n\nsinistres : une ligne par sinistre, avec son numéro id, l’année annee, le mois mois (texte en minuscules) et le montant de l’indemnisation montant, en euros.",
+    "crumbs": [
+      "Annales",
+      "emlyon 2025"
+    ]
+  },
+  {
+    "objectID": "annales/2025-2-emlyon.html#question-5-a",
+    "href": "annales/2025-2-emlyon.html#question-5-a",
+    "title": "emlyon 2025",
+    "section": "Question 5 a",
+    "text": "Question 5 a\nAfficher les montants d’indemnisation des sinistres de l’année 2024.\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT montant\nFROM sinistres\nWHERE annee = 2024;",
+    "crumbs": [
+      "Annales",
+      "emlyon 2025"
+    ]
+  },
+  {
+    "objectID": "annales/2025-2-emlyon.html#question-5-b",
+    "href": "annales/2025-2-emlyon.html#question-5-b",
+    "title": "emlyon 2025",
+    "section": "Question 5 b",
+    "text": "Question 5 b\nAfficher le mois et l’année des sinistres indemnisés à plus d’un million d’euros.\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT mois, annee\nFROM sinistres\nWHERE montant &gt; 1000000;\n« Plus d’un million » : l’inégalité est stricte. Le nombre s’écrit sans espace.",
+    "crumbs": [
+      "Annales",
+      "emlyon 2025"
+    ]
+  },
+  {
+    "objectID": "annales/2025-2-emlyon.html#question-6",
+    "href": "annales/2025-2-emlyon.html#question-6",
+    "title": "emlyon 2025",
+    "section": "Question 6",
+    "text": "Question 6\nLe sinistre n° 7652, survenu en avril 2025, a été indemnisé 1 540 €. L’ajouter à la table.\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nINSERT INTO sinistres\nVALUES (7652, 2025, 'avril', 1540);\nLes valeurs suivent l’ordre des colonnes ; le mois est un texte, donc entre apostrophes.\n\n\n\n\nOuvrir le sujet officiel emlyon 2025, mathématiques appliquées, en PDF Toutes les annales",
+    "crumbs": [
+      "Annales",
+      "emlyon 2025"
+    ]
+  },
+  {
+    "objectID": "annales/2026-2-essec.html",
+    "href": "annales/2026-2-essec.html",
+    "title": "ESSEC 2026 · Maths 2",
+    "section": "",
+    "text": "Répondez d’abord sur papier, puis testez votre requête. L’énoncé est reformulé et limité au SQL ; les données des tables sont inventées pour l’entraînement.",
+    "crumbs": [
+      "Annales",
+      "ESSEC 2026 · Maths 2"
+    ]
+  },
+  {
+    "objectID": "annales/2026-2-essec.html#les-tables",
+    "href": "annales/2026-2-essec.html#les-tables",
+    "title": "ESSEC 2026 · Maths 2",
+    "section": "Les tables",
+    "text": "Les tables\n\nBandit : un joueur choisit à chaque étape l’action 1 ou l’action 2, et reçoit ou non une récompense. Chaque ligne donne le numéro d’étape Numero, l’action choisie Action (1 ou 2) et la récompense obtenue Recompense. Ici, les 1200 étapes sont simulées, avec des récompenses valant 0 ou 1.",
+    "crumbs": [
+      "Annales",
+      "ESSEC 2026 · Maths 2"
+    ]
+  },
+  {
+    "objectID": "annales/2026-2-essec.html#question-8-a",
+    "href": "annales/2026-2-essec.html#question-8-a",
+    "title": "ESSEC 2026 · Maths 2",
+    "section": "Question 8 a",
+    "text": "Question 8 a\nQuelle action a été choisie à la 100e étape ?\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT Action\nFROM Bandit\nWHERE Numero = 100;",
+    "crumbs": [
+      "Annales",
+      "ESSEC 2026 · Maths 2"
+    ]
+  },
+  {
+    "objectID": "annales/2026-2-essec.html#question-8-b",
+    "href": "annales/2026-2-essec.html#question-8-b",
+    "title": "ESSEC 2026 · Maths 2",
+    "section": "Question 8 b",
+    "text": "Question 8 b\nAfficher les numéros des étapes où l’action 2 a rapporté une récompense non nulle.\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT Numero\nFROM Bandit\nWHERE Action = 2 AND Recompense &lt;&gt; 0;",
+    "crumbs": [
+      "Annales",
+      "ESSEC 2026 · Maths 2"
+    ]
+  },
+  {
+    "objectID": "annales/2026-2-essec.html#question-8-c",
+    "href": "annales/2026-2-essec.html#question-8-c",
+    "title": "ESSEC 2026 · Maths 2",
+    "section": "Question 8 c",
+    "text": "Question 8 c\nCombien de fois l’action 1 a-t-elle été choisie au cours des 100 premières étapes ?\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT COUNT(*)\nFROM Bandit\nWHERE Action = 1 AND Numero &lt;= 100;",
+    "crumbs": [
+      "Annales",
+      "ESSEC 2026 · Maths 2"
+    ]
+  },
+  {
+    "objectID": "annales/2026-2-essec.html#question-8-d",
+    "href": "annales/2026-2-essec.html#question-8-d",
+    "title": "ESSEC 2026 · Maths 2",
+    "section": "Question 8 d",
+    "text": "Question 8 d\nCalculer la récompense moyenne obtenue avec l’action 2. Quel paramètre cette valeur permet-elle d’estimer ?\n\n\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT AVG(Recompense)\nFROM Bandit\nWHERE Action = 2;\nC’est une moyenne empirique : si l’action 2 a été choisie un grand nombre de fois, elle estime l’espérance de la récompense associée à cette action.\n\n\n\n\nOuvrir le sujet officiel ESSEC 2026, mathématiques 2 appliquées, en PDF Toutes les annales",
+    "crumbs": [
+      "Annales",
+      "ESSEC 2026 · Maths 2"
+    ]
+  },
+  {
+    "objectID": "bases.html",
+    "href": "bases.html",
+    "title": "Bases d’exemple",
+    "section": "",
+    "text": "Toutes les données sont des exemples.",
+    "crumbs": [
+      "Bases d'exemple"
+    ]
+  },
+  {
+    "objectID": "bases.html#boutique",
+    "href": "bases.html#boutique",
+    "title": "Bases d’exemple",
+    "section": "boutique",
+    "text": "boutique\nUne boutique en ligne : 12 clients, 12 produits, 20 commandes. Utilisée dans les chapitres du cours.\nScript SQL · Fichier SQLite\n\nclients(id_client, nom, prenom, ville, annee_naissance)\nproduits(id_produit, libelle, categorie, prix, stock)\ncommandes(id_commande, #id_client, date_commande)\nlignes(#id_commande, #id_produit, quantite)\n\n\n\n\n\n\n\nerDiagram\n  clients ||--o{ commandes : \"passe\"\n  commandes ||--|{ lignes : \"contient\"\n  produits ||--o{ lignes : \"figure dans\"",
+    "crumbs": [
+      "Bases d'exemple"
+    ]
+  },
+  {
+    "objectID": "bases.html#bibliotheque",
+    "href": "bases.html#bibliotheque",
+    "title": "Bases d’exemple",
+    "section": "bibliotheque",
+    "text": "bibliotheque\nUne bibliothèque municipale : 8 auteurs, 14 livres, 11 adhérents, 24 emprunts. Utilisée dans les TD 1 à 3.\nScript SQL · Fichier SQLite\n\nauteurs(id_auteur, nom, prenom, nationalite)\nlivres(id_livre, titre, #id_auteur, annee_parution, genre, exemplaires)\nadherents(id_adherent, nom, prenom, annee_naissance, ville)\nemprunts(id_emprunt, #id_livre, #id_adherent, date_emprunt, rendu)\n\n\n\n\n\n\n\nerDiagram\n  auteurs ||--o{ livres : \"écrit\"\n  livres ||--o{ emprunts : \"est emprunté\"\n  adherents ||--o{ emprunts : \"emprunte\"",
+    "crumbs": [
+      "Bases d'exemple"
+    ]
+  },
+  {
+    "objectID": "bases.html#velos",
+    "href": "bases.html#velos",
+    "title": "Bases d’exemple",
+    "section": "velos",
+    "text": "velos\nUn service de vélos en libre-service : 6 stations, 10 vélos, 8 abonnés, 32 trajets. Utilisée dans le sujet type concours.\nScript SQL · Fichier SQLite\n\nstations(id_station, nom, quartier, capacite)\nvelos(id_velo, modele, electrique, annee_mise_en_service)\nabonnes(id_abonne, nom, prenom, formule, annee_naissance)\ntrajets(id_trajet, #id_velo, #id_abonne, #id_depart, #id_arrivee, date_trajet, duree)\n\n\n\n\n\n\n\nerDiagram\n  velos ||--o{ trajets : \"sert à\"\n  abonnes ||--o{ trajets : \"effectue\"\n  stations ||--o{ trajets : \"départ (id_depart)\"\n  stations ||--o{ trajets : \"arrivée (id_arrivee)\"",
+    "crumbs": [
+      "Bases d'exemple"
+    ]
+  },
+  {
+    "objectID": "bases.html#explorer-une-base",
+    "href": "bases.html#explorer-une-base",
+    "title": "Bases d’exemple",
+    "section": "Explorer une base",
+    "text": "Explorer une base\n\nSELECT * FROM livres;",
+    "crumbs": [
+      "Bases d'exemple"
+    ]
+  },
+  {
+    "objectID": "cours.html",
+    "href": "cours.html",
+    "title": "Cours",
+    "section": "",
+    "text": "Titre\n\n\n\nDescription\n\n\n\nAu concours\n\n\n\n\n\n\n\n\n1. Bases de données et modèle relationnel\n\n\nTables, attributs, clés\n\n\nExigible\n\n\n\n\n\n\n2. Interroger une table : SELECT et WHERE\n\n\nChoisir des colonnes, filtrer des lignes, combiner des conditions\n\n\nExigible\n\n\n\n\n\n\n3. Croiser des tables : les jointures\n\n\nINNER JOIN … ON : la commande qui relie les tables entre elles\n\n\nExigible\n\n\n\n\n\n\n4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE\n\n\nDéfinir une table, puis ajouter, modifier et supprimer des lignes\n\n\nExigible\n\n\n\n\n\n\n5. Agrégats et opérations ensemblistes\n\n\nCOUNT, SUM, AVG, MIN, MAX · UNION, INTERSECT, EXCEPT · et un peu plus loin\n\n\nFacultatif\n\n\n\n\n\n\n6. Algèbre relationnelle\n\n\nLes opérations mathématiques qui se cachent derrière chaque requête\n\n\nFacultatif\n\n\n\n\n\n\nAucun article correspondant",
+    "crumbs": [
+      "Cours"
+    ]
+  },
+  {
+    "objectID": "cours.html#le-parcours-conseillé",
+    "href": "cours.html#le-parcours-conseillé",
+    "title": "Cours",
+    "section": "Le parcours conseillé",
+    "text": "Le parcours conseillé\nEn bas de chaque chapitre et de chaque TD, le lien Étape suivante mène directement à la suite.\n\nChapitre 1 · le vocabulaire et les clés\nChapitre 2 · SELECT et WHERE, puis le TD 1\nChapitre 3 · les jointures, puis le TD 2\nChapitre 4 et chapitre 5 · modifier et résumer, puis le TD 3\nChapitre 6 · l’algèbre relationnelle\nLe sujet type concours sur papier, puis les annales\n\n\n\n\n\n\n\nNoteAu concours, on écrit le SQL à la main\n\n\n\nLes requêtes sont rédigées sur la copie, sans ordinateur. Le bac à sable sert à comprendre et à vérifier ; entraînez-vous aussi à écrire proprement sur papier, dans l’ordre SELECT … FROM … JOIN … ON … WHERE.",
+    "crumbs": [
+      "Cours"
+    ]
+  },
+  {
+    "objectID": "cours/02-selection.html",
+    "href": "cours/02-selection.html",
+    "title": "2. Interroger une table : SELECT et WHERE",
+    "section": "",
+    "text": "Une requête d’interrogation commence toujours par SELECT :\nSELECT colonne1, colonne2, ...\nFROM nom_de_table\nWHERE condition;\n\nSELECT dit quelles colonnes on veut voir ;\nFROM dit dans quelle table on cherche ;\nWHERE (facultatif) dit quelles lignes on garde.\n\nLe résultat d’une requête est lui-même une table, qui n’est pas enregistrée dans la base.\n\n\n\n\n\n\nNotePetites règles d’écriture\n\n\n\nLes mots-clés (SELECT, FROM…) s’écrivent par convention en majuscules, mais SQL ne fait pas la différence. Les retours à la ligne sont libres. En revanche, le point-virgule termine la requête.",
+    "crumbs": [
+      "Cours",
+      "2. Interroger une table : SELECT et WHERE"
+    ]
+  },
+  {
+    "objectID": "cours/02-selection.html#la-forme-de-base",
+    "href": "cours/02-selection.html#la-forme-de-base",
+    "title": "2. Interroger une table : SELECT et WHERE",
+    "section": "",
+    "text": "Une requête d’interrogation commence toujours par SELECT :\nSELECT colonne1, colonne2, ...\nFROM nom_de_table\nWHERE condition;\n\nSELECT dit quelles colonnes on veut voir ;\nFROM dit dans quelle table on cherche ;\nWHERE (facultatif) dit quelles lignes on garde.\n\nLe résultat d’une requête est lui-même une table, qui n’est pas enregistrée dans la base.\n\n\n\n\n\n\nNotePetites règles d’écriture\n\n\n\nLes mots-clés (SELECT, FROM…) s’écrivent par convention en majuscules, mais SQL ne fait pas la différence. Les retours à la ligne sont libres. En revanche, le point-virgule termine la requête.",
+    "crumbs": [
+      "Cours",
+      "2. Interroger une table : SELECT et WHERE"
+    ]
+  },
+  {
+    "objectID": "cours/02-selection.html#choisir-les-colonnes",
+    "href": "cours/02-selection.html#choisir-les-colonnes",
+    "title": "2. Interroger une table : SELECT et WHERE",
+    "section": "Choisir les colonnes",
+    "text": "Choisir les colonnes\n* signifie « toutes les colonnes » :\n\nSELECT * FROM produits;\n\nPour n’afficher que certaines colonnes, on les énumère, séparées par des virgules, dans l’ordre souhaité :\n\nSELECT libelle, prix\nFROM produits;\n\n\nColonnes calculées\nOn peut calculer à partir des colonnes avec +, - et *. Ici, la valeur du stock de chaque produit :\n\nSELECT libelle, prix * stock AS valeur_stock\nFROM produits;\n\nAS renomme la colonne calculée. Le renommage n’est pas exigible, mais il rend le résultat lisible.",
+    "crumbs": [
+      "Cours",
+      "2. Interroger une table : SELECT et WHERE"
+    ]
+  },
+  {
+    "objectID": "cours/02-selection.html#filtrer-les-lignes-avec-where",
+    "href": "cours/02-selection.html#filtrer-les-lignes-avec-where",
+    "title": "2. Interroger une table : SELECT et WHERE",
+    "section": "Filtrer les lignes avec WHERE",
+    "text": "Filtrer les lignes avec WHERE\nWHERE garde seulement les lignes qui vérifient une condition. Les opérateurs de comparaison sont :\n\n\n\nOpérateur\nSens\n\n\n\n\n=\négal à\n\n\n&lt;&gt;\ndifférent de\n\n\n&lt;, &lt;=\nstrictement inférieur, inférieur ou égal\n\n\n&gt;, &gt;=\nstrictement supérieur, supérieur ou égal\n\n\n\n\n-- On veut, par exemple, les produits à moins de 30 euros\nSELECT libelle, prix\nFROM produits\nWHERE prix &lt; 30;\n\n\nComparer du texte\nUne chaîne de caractères s’écrit entre apostrophes : 'Paris'. Sans apostrophes, SQL croit que Paris est un nom de colonne et renvoie une erreur. La comparaison respecte majuscules et accents : 'paris' est différent de 'Paris'.\n\nSELECT prenom, nom\nFROM clients\nWHERE ville = 'Paris';\n\nPour écrire une apostrophe dans un texte, on la double : 'L''Étranger'.\n\n\nComparer des dates\nLes dates sont stockées comme du texte au format 'AAAA-MM-JJ'. Ce format a une propriété précieuse : l’ordre alphabétique coïncide avec l’ordre chronologique. On peut donc écrire :\n\n-- Les commandes passées en 2026\nSELECT *\nFROM commandes\nWHERE date_commande &gt;= '2026-01-01';",
+    "crumbs": [
+      "Cours",
+      "2. Interroger une table : SELECT et WHERE"
+    ]
+  },
+  {
+    "objectID": "cours/02-selection.html#combiner-des-conditions-and-or-not",
+    "href": "cours/02-selection.html#combiner-des-conditions-and-or-not",
+    "title": "2. Interroger une table : SELECT et WHERE",
+    "section": "Combiner des conditions : AND, OR, NOT",
+    "text": "Combiner des conditions : AND, OR, NOT\n\nc1 AND c2 : les deux conditions sont vraies ;\nc1 OR c2 : au moins l’une des deux est vraie ;\nNOT c : la condition c est fausse.\n\n\n-- Les produits informatiques à moins de 50 euros\nSELECT libelle, prix\nFROM produits\nWHERE categorie = 'Informatique' AND prix &lt; 50;\n\n\n\n\n\n\n\nAvertissementAttention aux priorités\n\n\n\nAND est prioritaire sur OR, comme la multiplication sur l’addition. La condition\nWHERE ville = 'Paris' OR ville = 'Lyon' AND annee_naissance &gt; 2002\nse lit ville = 'Paris' OR (ville = 'Lyon' AND annee_naissance &gt; 2002). En cas de doute, mettez des parenthèses :\nWHERE (ville = 'Paris' OR ville = 'Lyon') AND annee_naissance &gt; 2002\n\n\nTestez les deux versions : elles ne donnent pas le même résultat.\n\nSELECT prenom, nom, ville, annee_naissance\nFROM clients\nWHERE (ville = 'Paris' OR ville = 'Lyon') AND annee_naissance &gt; 2002;",
+    "crumbs": [
+      "Cours",
+      "2. Interroger une table : SELECT et WHERE"
+    ]
+  },
+  {
+    "objectID": "cours/02-selection.html#supprimer-les-doublons-distinct-non-exigible",
+    "href": "cours/02-selection.html#supprimer-les-doublons-distinct-non-exigible",
+    "title": "2. Interroger une table : SELECT et WHERE",
+    "section": "Supprimer les doublons : DISTINCT non exigible",
+    "text": "Supprimer les doublons : DISTINCT non exigible\nQuelles sont les villes des clients ? SELECT ville FROM clients renvoie une ligne par client, donc des villes répétées. DISTINCT ne garde qu’un exemplaire de chaque ligne du résultat :\n\nSELECT DISTINCT ville\nFROM clients;",
+    "crumbs": [
+      "Cours",
+      "2. Interroger une table : SELECT et WHERE"
+    ]
+  },
+  {
+    "objectID": "cours/02-selection.html#trier-order-by-non-exigible",
+    "href": "cours/02-selection.html#trier-order-by-non-exigible",
+    "title": "2. Interroger une table : SELECT et WHERE",
+    "section": "Trier : ORDER BY non exigible",
+    "text": "Trier : ORDER BY non exigible\nORDER BY trie le résultat, par ordre croissant (ASC, par défaut) ou décroissant (DESC). Il se place à la fin de la requête.\n\n-- Les produits, du plus cher au moins cher\nSELECT libelle, prix\nFROM produits\nORDER BY prix DESC;\n\nOn peut trier selon plusieurs critères : ORDER BY ville, nom trie par ville, puis par nom au sein d’une même ville.",
+    "crumbs": [
+      "Cours",
+      "2. Interroger une table : SELECT et WHERE"
+    ]
+  },
+  {
+    "objectID": "cours/02-selection.html#exercices",
+    "href": "cours/02-selection.html#exercices",
+    "title": "2. Interroger une table : SELECT et WHERE",
+    "section": "Exercices",
+    "text": "Exercices\nÉcrivez chaque requête dans le cadre, puis cliquez sur Vérifier.\nExercice 1. Les libellés et les prix des produits de la catégorie 'Papeterie'.\n\n\n\nExercice 2. Les libellés des produits en rupture de stock (stock nul).\n\n\n\nExercice 3. Le nom, le prénom et la ville des clients nés en 2003 ou après, qui n’habitent pas à Paris.\n\n\n\nExercice 4. Les identifiants des commandes passées au mois d’octobre 2025.\n\n\n\nExercice 5. Le libellé et le prix TTC (prix × 120 / 100, en gardant le calcul entier) des produits audio, du moins cher au plus cher.\n\n\n\n\n\n\n\n\n\nAstuceCorrigés\n\n\n\n\n\n-- Exercice 1\nSELECT libelle, prix FROM produits WHERE categorie = 'Papeterie';\n-- Exercice 2\nSELECT libelle FROM produits WHERE stock = 0;\n-- Exercice 3\nSELECT nom, prenom, ville FROM clients\nWHERE annee_naissance &gt;= 2003 AND ville &lt;&gt; 'Paris';\n-- Exercice 4 (on peut aussi écrire date_commande &lt; '2025-11-01')\nSELECT id_commande FROM commandes\nWHERE date_commande &gt;= '2025-10-01' AND date_commande &lt;= '2025-10-31';\n-- Exercice 5\nSELECT libelle, prix * 120 / 100 FROM produits\nWHERE categorie = 'Audio'\nORDER BY prix;\nRemarque sur l’exercice 5 : en SQLite, la division de deux entiers est une division entière (79 * 120 / 100 donne 94).",
+    "crumbs": [
+      "Cours",
+      "2. Interroger une table : SELECT et WHERE"
+    ]
+  },
+  {
+    "objectID": "cours/04-creer-modifier.html",
+    "href": "cours/04-creer-modifier.html",
+    "title": "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE",
+    "section": "",
+    "text": "Jusqu’ici, on a seulement lu la base. Les commandes de ce chapitre la modifient. Pour tester tout ça, il y a le bac à sable. Les modifications restent en mémoire tant que vous ne cliquez pas sur Réinitialiser : vous pouvez enchaîner un INSERT puis un SELECT pour voir l’effet.",
+    "crumbs": [
+      "Cours",
+      "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE"
+    ]
+  },
+  {
+    "objectID": "cours/04-creer-modifier.html#créer-une-table-create-table",
+    "href": "cours/04-creer-modifier.html#créer-une-table-create-table",
+    "title": "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE",
+    "section": "Créer une table : CREATE TABLE",
+    "text": "Créer une table : CREATE TABLE\nCREATE TABLE nom_de_table (\n  attribut1 TYPE,\n  attribut2 TYPE,\n  ...\n  PRIMARY KEY (attribut_cle),\n  FOREIGN KEY (attribut) REFERENCES autre_table(cle_primaire)\n);\nChaque attribut reçoit un type : INTEGER ou TEXT au programme. Voici comment la table commandes a été créée :\nCREATE TABLE commandes (\n  id_commande   INTEGER,\n  id_client     INTEGER,\n  date_commande TEXT,\n  PRIMARY KEY (id_commande),\n  FOREIGN KEY (id_client) REFERENCES clients(id_client)\n);\nQuand la clé primaire est un seul attribut, on peut aussi l’écrire directement sur sa ligne : id_commande INTEGER PRIMARY KEY. Pour une clé formée de plusieurs attributs, la forme PRIMARY KEY (a, b) est obligatoire (voir la table lignes).\nCréez une table, puis vérifiez qu’elle existe avec le bouton Tables :\n\nCREATE TABLE fournisseurs (\n  id_fournisseur INTEGER PRIMARY KEY,\n  nom            TEXT,\n  pays           TEXT\n);",
+    "crumbs": [
+      "Cours",
+      "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE"
+    ]
+  },
+  {
+    "objectID": "cours/04-creer-modifier.html#ajouter-des-lignes-insert-into",
+    "href": "cours/04-creer-modifier.html#ajouter-des-lignes-insert-into",
+    "title": "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE",
+    "section": "Ajouter des lignes : INSERT INTO",
+    "text": "Ajouter des lignes : INSERT INTO\nINSERT INTO nom_de_table VALUES (valeur1, valeur2, ...);\nLes valeurs sont données dans l’ordre des colonnes de la table, et il en faut autant que de colonnes. On peut aussi nommer les colonnes à remplir, dans l’ordre qu’on veut :\nINSERT INTO clients (id_client, nom, prenom, ville, annee_naissance)\nVALUES (13, 'Roche', 'Yasmine', 'Nice', 2005);\n\nINSERT INTO clients VALUES (13, 'Roche', 'Yasmine', 'Nice', 2005);\nSELECT * FROM clients WHERE id_client &gt;= 10;\n\nLe SGBD fait respecter les clés. Exécutez ces deux requêtes une à une et lisez les messages d’erreur :\n\n-- Le client n° 1 existe déjà : refusé (clé primaire)\nINSERT INTO clients VALUES (1, 'Durand', 'Paul', 'Rennes', 2001);\n\n\n-- Il n'y a pas de client n° 99 : refusé (clé étrangère)\nINSERT INTO commandes VALUES (21, 99, '2026-02-01');",
+    "crumbs": [
+      "Cours",
+      "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE"
+    ]
+  },
+  {
+    "objectID": "cours/04-creer-modifier.html#modifier-des-lignes-update",
+    "href": "cours/04-creer-modifier.html#modifier-des-lignes-update",
+    "title": "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE",
+    "section": "Modifier des lignes : UPDATE",
+    "text": "Modifier des lignes : UPDATE\nUPDATE nom_de_table\nSET attribut1 = nouvelle_valeur1, attribut2 = nouvelle_valeur2\nWHERE condition;\nSeules les lignes qui vérifient la condition sont modifiées. La nouvelle valeur peut dépendre de l’ancienne :\n\n-- Réassort : 50 gourdes isothermes arrivent\nUPDATE produits\nSET stock = stock + 50\nWHERE id_produit = 12;\n\nSELECT * FROM produits WHERE id_produit = 12;",
+    "crumbs": [
+      "Cours",
+      "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE"
+    ]
+  },
+  {
+    "objectID": "cours/04-creer-modifier.html#supprimer-des-lignes-delete-from",
+    "href": "cours/04-creer-modifier.html#supprimer-des-lignes-delete-from",
+    "title": "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE",
+    "section": "Supprimer des lignes : DELETE FROM",
+    "text": "Supprimer des lignes : DELETE FROM\nDELETE FROM nom_de_table\nWHERE condition;\n\nDELETE FROM lignes WHERE id_commande = 13;\nSELECT * FROM lignes WHERE id_commande &gt;= 12;\n\n\n\n\n\n\n\nAvertissementNe jamais oublier le WHERE\n\n\n\nSans WHERE, UPDATE modifie toutes les lignes de la table et DELETE FROM les supprime toutes. Le SGBD ne demande pas de confirmation.\n\n\nLa suppression aussi est contrôlée par les clés étrangères : on ne peut pas supprimer un client qui a des commandes, car ces commandes feraient alors référence à un client inexistant. Il faut d’abord supprimer (ou réaffecter) les lignes qui le référencent.\n\n-- Refusé : la commande n° 10 a encore des lignes\nDELETE FROM commandes WHERE id_commande = 10;",
+    "crumbs": [
+      "Cours",
+      "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE"
+    ]
+  },
+  {
+    "objectID": "cours/04-creer-modifier.html#exercices",
+    "href": "cours/04-creer-modifier.html#exercices",
+    "title": "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE",
+    "section": "Exercices",
+    "text": "Exercices\nExercice 1. Ajoutez le produit n° 13 : « Agenda 2026 », catégorie « Papeterie », 12 euros, 100 exemplaires en stock.\n\n\n\nExercice 2. Augmentez de 5 euros le prix de tous les produits de la catégorie « Audio ».\n\n\n\nExercice 3. Supprimez la commande n° 10 (indice : deux requêtes, dans le bon ordre).\n\n\n\nExercice 4. Créez une table avis pour enregistrer les avis des clients sur les produits, avec, dans cet ordre : id_avis (entier, clé primaire), id_client (entier, clé étrangère vers clients), id_produit (entier, clé étrangère vers produits), note (entier) et commentaire (texte).\n\n\n\n\n\n\n\n\n\nAstuceCorrigés\n\n\n\n\n\n-- Exercice 1\nINSERT INTO produits VALUES (13, 'Agenda 2026', 'Papeterie', 12, 100);\n\n-- Exercice 2\nUPDATE produits SET prix = prix + 5 WHERE categorie = 'Audio';\n\n-- Exercice 3 : d'abord les lignes qui font référence à la commande\nDELETE FROM lignes WHERE id_commande = 10;\nDELETE FROM commandes WHERE id_commande = 10;\n\n-- Exercice 4\nCREATE TABLE avis (\n  id_avis     INTEGER PRIMARY KEY,\n  id_client   INTEGER,\n  id_produit  INTEGER,\n  note        INTEGER,\n  commentaire TEXT,\n  FOREIGN KEY (id_client)  REFERENCES clients(id_client),\n  FOREIGN KEY (id_produit) REFERENCES produits(id_produit)\n);",
+    "crumbs": [
+      "Cours",
+      "4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE"
+    ]
+  },
+  {
+    "objectID": "cours/06-algebre-relationnelle.html",
+    "href": "cours/06-algebre-relationnelle.html",
+    "title": "6. Algèbre relationnelle",
+    "section": "",
+    "text": "NoteStatut\n\n\n\nLes opérateurs de ce chapitre sont cités par le programme parmi les notions non exigibles. Ils donnent pourtant le sens précis de ce que fait une requête, et certains sujets emploient leur vocabulaire (« projection », « sélection »).\nUne table est un ensemble de n-uplets. L’algèbre relationnelle définit des opérations qui prennent une ou deux tables et renvoient une nouvelle table. Toute requête SELECT … FROM … WHERE se décompose en ces opérations.",
+    "crumbs": [
+      "Cours",
+      "6. Algèbre relationnelle"
+    ]
+  },
+  {
+    "objectID": "cours/06-algebre-relationnelle.html#les-quatre-opérateurs",
+    "href": "cours/06-algebre-relationnelle.html#les-quatre-opérateurs",
+    "title": "6. Algèbre relationnelle",
+    "section": "Les quatre opérateurs",
+    "text": "Les quatre opérateurs\n\n\n\n\n\n\n\n\n\nOpérateur\nNotation\nEffet\nEn SQL\n\n\n\n\nProjection\n\\(\\pi_{A_1,\\dots,A_k}(R)\\)\ngarde seulement les colonnes \\(A_1,\\dots,A_k\\)\nSELECT A1, …, Ak FROM R\n\n\nSélection (ou restriction)\n\\(\\sigma_{C}(R)\\)\ngarde seulement les lignes qui vérifient \\(C\\)\nSELECT * FROM R WHERE C\n\n\nRenommage\n\\(\\rho_{A \\to B}(R)\\)\nchange le nom de l’attribut \\(A\\) en \\(B\\)\nSELECT A AS B FROM R\n\n\nProduit cartésien\n\\(R \\times S\\)\naccole chaque ligne de \\(R\\) à chaque ligne de \\(S\\)\nSELECT * FROM R, S\n\n\n\n\nProjection et sélection\nLes clients nés après 2003, dont on ne garde que le nom et la ville :\n\\[\\pi_{\\text{nom},\\,\\text{ville}}\\big(\\sigma_{\\text{annee\\_naissance} &gt; 2003}(\\text{clients})\\big)\\]\nOn lit de l’intérieur vers l’extérieur : d’abord la sélection des lignes (WHERE), ensuite la projection sur les colonnes (SELECT).\n\nSELECT nom, ville\nFROM clients\nWHERE annee_naissance &gt; 2003;\n\n\n\n\n\n\n\nAstuceProjection et doublons\n\n\n\nEn algèbre relationnelle, le résultat d’une projection est un ensemble : les doublons disparaissent. En SQL, SELECT ville FROM clients les conserve ; il faut SELECT DISTINCT pour obtenir la vraie projection.\n\n\n\n\nProduit cartésien\nSi \\(R\\) a \\(n\\) lignes et \\(S\\) en a \\(m\\), \\(R \\times S\\) en a \\(n \\times m\\) : toutes les combinaisons possibles. Avec 20 commandes et 12 clients :\n\nSELECT COUNT(*)\nFROM commandes, clients;\n\nLa plupart de ces 240 lignes n’ont aucun sens : elles associent une commande à un client qui ne l’a pas passée.",
+    "crumbs": [
+      "Cours",
+      "6. Algèbre relationnelle"
+    ]
+  },
+  {
+    "objectID": "cours/06-algebre-relationnelle.html#la-jointure-un-produit-suivi-dune-sélection",
+    "href": "cours/06-algebre-relationnelle.html#la-jointure-un-produit-suivi-dune-sélection",
+    "title": "6. Algèbre relationnelle",
+    "section": "La jointure, un produit suivi d’une sélection",
+    "text": "La jointure, un produit suivi d’une sélection\nLa jointure du chapitre 3 n’est rien d’autre qu’un produit cartésien dont on ne garde que les lignes cohérentes :\n\\[\\text{commandes} \\bowtie_{C} \\text{clients} \\;=\\; \\sigma_{C}(\\text{commandes} \\times \\text{clients})\n\\quad\\text{avec } C : \\text{commandes.id\\_client} = \\text{clients.id\\_client}.\\]\nLes deux requêtes suivantes donnent donc le même résultat (20 lignes) :\n\n-- Produit cartésien puis sélection\nSELECT *\nFROM commandes, clients\nWHERE commandes.id_client = clients.id_client;\n\n\n-- Jointure : la forme attendue au programme\nSELECT *\nFROM commandes\nINNER JOIN clients ON commandes.id_client = clients.id_client;\n\nLe SGBD n’effectue pas réellement le produit cartésien (ce serait trop coûteux sur de grosses tables), mais le résultat est celui de cette définition.",
+    "crumbs": [
+      "Cours",
+      "6. Algèbre relationnelle"
+    ]
+  },
+  {
+    "objectID": "cours/06-algebre-relationnelle.html#exercices",
+    "href": "cours/06-algebre-relationnelle.html#exercices",
+    "title": "6. Algèbre relationnelle",
+    "section": "Exercices",
+    "text": "Exercices\nExercice 1. Traduisez en SQL : \\(\\pi_{\\text{libelle}}\\big(\\sigma_{\\text{prix} &gt; 50 \\,\\wedge\\, \\text{stock} &gt; 0}(\\text{produits})\\big)\\).\n\n\n\nExercice 2. Écrivez en algèbre relationnelle la requête SELECT prenom FROM clients WHERE ville = 'Lille'.\n\n\n\n\n\n\nAstuceRéponse\n\n\n\n\n\n\\(\\pi_{\\text{prenom}}\\big(\\sigma_{\\text{ville} = \\text{'Lille'}}(\\text{clients})\\big)\\)\n\n\n\nExercice 3. Combien de lignes compte le produit cartésien produits × lignes ? Vérifiez avec une requête.\n\n\n\n\n\n\n\n\n\nAstuceCorrigés\n\n\n\n\n\nExercice 1 : SELECT libelle FROM produits WHERE prix &gt; 50 AND stock &gt; 0;\nExercice 3 : la table produits a 12 lignes et lignes en a 34, donc le produit en a \\(12 \\times 34 = 408\\) : SELECT COUNT(*) FROM produits, lignes;",
+    "crumbs": [
+      "Cours",
+      "6. Algèbre relationnelle"
+    ]
+  },
+  {
+    "objectID": "hors-ligne.html",
+    "href": "hors-ligne.html",
+    "title": "Travailler hors ligne",
+    "section": "",
+    "text": "Le bac à sable du site suffit largement pour couvrir tout le programme. Néanmoins, si j’ai réussi à piquer la curiosité de certains d’entre vous et que vous avez du temps libre, voici quelques outils pour travailler sur une base de données plus grosse.",
+    "crumbs": [
+      "Travailler hors ligne"
+    ]
+  },
+  {
+    "objectID": "hors-ligne.html#db-browser-for-sqlite",
+    "href": "hors-ligne.html#db-browser-for-sqlite",
+    "title": "Travailler hors ligne",
+    "section": "DB Browser for SQLite",
+    "text": "DB Browser for SQLite\nDB Browser for SQLite est un logiciel gratuit (Windows, macOS, Linux) qui ouvre un fichier de base SQLite et l’affiche comme un tableur.\n\nTélécharger un fichier .db.\nDans DB Browser : Ouvrir une base de données, choisir le fichier.\nL’onglet Structure de la base montre le schéma ; Parcourir les données affiche le contenu des tables.\nL’onglet Exécuter le SQL permet de taper une requête et de la lancer (triangle ou Ctrl + Entrée).\n\n\n\n\n\n\n\nAvertissementEnregistrer ou non\n\n\n\nAprès un INSERT, un UPDATE ou un DELETE, DB Browser demande d’écrire les modifications dans le fichier. Tant qu’on ne l’a pas fait, on peut revenir en arrière.",
+    "crumbs": [
+      "Travailler hors ligne"
+    ]
+  },
+  {
+    "objectID": "hors-ligne.html#python-et-le-module-sqlite3",
+    "href": "hors-ligne.html#python-et-le-module-sqlite3",
+    "title": "Travailler hors ligne",
+    "section": "Python et le module sqlite3",
+    "text": "Python et le module sqlite3\nSQLite est inclus dans Python : rien à installer. C’est utile pour mêler SQL et calculs Python, par exemple pour tracer un graphique à partir d’une requête.\nimport sqlite3\n\nconnexion = sqlite3.connect(\"bibliotheque.db\")   # ouvre le fichier\ncurseur = connexion.cursor()\n\ncurseur.execute(\"SELECT titre, annee_parution FROM livres WHERE annee_parution &lt; 1900\")\nfor titre, annee in curseur.fetchall():           # liste de n-uplets\n    print(titre, annee)\n\nconnexion.close()\nPour une requête qui modifie la base, il faut valider avec connexion.commit() avant de fermer, sinon la modification est perdue.\nPour passer une valeur venant de Python, on utilise un ? plutôt que de coller des morceaux de texte :\nville = \"Massy\"\ncurseur.execute(\"SELECT nom, prenom FROM adherents WHERE ville = ?\", (ville,))\nprint(curseur.fetchall())",
+    "crumbs": [
+      "Travailler hors ligne"
+    ]
+  },
+  {
+    "objectID": "memo.html",
+    "href": "memo.html",
+    "title": "Mémo SQL",
+    "section": "",
+    "text": "Syntaxe\nRôle\n\n\n\n\nSELECT a, b FROM t;\nafficher les colonnes a et b de la table t\n\n\nSELECT * FROM t;\nafficher toutes les colonnes\n\n\nSELECT a, b * 2 FROM t;\ncolonne calculée (+, -, *)\n\n\nSELECT … FROM t WHERE condition;\ngarder les lignes qui vérifient la condition\n\n\n=  &lt;&gt;  &lt;  &lt;=  &gt;  &gt;=\ncomparaisons (&lt;&gt; : différent)\n\n\nAND  OR  NOT\ncombiner des conditions (AND avant OR : mettre des parenthèses)\n\n\n'Paris', 'L''Étranger'\ntexte entre apostrophes ; apostrophe doublée à l’intérieur\n\n\n'2026-03-01'\ndate en texte AAAA-MM-JJ : l’ordre alphabétique suit l’ordre chronologique\n\n\n\n\n\n\nSELECT t1.a, t2.b\nFROM t1\nINNER JOIN t2 ON t1.cle_etrangere = t2.cle_primaire\nINNER JOIN t3 ON t2.cle_etrangere = t3.cle_primaire\nWHERE condition;\n\nLa condition ON suit une flèche du schéma : clé étrangère = clé primaire.\nColonne présente dans deux tables : écrire table.colonne.\nCondition sur plusieurs attributs : ON t1.a = t2.a AND t1.b = t2.b.\nMême table utilisée deux fois : la renommer, INNER JOIN stations AS d ON ….\n\n\n\n\nCREATE TABLE t (\n  id   INTEGER,\n  nom  TEXT,\n  id_x INTEGER,\n  PRIMARY KEY (id),\n  FOREIGN KEY (id_x) REFERENCES x(id_x)\n);\n\nINSERT INTO t VALUES (1, 'texte', 4);\nUPDATE t SET nom = 'autre', id_x = id_x + 1 WHERE id = 1;\nDELETE FROM t WHERE id = 1;\nSans WHERE, UPDATE et DELETE touchent toutes les lignes.\n\n\n\n\n\n\n\n\n\n\nSyntaxe\nRôle\n\n\n\n\nSELECT DISTINCT a FROM t;\nsupprimer les doublons\n\n\n… ORDER BY a; / ORDER BY a DESC;\ntrier (croissant / décroissant), en fin de requête\n\n\nCOUNT(*), SUM(a), AVG(a), MIN(a), MAX(a)\nrésumer une colonne en une valeur (jamais dans un WHERE)\n\n\nR1 UNION R2 · R1 INTERSECT R2 · R1 EXCEPT R2\nréunion, intersection, différence (même nombre de colonnes)\n\n\nSELECT a AS b FROM t;\nrenommer une colonne\n\n\n\n\n\n\nSELECT → FROM → INNER JOIN … ON → WHERE → ORDER BY",
+    "crumbs": [
+      "Mémo SQL"
+    ]
+  },
+  {
+    "objectID": "memo.html#interroger",
+    "href": "memo.html#interroger",
+    "title": "Mémo SQL",
+    "section": "",
+    "text": "Syntaxe\nRôle\n\n\n\n\nSELECT a, b FROM t;\nafficher les colonnes a et b de la table t\n\n\nSELECT * FROM t;\nafficher toutes les colonnes\n\n\nSELECT a, b * 2 FROM t;\ncolonne calculée (+, -, *)\n\n\nSELECT … FROM t WHERE condition;\ngarder les lignes qui vérifient la condition\n\n\n=  &lt;&gt;  &lt;  &lt;=  &gt;  &gt;=\ncomparaisons (&lt;&gt; : différent)\n\n\nAND  OR  NOT\ncombiner des conditions (AND avant OR : mettre des parenthèses)\n\n\n'Paris', 'L''Étranger'\ntexte entre apostrophes ; apostrophe doublée à l’intérieur\n\n\n'2026-03-01'\ndate en texte AAAA-MM-JJ : l’ordre alphabétique suit l’ordre chronologique",
+    "crumbs": [
+      "Mémo SQL"
+    ]
+  },
+  {
+    "objectID": "memo.html#joindre",
+    "href": "memo.html#joindre",
+    "title": "Mémo SQL",
+    "section": "",
+    "text": "SELECT t1.a, t2.b\nFROM t1\nINNER JOIN t2 ON t1.cle_etrangere = t2.cle_primaire\nINNER JOIN t3 ON t2.cle_etrangere = t3.cle_primaire\nWHERE condition;\n\nLa condition ON suit une flèche du schéma : clé étrangère = clé primaire.\nColonne présente dans deux tables : écrire table.colonne.\nCondition sur plusieurs attributs : ON t1.a = t2.a AND t1.b = t2.b.\nMême table utilisée deux fois : la renommer, INNER JOIN stations AS d ON ….",
+    "crumbs": [
+      "Mémo SQL"
+    ]
+  },
+  {
+    "objectID": "memo.html#créer-et-modifier",
+    "href": "memo.html#créer-et-modifier",
+    "title": "Mémo SQL",
+    "section": "",
+    "text": "CREATE TABLE t (\n  id   INTEGER,\n  nom  TEXT,\n  id_x INTEGER,\n  PRIMARY KEY (id),\n  FOREIGN KEY (id_x) REFERENCES x(id_x)\n);\n\nINSERT INTO t VALUES (1, 'texte', 4);\nUPDATE t SET nom = 'autre', id_x = id_x + 1 WHERE id = 1;\nDELETE FROM t WHERE id = 1;\nSans WHERE, UPDATE et DELETE touchent toutes les lignes.",
+    "crumbs": [
+      "Mémo SQL"
+    ]
+  },
+  {
+    "objectID": "memo.html#non-exigible",
+    "href": "memo.html#non-exigible",
+    "title": "Mémo SQL",
+    "section": "",
+    "text": "Syntaxe\nRôle\n\n\n\n\nSELECT DISTINCT a FROM t;\nsupprimer les doublons\n\n\n… ORDER BY a; / ORDER BY a DESC;\ntrier (croissant / décroissant), en fin de requête\n\n\nCOUNT(*), SUM(a), AVG(a), MIN(a), MAX(a)\nrésumer une colonne en une valeur (jamais dans un WHERE)\n\n\nR1 UNION R2 · R1 INTERSECT R2 · R1 EXCEPT R2\nréunion, intersection, différence (même nombre de colonnes)\n\n\nSELECT a AS b FROM t;\nrenommer une colonne",
+    "crumbs": [
+      "Mémo SQL"
+    ]
+  },
+  {
+    "objectID": "memo.html#ordre-des-clauses",
+    "href": "memo.html#ordre-des-clauses",
+    "title": "Mémo SQL",
+    "section": "",
+    "text": "SELECT → FROM → INNER JOIN … ON → WHERE → ORDER BY",
+    "crumbs": [
+      "Mémo SQL"
+    ]
+  },
+  {
+    "objectID": "td/td1-selection.html",
+    "href": "td/td1-selection.html",
+    "title": "TD 1 · Interroger une table",
+    "section": "",
+    "text": "Toute la feuille utilise la base bibliotheque. Commencez par lire son schéma (bouton Tables, ou la page Bases d’exemple).\nDans la table emprunts, rendu vaut 1 si le livre a été rendu et 0 sinon.",
+    "crumbs": [
+      "TD",
+      "TD 1 · Interroger une table"
+    ]
+  },
+  {
+    "objectID": "td/td1-selection.html#exercice-1-découvrir-les-tables",
+    "href": "td/td1-selection.html#exercice-1-découvrir-les-tables",
+    "title": "TD 1 · Interroger une table",
+    "section": "Exercice 1 · Découvrir les tables",
+    "text": "Exercice 1 · Découvrir les tables\nAffichez successivement le contenu complet de chacune des quatre tables. Combien de livres, d’adhérents et d’emprunts compte la base ?\n\nSELECT * FROM livres;\n\n\nUne requête par table : SELECT * FROM …; affiche toutes les colonnes et toutes les lignes.\n\n\nRemplacez livres par auteurs, adherents, puis emprunts. Le nombre de lignes s’affiche juste au-dessus du résultat.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT * FROM auteurs; puis livres, adherents, emprunts. Il y a 14 livres, 11 adhérents et 24 emprunts (le compteur de lignes s’affiche au-dessus du résultat).",
+    "crumbs": [
+      "TD",
+      "TD 1 · Interroger une table"
+    ]
+  },
+  {
+    "objectID": "td/td1-selection.html#exercice-2-livres-anciens",
+    "href": "td/td1-selection.html#exercice-2-livres-anciens",
+    "title": "TD 1 · Interroger une table",
+    "section": "Exercice 2 · Livres anciens",
+    "text": "Exercice 2 · Livres anciens\nLe titre et l’année de parution des livres parus avant 1900.\n\n\n\n\nLe titre et l’année sont tous les deux dans la table livres : une seule table suffit.\n\n\nLa condition porte sur annee_parution. « Avant 1900 » se traduit par une comparaison stricte : &lt;.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT titre, annee_parution\nFROM livres\nWHERE annee_parution &lt; 1900;",
+    "crumbs": [
+      "TD",
+      "TD 1 · Interroger une table"
+    ]
+  },
+  {
+    "objectID": "td/td1-selection.html#exercice-3-adhérents-massicois",
+    "href": "td/td1-selection.html#exercice-3-adhérents-massicois",
+    "title": "TD 1 · Interroger une table",
+    "section": "Exercice 3 · Adhérents massicois",
+    "text": "Exercice 3 · Adhérents massicois\nLe nom et le prénom des adhérents qui habitent à Massy.\n\n\n\n\nQuelle table contient la ville des adhérents ? C’est elle qui vient après FROM.\n\n\nLa condition compare ville à un texte : il faut des apostrophes autour de 'Massy'.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT nom, prenom\nFROM adherents\nWHERE ville = 'Massy';\nNe pas oublier les apostrophes autour de 'Massy'.",
+    "crumbs": [
+      "TD",
+      "TD 1 · Interroger une table"
+    ]
+  },
+  {
+    "objectID": "td/td1-selection.html#exercice-4-romans-daprès-guerre",
+    "href": "td/td1-selection.html#exercice-4-romans-daprès-guerre",
+    "title": "TD 1 · Interroger une table",
+    "section": "Exercice 4 · Romans d’après-guerre",
+    "text": "Exercice 4 · Romans d’après-guerre\nLes titres des romans parus entre 1940 et 1950 (bornes comprises).\n\n\n\n\nDeux conditions doivent être vraies en même temps : une sur le genre, une sur l’année. Quel opérateur logique les relie ?\n\n\n« Entre 1940 et 1950, bornes comprises » donne deux comparaisons, &gt;= 1940 et &lt;= 1950, à relier avec AND à la condition genre = 'roman'.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT titre\nFROM livres\nWHERE genre = 'roman' AND annee_parution &gt;= 1940 AND annee_parution &lt;= 1950;",
+    "crumbs": [
+      "TD",
+      "TD 1 · Interroger une table"
+    ]
+  },
+  {
+    "objectID": "td/td1-selection.html#exercice-5-emprunts-en-cours",
+    "href": "td/td1-selection.html#exercice-5-emprunts-en-cours",
+    "title": "TD 1 · Interroger une table",
+    "section": "Exercice 5 · Emprunts en cours",
+    "text": "Exercice 5 · Emprunts en cours\nL’identifiant, le livre (id_livre) et la date des emprunts qui n’ont pas encore été rendus.\n\n\n\n\nRelisez la phrase sous le schéma : que vaut rendu pour un livre qui n’a pas encore été rendu ?\n\n\nTable emprunts, trois colonnes dans le SELECT, et la condition rendu = 0.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT id_emprunt, id_livre, date_emprunt\nFROM emprunts\nWHERE rendu = 0;",
+    "crumbs": [
+      "TD",
+      "TD 1 · Interroger une table"
+    ]
+  },
+  {
+    "objectID": "td/td1-selection.html#exercice-6-tout-sauf-des-romans",
+    "href": "td/td1-selection.html#exercice-6-tout-sauf-des-romans",
+    "title": "TD 1 · Interroger une table",
+    "section": "Exercice 6 · Tout sauf des romans",
+    "text": "Exercice 6 · Tout sauf des romans\nLes titres et genres des livres qui ne sont pas des romans. Écrivez deux versions : l’une avec &lt;&gt;, l’autre avec NOT.\n\n\n\n\n« Différent de » s’écrit &lt;&gt; en SQL. NOT, lui, se place devant une condition et la rend fausse quand elle est vraie.\n\n\nVersion 1 : WHERE genre &lt;&gt; 'roman'. Version 2 : placez NOT devant la condition genre = 'roman'.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT titre, genre FROM livres WHERE genre &lt;&gt; 'roman';\nSELECT titre, genre FROM livres WHERE NOT genre = 'roman';",
+    "crumbs": [
+      "TD",
+      "TD 1 · Interroger une table"
+    ]
+  },
+  {
+    "objectID": "td/td1-selection.html#exercice-7-conditions-combinées",
+    "href": "td/td1-selection.html#exercice-7-conditions-combinées",
+    "title": "TD 1 · Interroger une table",
+    "section": "Exercice 7 · Conditions combinées",
+    "text": "Exercice 7 · Conditions combinées\nLe nom, le prénom et la ville des adhérents nés en 2006 ou en 2007 qui habitent à Orsay ou à Palaiseau.\n\n\n\n\nLa phrase contient deux « ou » (sur l’année, sur la ville) reliés par un « et ».\n\n\nAND passe avant OR. Entourez chaque « ou » de parenthèses, puis reliez les deux parenthèses par AND.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT nom, prenom, ville\nFROM adherents\nWHERE (annee_naissance = 2006 OR annee_naissance = 2007)\n  AND (ville = 'Orsay' OR ville = 'Palaiseau');\nSans parenthèses, AND serait évalué avant OR et le résultat serait faux.",
+    "crumbs": [
+      "TD",
+      "TD 1 · Interroger une table"
+    ]
+  },
+  {
+    "objectID": "td/td1-selection.html#exercice-8-les-nationalités-non-exigible",
+    "href": "td/td1-selection.html#exercice-8-les-nationalités-non-exigible",
+    "title": "TD 1 · Interroger une table",
+    "section": "Exercice 8 · Les nationalités non exigible",
+    "text": "Exercice 8 · Les nationalités non exigible\nLa liste des nationalités des auteurs, sans doublon, par ordre alphabétique.\n\n\n\n\nDISTINCT, écrit juste après SELECT, supprime les doublons du résultat.\n\n\nAjoutez ORDER BY nationalite à la fin de la requête pour trier par ordre alphabétique.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT DISTINCT nationalite\nFROM auteurs\nORDER BY nationalite;",
+    "crumbs": [
+      "TD",
+      "TD 1 · Interroger une table"
+    ]
+  },
+  {
+    "objectID": "td/td1-selection.html#exercice-9-âge-des-adhérents-non-exigible",
+    "href": "td/td1-selection.html#exercice-9-âge-des-adhérents-non-exigible",
+    "title": "TD 1 · Interroger une table",
+    "section": "Exercice 9 · Âge des adhérents non exigible",
+    "text": "Exercice 9 · Âge des adhérents non exigible\nLe nom, le prénom et l’âge atteint en 2026 de chaque adhérent, du plus jeune au plus âgé, puis par ordre alphabétique des noms.\n\n\n\n\nL’âge n’est pas stocké dans la table : on le calcule dans le SELECT, avec 2026 - annee_naissance.\n\n\nDeux critères de tri, séparés par une virgule. D’abord l’année de naissance en ordre décroissant (DESC : les plus jeunes sont nés le plus tard), puis le nom.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT nom, prenom, 2026 - annee_naissance AS age\nFROM adherents\nORDER BY annee_naissance DESC, nom;\nTrier par age croissant revient au même que trier par annee_naissance décroissante.",
+    "crumbs": [
+      "TD",
+      "TD 1 · Interroger une table"
+    ]
+  },
+  {
+    "objectID": "td/td3-modifier-agreger.html",
+    "href": "td/td3-modifier-agreger.html",
+    "title": "TD 3 · Modifier la base et résumer les données",
+    "section": "",
+    "text": "auteurs(id_auteur, nom, prenom, nationalite)\nlivres(id_livre, titre, #id_auteur, annee_parution, genre, exemplaires)\nadherents(id_adherent, nom, prenom, annee_naissance, ville)\nemprunts(id_emprunt, #id_livre, #id_adherent, date_emprunt, rendu)\nPour les exercices de modification, le bouton Vérifier compare l’état de la table après votre requête à l’état attendu.",
+    "crumbs": [
+      "TD",
+      "TD 3 · Modifier la base et résumer les données"
+    ]
+  },
+  {
+    "objectID": "td/td3-modifier-agreger.html#partie-a-mettre-à-jour-la-base",
+    "href": "td/td3-modifier-agreger.html#partie-a-mettre-à-jour-la-base",
+    "title": "TD 3 · Modifier la base et résumer les données",
+    "section": "Partie A · Mettre à jour la base",
+    "text": "Partie A · Mettre à jour la base\n\nExercice 1 · Une nouvelle inscription\nInès Morel, née en 2006 et habitant Massy, s’inscrit ; on lui attribue l’identifiant 12.\n\n\n\n\nAjouter une ligne : INSERT INTO … VALUES (…);.\n\n\nLes valeurs se donnent dans l’ordre des colonnes de adherents : id_adherent, nom, prenom, annee_naissance, ville. Les textes entre apostrophes.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nINSERT INTO adherents VALUES (12, 'Morel', 'Inès', 2006, 'Massy');\n\n\n\n\n\nExercice 2 · Un retour\nSofia Garcia rapporte Cent ans de solitude : c’est l’emprunt n° 22. Mettez la base à jour.\n\n\n\n\nRendre un livre ne crée pas de nouvelle ligne : on modifie une ligne qui existe déjà, avec UPDATE.\n\n\nUPDATE emprunts SET … WHERE …; : quelle colonne passe à 1, et quelle condition désigne l’emprunt n° 22 ?\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nUPDATE emprunts SET rendu = 1 WHERE id_emprunt = 22;\n\n\n\n\n\nExercice 3 · Réassort\nLa bibliothèque achète deux exemplaires supplémentaires de chaque livre d’Albert Camus (id_auteur = 3).\n\n\n\n\nLa nouvelle valeur dépend de l’ancienne : SET exemplaires = exemplaires + ….\n\n\nSeuls les livres de Camus sont concernés : la condition est WHERE id_auteur = 3.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nUPDATE livres SET exemplaires = exemplaires + 2 WHERE id_auteur = 3;\n\n\n\n\n\nExercice 4 · Une désinscription\nNour Chevalier (identifiant 11) quitte la bibliothèque. Supprimez-la de la base.\n\n\n\n\nSupprimer une ligne : DELETE FROM … WHERE …;.\n\n\nDésignez l’adhérente par sa clé primaire : id_adherent = 11.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nDELETE FROM adherents WHERE id_adherent = 11;\nLa suppression est acceptée car Nour Chevalier n’a jamais emprunté de livre : aucune ligne d’emprunts ne fait référence à elle.\n\n\n\n\n\nExercice 5 · Une suppression impossible\nEssayez de supprimer l’adhérente n° 1. Que se passe-t-il, et pourquoi ? Que faudrait-il faire, et quel inconvénient cela aurait-il ?\n\nDELETE FROM adherents WHERE id_adherent = 1;\n\n\nLisez le message d’erreur : il parle de clé étrangère. Quelle table fait référence aux adhérents ?\n\n\nDes lignes de emprunts contiennent id_adherent = 1. Que deviendraient-elles si l’adhérente disparaissait ? Et que perdrait-on en les supprimant d’abord ?\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nLa requête est refusée : des lignes de emprunts ont id_adherent = 1, et la clé étrangère interdit qu’elles désignent un adhérent qui n’existe plus. Il faudrait d’abord supprimer ses emprunts (DELETE FROM emprunts WHERE id_adherent = 1;), ce qui effacerait aussi l’historique des prêts : en pratique, on préfère souvent garder l’adhérent et marquer son compte comme fermé.\n\n\n\n\n\nExercice 6 · Une nouvelle table\nCréez la table reservations avec, dans cet ordre : id_reservation (entier, clé primaire), id_livre (entier, clé étrangère vers livres), id_adherent (entier, clé étrangère vers adherents) et date_reservation (texte).\n\n\n\n\nReprenez le modèle du cours : CREATE TABLE nom (colonne TYPE, …);, avec INTEGER ou TEXT comme types.\n\n\nClé primaire : id_reservation INTEGER PRIMARY KEY. Puis une ligne FOREIGN KEY (…) REFERENCES table(colonne) pour chacune des deux clés étrangères.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nCREATE TABLE reservations (\n  id_reservation   INTEGER PRIMARY KEY,\n  id_livre         INTEGER,\n  id_adherent      INTEGER,\n  date_reservation TEXT,\n  FOREIGN KEY (id_livre)    REFERENCES livres(id_livre),\n  FOREIGN KEY (id_adherent) REFERENCES adherents(id_adherent)\n);",
+    "crumbs": [
+      "TD",
+      "TD 3 · Modifier la base et résumer les données"
+    ]
+  },
+  {
+    "objectID": "td/td3-modifier-agreger.html#partie-b-résumer-les-données-non-exigible",
+    "href": "td/td3-modifier-agreger.html#partie-b-résumer-les-données-non-exigible",
+    "title": "TD 3 · Modifier la base et résumer les données",
+    "section": "Partie B · Résumer les données non exigible",
+    "text": "Partie B · Résumer les données non exigible\n\nExercice 7 · Le fonds\nLe nombre total d’exemplaires possédés par la bibliothèque.\n\n\n\n\nOn veut une seule valeur qui résume toute une colonne : c’est le rôle d’une fonction d’agrégation.\n\n\nSUM(exemplaires) additionne la colonne exemplaires de la table livres.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT SUM(exemplaires) FROM livres;\n\n\n\n\n\nExercice 8 · Prêts en cours\nLe nombre d’emprunts non rendus.\n\n\n\n\nPour compter des lignes : COUNT(*). Le WHERE s’applique avant le comptage.\n\n\nGardez seulement les emprunts où rendu = 0, puis comptez-les.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT COUNT(*) FROM emprunts WHERE rendu = 0;\nPuisque rendu vaut 0 ou 1, SELECT COUNT(*) - SUM(rendu) FROM emprunts donne aussi la réponse.\n\n\n\n\n\nExercice 9 · Le premier Hugo\nL’année de parution du plus ancien livre de Victor Hugo présent dans la base.\n\n\n\n\n« Le plus ancien » correspond à la plus petite année : MIN(annee_parution). Mais le nom « Hugo » est dans une autre table…\n\n\nJoignez livres et auteurs sur id_auteur, gardez auteurs.nom = 'Hugo', puis prenez le MIN.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT MIN(livres.annee_parution)\nFROM livres\nINNER JOIN auteurs ON livres.id_auteur = auteurs.id_auteur\nWHERE auteurs.nom = 'Hugo';\n\n\n\n\n\nExercice 10 · Jamais empruntés\nLes titres des livres qui n’ont jamais été empruntés.\n\n\n\n\n« Jamais empruntés » = tous les livres, sauf ceux qui apparaissent dans emprunts. Quel opérateur ensembliste traduit « sauf » ?\n\n\nPremière requête : les titres de tous les livres. Seconde requête : les titres des livres joints à emprunts. Reliez-les par EXCEPT (même nombre de colonnes des deux côtés).\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nTous les titres, privés des titres qui apparaissent dans au moins un emprunt :\nSELECT titre FROM livres\nEXCEPT\nSELECT livres.titre\nFROM livres\nINNER JOIN emprunts ON emprunts.id_livre = livres.id_livre;\n\n\n\n\n\nExercice 11 · Les livres de Massy\nLe nombre d’emprunts effectués par des adhérents habitant à Massy.\n\n\n\n\nLa ville est dans adherents, les emprunts dans emprunts : il faut une jointure avant de compter.\n\n\nFROM emprunts INNER JOIN adherents ON …, la condition adherents.ville = 'Massy', et COUNT(*) dans le SELECT.\n\n\n\n\n\n\n\nAstuceCorrigé\n\n\n\n\n\nSELECT COUNT(*)\nFROM emprunts\nINNER JOIN adherents ON emprunts.id_adherent = adherents.id_adherent\nWHERE adherents.ville = 'Massy';",
+    "crumbs": [
+      "TD",
+      "TD 3 · Modifier la base et résumer les données"
+    ]
+  }
+]
