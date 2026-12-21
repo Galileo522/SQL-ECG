@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -79,14 +79,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-4bf167443614602e1088f7d6f674998b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-05c3ca3f556b061643be35afba02e5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-4bf167443614602e1088f7d6f674998b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-09213452e36abc3fd885a9e030456549.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d36fce7544e09e2f71d3c1d405471a66.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-09213452e36abc3fd885a9e030456549.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d3c95b6cc464e8d8ba72f65c0489959e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-41e671b44e42b5b2427cb52e86dd29f5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-d3c95b6cc464e8d8ba72f65c0489959e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-b153f63770776c961e885efc9c691e9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-82829a22d36607183ded761278e301af.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-b153f63770776c961e885efc9c691e9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -678,261 +678,133 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </main> <!-- /main -->
 <script>
-
 /* Charge le bac à sable SQL seulement sur les pages qui en contiennent un :
-
    d'abord les bases d'exemple (assets/bases.js), puis le script du bac à sable. */
-
 (function () {
-
   if (!document.querySelector('.sql-sandbox')) return;
-
   var meta = document.querySelector('meta[name="quarto:offset"]');
-
   var dir = (meta ? meta.getAttribute('content') : './') + 'assets/';
-
   var bases = document.createElement('script');
-
   bases.src = dir + 'bases.js';
-
   bases.onload = function () {
-
     var s = document.createElement('script');
-
     s.src = dir + 'sql-sandbox.js';
-
     document.body.appendChild(s);
-
   };
-
   document.body.appendChild(bases);
-
 })();
-
 </script>
-
 <script>
-
 /* =====================================================================
-
    1. Indices des TD : deux blocs « ::: indice » consécutifs deviennent
-
       « Indice 1 » et « Indice 2 » ; le second n'apparaît qu'une fois
-
       le premier ouvert.
-
    2. Menu de gauche : sur un chapitre ou un TD, surligne « Cours »
-
       « TD » ou « Annales ».
-
    3. Parcours conseillé : liens « Étape précédente / Étape suivante »
-
       en bas des chapitres et des TD. Pour changer l'ordre, modifier
-
       la liste PARCOURS ci-dessous.
-
    ===================================================================== */
-
 (function () {
-
   var PARCOURS = [
-
     ['cours/01-modele-relationnel.html', 'Chapitre 1 · Bases de données et modèle relationnel'],
-
     ['cours/02-selection.html', 'Chapitre 2 · Interroger une table : SELECT et WHERE'],
-
     ['td/td1-selection.html', 'TD 1 · Interroger une table'],
-
     ['cours/03-jointures.html', 'Chapitre 3 · Croiser des tables : les jointures'],
-
     ['td/td2-jointures.html', 'TD 2 · Jointures'],
-
     ['cours/04-creer-modifier.html', 'Chapitre 4 · Créer et modifier'],
-
     ['cours/05-agregats-ensembles.html', 'Chapitre 5 · Agrégats et opérations ensemblistes'],
-
     ['td/td3-modifier-agreger.html', 'TD 3 · Modifier la base et résumer les données'],
-
     ['cours/06-algebre-relationnelle.html', 'Chapitre 6 · Algèbre relationnelle'],
-
     ['td/td4-sujet-concours.html', 'TD 4 · Sujet type concours']
-
   ];
 
-
-
   var meta = document.querySelector('meta[name="quarto:offset"]');
-
   var racine = meta ? meta.getAttribute('content') : './';
 
-
-
   /* 1. Indices */
-
   var vus = [];
-
   document.querySelectorAll('div.indice').forEach(function (premier) {
-
     if (vus.indexOf(premier) >= 0) return;
-
     var groupe = [premier], el = premier.nextElementSibling;
-
     while (el && el.matches('div.indice')) { groupe.push(el); el = el.nextElementSibling; }
-
     var aide = document.createElement('div');
-
     aide.className = 'aide';
-
     premier.parentNode.insertBefore(aide, premier);
-
     groupe.forEach(function (div, i) {
-
       vus.push(div);
-
       var d = document.createElement('details');
-
       d.className = 'indice i' + (i + 1);
-
       var titre = document.createElement('summary');
-
       titre.textContent = 'Indice ' + (i + 1);
-
       var corps = document.createElement('div');
-
       corps.className = 'indice-corps';
-
       while (div.firstChild) corps.appendChild(div.firstChild);
-
       d.appendChild(titre); d.appendChild(corps);
-
       aide.appendChild(d);
-
       div.remove();
-
     });
-
   });
-
-
 
   /* Chemin de la page, relatif à la racine du site */
-
   var a = document.createElement('a'); a.href = racine;
-
   var page = location.pathname;
-
   if (page.indexOf(a.pathname) === 0) page = page.slice(a.pathname.length);
-
   if (page === '' || page.slice(-1) === '/') page += 'index.html';
 
-
-
   /* 2. Rubrique active dans le menu */
-
   var rubrique = /^cours\//.test(page) ? 'cours.html' : /^td\//.test(page) ? 'td.html' : /^annales\//.test(page) ? 'annales.html' : null;
-
   if (rubrique) {
-
     document.querySelectorAll('#quarto-sidebar a.sidebar-link').forEach(function (l) {
-
       if ((l.getAttribute('href') || '').split('/').pop() === rubrique) l.classList.add('active');
-
     });
-
   }
-
-
 
   /* Étiquettes « Exigible » / « Facultatif » du tableau des cours */
-
   document.querySelectorAll('.quarto-listing-table .listing-statut').forEach(function (s) {
-
     s.classList.add('statut', /^exigible/i.test(s.textContent.trim()) ? 'ex' : 'nex');
-
   });
-
-
 
   /* 3. Parcours */
-
   var i = PARCOURS.findIndex(function (e) { return e[0] === page; });
-
   var main = document.querySelector('main');
-
   if (i < 0 || !main) return;
-
   function lien(e, sens) {
-
     var l = document.createElement('a');
-
     l.className = 'pagination-link';
-
     l.href = racine + e[0];
-
     var txt = document.createElement('span'); txt.className = 'nav-page-text';
-
     var k = document.createElement('span'); k.className = 'nav-page-kicker';
-
     k.textContent = sens < 0 ? 'Étape précédente' : 'Étape suivante';
-
     txt.appendChild(k); txt.appendChild(document.createTextNode(e[1]));
-
     var ic = document.createElement('i');
-
     ic.className = 'bi ' + (sens < 0 ? 'bi-arrow-left-short' : 'bi-arrow-right-short');
-
     if (sens < 0) { l.appendChild(ic); l.appendChild(txt); } else { l.appendChild(txt); l.appendChild(ic); }
-
     return l;
-
   }
-
   var nav = document.createElement('nav');
-
   nav.className = 'page-navigation parcours-nav'; nav.setAttribute('aria-label', 'Parcours');
-
   var g = document.createElement('div'); g.className = 'nav-page nav-page-previous';
-
   var d = document.createElement('div'); d.className = 'nav-page nav-page-next';
-
   if (i > 0) g.appendChild(lien(PARCOURS[i - 1], -1));
-
   if (i + 1 < PARCOURS.length) d.appendChild(lien(PARCOURS[i + 1], 1));
-
   nav.appendChild(g); nav.appendChild(d);
-
   main.parentNode.insertBefore(nav, main.nextSibling);
-
 })();
-
 </script>
-
 <script>
-
 /* Charge l'agenda seulement sur les pages qui l'affichent. */
-
 (function () {
-
   if (!document.querySelector('#calendrier, .prochaines-dates')) return;
-
   var meta = document.querySelector('meta[name="quarto:offset"]');
-
   var dir = (meta ? meta.getAttribute('content') : './') + 'assets/';
-
   ['agenda.js', 'calendrier.js'].forEach(function (f) {
-
     var s = document.createElement('script');
-
     s.src = dir + f; s.async = false;
-
     document.body.appendChild(s);
-
   });
-
 })();
-
 </script>
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

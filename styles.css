@@ -367,3 +367,9 @@ main.content .sujet-officiel p { display: flex; flex-wrap: wrap; align-items: ce
   main.content .quarto-listing-table td { display: block; width: auto !important; padding: .15rem .3rem !important; border: 0; background: none !important; box-shadow: none !important; }
   .quarto-listing-table a.listing-title { font-weight: 700; }
 }
+
+/* Le motif du bandeau dépasse à droite : on évite la barre de défilement horizontale */
+.bandeau #quarto-content { overflow-x: clip; }
+
+/* Éditeur SQL : barre de défilement discrète, seulement si une ligne est trop longue */
+.sb-edit .sb-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #4a6078 transparent; }
