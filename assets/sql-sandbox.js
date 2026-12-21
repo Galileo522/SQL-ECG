@@ -215,7 +215,7 @@
 
     box.append(headBar, edit, bar, schemaOut, out);
 
-    const fit = () => { code.style.height = 'auto'; code.style.height = Math.max(code.scrollHeight + 2, 64) + 'px'; paint(); };
+    const fit = () => { code.style.height = 'auto'; code.style.height = Math.max(code.scrollHeight + code.offsetHeight - code.clientHeight, 64) + 'px'; paint(); };
     requestAnimationFrame(fit);
     code.addEventListener('input', () => { fit(); store.set(key, code.value); });
     code.addEventListener('keydown', (e) => {
