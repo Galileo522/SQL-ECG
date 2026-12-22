@@ -390,3 +390,12 @@ main.content .sujet-officiel p { display: flex; flex-wrap: wrap; align-items: ce
 
 /* Éditeur SQL : barre de défilement discrète, seulement si une ligne est trop longue */
 .sb-edit .sb-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--bs-border-color) transparent; }
+
+/* Pas de ligatures dans le code : « <= » s'affiche comme on le tape */
+code, pre, .sb-code, .sb-calque { font-variant-ligatures: none; font-feature-settings: "calt" 0; }
+
+/* Mémo : le lien vers le PDF est dans la marge de droite ; il passe en bas de page sur petit écran */
+.page-memo #quarto-margin-sidebar { margin-top: 15rem; }
+.page-memo .quarto-other-links a { font-size: .95rem; color: var(--bs-primary); }
+@media (min-width: 992px) { .memo-pdf-tel { display: none; } }
+@media (max-width: 991px) { .page-memo #quarto-margin-sidebar { display: none; } }
