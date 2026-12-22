@@ -1,11 +1,13 @@
 [
   {
-    "listing": "/td.html",
+    "listing": "/cours.html",
     "items": [
-      "/td/td1-selection.html",
-      "/td/td2-jointures.html",
-      "/td/td3-modifier-agreger.html",
-      "/td/td4-sujet-concours.html"
+      "/cours/01-modele-relationnel.html",
+      "/cours/02-selection.html",
+      "/cours/03-jointures.html",
+      "/cours/04-creer-modifier.html",
+      "/cours/05-agregats-ensembles.html",
+      "/cours/06-algebre-relationnelle.html"
     ]
   },
   {
@@ -15,14 +17,13 @@
     ]
   },
   {
-    "listing": "/cours.html",
+    "listing": "/td.html",
     "items": [
-      "/cours/01-modele-relationnel.html",
-      "/cours/02-selection.html",
-      "/cours/03-jointures.html",
-      "/cours/04-creer-modifier.html",
-      "/cours/05-agregats-ensembles.html",
-      "/cours/06-algebre-relationnelle.html"
+      "/td/td1-selection.html",
+      "/td/td2-jointures.html",
+      "/td/td3-modifier-agreger.html",
+      "/td/td4-sujet-concours.html",
+      "/td/td5-prepacrousty.html"
     ]
   }
 ]

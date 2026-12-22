@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>TD 5 · Le PrépaCrousty – SQL en ECG</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-09213452e36abc3fd885a9e030456549.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d36fce7544e09e2f71d3c1d405471a66.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-09213452e36abc3fd885a9e030456549.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b153f63770776c961e885efc9c691e9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-82829a22d36607183ded761278e301af.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-b153f63770776c961e885efc9c691e9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="TD 5 · Le PrépaCrousty – SQL en ECG">
+<meta property="og:description" content="Révision générale : sélection, jointures, modifications, agrégats · base prepacrousty · après le chapitre 5">
+<meta property="og:site_name" content="SQL en ECG">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barre d'outils">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">TD 5 · Le PrépaCrousty</h1>
+        </a>     
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../images/logo.svg" alt="SQL en ECG" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/logo.svg" alt="SQL en ECG" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">SQL en ECG</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/Galileo522/SQL-ECG" title="Code source du site" class="quarto-navigation-tool px-1" aria-label="Code source du site"><i class="bi bi-github"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre" aria-label="Basculer le mode sombre"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../cours.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Cours</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Basculer la section: Cours">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cours/01-modele-relationnel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Bases de données et modèle relationnel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cours/02-selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Interroger une table : SELECT et WHERE</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cours/03-jointures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Croiser des tables : les jointures</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cours/04-creer-modifier.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cours/05-agregats-ensembles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Agrégats et opérations ensemblistes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cours/06-algebre-relationnelle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Algèbre relationnelle</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../td.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">TD</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Basculer la section: TD">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../td/td1-selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 1 · Interroger une table</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../td/td2-jointures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 2 · Jointures</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../td/td3-modifier-agreger.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 3 · Modifier la base et résumer les données</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../td/td4-sujet-concours.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 4 · Sujet type concours</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../td/td5-prepacrousty.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">TD 5 · Le PrépaCrousty</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../annales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Annales</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Basculer la section: Annales">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../annales/2023-1-ecricome-zero.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ECRICOME 2023 · sujet zéro n° 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../annales/2024-1-ecricome.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ECRICOME 2024</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../annales/2025-1-ecricome.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ECRICOME 2025</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../annales/2025-2-emlyon.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">emlyon 2025</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../annales/2026-1-ecricome.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ECRICOME 2026</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../annales/2026-2-essec.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ESSEC 2026 · Maths 2</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../calendrier.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Calendrier</span></a>
+  </div>
+</li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bac-a-sable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bac à sable</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../memo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mémo SQL</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../diapos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Diapositives</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bases d’exemple</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../hors-ligne.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travailler hors ligne</span></a>
+  </div>
+</li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../programme.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Le programme</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#partie-a-lire-la-carte" id="toc-partie-a-lire-la-carte" class="nav-link active" data-scroll-target="#partie-a-lire-la-carte">Partie A · Lire la carte</a></li>
+  <li><a href="#partie-b-croiser-les-tables" id="toc-partie-b-croiser-les-tables" class="nav-link" data-scroll-target="#partie-b-croiser-les-tables">Partie B · Croiser les tables</a></li>
+  <li><a href="#partie-c-mettre-la-carte-à-jour" id="toc-partie-c-mettre-la-carte-à-jour" class="nav-link" data-scroll-target="#partie-c-mettre-la-carte-à-jour">Partie C · Mettre la carte à jour</a></li>
+  <li><a href="#partie-d-le-bilan-non-exigible" id="toc-partie-d-le-bilan-non-exigible" class="nav-link" data-scroll-target="#partie-d-le-bilan-non-exigible">Partie D · Le bilan <span class="statut nex">non exigible</span></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">TD 5 · Le PrépaCrousty</h1>
+<p class="subtitle lead">Révision générale : sélection, jointures, modifications, agrégats · base prepacrousty · après le chapitre 5</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Le PrépaCrousty est une chaîne (imaginaire) de barquettes de riz au poulet pané, installée près des lycées. Ses clients notent chaque commande sur 20, comme en khôlle. La direction vous confie sa base de données.</p>
+<blockquote class="blockquote">
+<p>restaurants(<u>id_restaurant</u>, ville, places)<br>
+plats(<u>id_plat</u>, nom, sauce, piquant, prix)<br>
+clients(<u>id_client</u>, prenom, statut, ville)<br>
+commandes(<u>id_commande</u>, #id_client, #id_restaurant, #id_plat, quantite, date_commande, note)</p>
+</blockquote>
+<p>Le <code>prix</code> est en euros et le <code>piquant</code> va de 0 à 5. Le <code>statut</code> d’un client vaut <code>'ECG1'</code>, <code>'ECG2'</code> ou <code>'professeur'</code>. Une commande porte sur un seul plat, en un ou plusieurs exemplaires (<code>quantite</code>). Les dates sont des textes au format <code>'AAAA-MM-JJ'</code>.</p>
+<div class="mode-emploi">
+<p><strong>Comment travailler cette feuille.</strong> Écrivez votre requête dans le cadre, puis cliquez sur <em>Vérifier</em>. Si vous bloquez, ouvrez <em>Indice 1</em>, puis <em>Indice 2</em> (il apparaît une fois le premier indice ouvert). <span>Gardez le corrigé pour la fin : il sert à comparer, pas à démarrer.</span></p>
+</div>
+<section id="partie-a-lire-la-carte" class="level2">
+<h2 class="anchored" data-anchor-id="partie-a-lire-la-carte">Partie A · Lire la carte</h2>
+<section id="exercice-1-prise-de-poste" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-1-prise-de-poste">Exercice 1 · Prise de poste</h3>
+<p>Affichez la table <code>commandes</code>. Que signifie, en français, la ligne dont l’<code>id_commande</code> vaut 16 ? Aidez-vous des autres tables.</p>
+<div class="sql-sandbox" data-base="prepacrousty">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> commandes;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>La ligne contient trois clés étrangères. Chacune désigne une ligne d’une autre table.</p>
+</div>
+<div class="indice">
+<p>Cherchez le client n° 1, le restaurant n° 2 et le plat n° 3 dans leurs tables respectives.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Le 20 novembre 2026, Camille (la cliente ou le client n° 1, en ECG1) a commandé une Intégrale XL au restaurant de Sceaux et lui a mis 19/20. Le prénom ne suffit pas pour identifier la personne : la base contient deux Camille. C’est le rôle de la clé primaire.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-2-fin-de-mois" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-2-fin-de-mois">Exercice 2 · Fin de mois</h3>
+<p>Le nom et le prix des plats à 9 € ou moins.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="SELECT nom, prix FROM plats WHERE prix <= 9;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Tout se trouve dans la table <code>plats</code>.</p>
+</div>
+<div class="indice">
+<p>« 9 € ou moins » : la borne est comprise, donc <code>&lt;=</code>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nom, prix</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> plats</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> prix <span class="op">&lt;=</span> <span class="dv">9</span>;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-3-une-blanche-qui-pique" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-3-une-blanche-qui-pique">Exercice 3 · Une blanche qui pique</h3>
+<p>Le nom des plats à la sauce blanche dont le piquant est supérieur ou égal à 1.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="SELECT nom FROM plats WHERE sauce = 'blanche' AND piquant >= 1;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Deux conditions doivent être vraies en même temps.</p>
+</div>
+<div class="indice">
+<p><code>sauce</code> est un texte, donc <code>'blanche'</code> prend des apostrophes. <code>piquant</code> est un entier : pas d’apostrophes.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nom</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> plats</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> sauce <span class="op">=</span> <span class="st">'blanche'</span> <span class="kw">AND</span> piquant <span class="op">&gt;=</span> <span class="dv">1</span>;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-4-commandes-à-surveiller" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-4-commandes-à-surveiller">Exercice 4 · Commandes à surveiller</h3>
+<p>L’identifiant, la quantité et la note des commandes qui ont reçu moins de 10, ou qui portent sur au moins 3 exemplaires.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="SELECT id_commande, quantite, note FROM commandes WHERE note < 10 OR quantite >= 3;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Il suffit que l’une des deux conditions soit vraie. Quel opérateur logique le traduit ?</p>
+</div>
+<div class="indice">
+<p><code>note &lt; 10</code> d’un côté, <code>quantite &gt;= 3</code> de l’autre, reliées par <code>OR</code>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> id_commande, quantite, note</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> commandes</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> note <span class="op">&lt;</span> <span class="dv">10</span> <span class="kw">OR</span> quantite <span class="op">&gt;=</span> <span class="dv">3</span>;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Une commande qui remplit les deux conditions (la n° 12, par exemple) n’apparaît qu’une fois : le <code>OR</code> de SQL est inclusif.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="partie-b-croiser-les-tables" class="level2">
+<h2 class="anchored" data-anchor-id="partie-b-croiser-les-tables">Partie B · Croiser les tables</h2>
+<section id="exercice-5-qui-a-mangé-quand" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-5-qui-a-mangé-quand">Exercice 5 · Qui a mangé quand ?</h3>
+<p>Pour chaque commande : le prénom du client et la date.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="SELECT clients.prenom, commandes.date_commande FROM commandes INNER JOIN clients ON commandes.id_client = clients.id_client;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Le prénom est dans <code>clients</code>, la date dans <code>commandes</code>.</p>
+</div>
+<div class="indice">
+<p>La clé étrangère <code>id_client</code> de <code>commandes</code> pointe vers <code>clients</code> : c’est elle qui va dans le <code>ON</code>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> clients.prenom, commandes.date_commande</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> commandes</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> clients <span class="kw">ON</span> commandes.id_client <span class="op">=</span> clients.id_client;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-6-la-carte-vue-de-palaiseau" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-6-la-carte-vue-de-palaiseau">Exercice 6 · La carte vue de Palaiseau</h3>
+<p>Pour chaque commande passée au restaurant de Palaiseau : le nom du plat et la note.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="SELECT plats.nom, commandes.note FROM commandes INNER JOIN plats ON commandes.id_plat = plats.id_plat INNER JOIN restaurants ON commandes.id_restaurant = restaurants.id_restaurant WHERE restaurants.ville = 'Palaiseau';">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Il faut trois tables : une pour le nom du plat, une pour la ville du restaurant, une qui les relie.</p>
+</div>
+<div class="indice">
+<p>Partez de <code>commandes</code>, puis faites une jointure vers <code>plats</code> et une autre vers <code>restaurants</code>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> plats.nom, commandes.note</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> commandes</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> plats <span class="kw">ON</span> commandes.id_plat <span class="op">=</span> plats.id_plat</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> restaurants <span class="kw">ON</span> commandes.id_restaurant <span class="op">=</span> restaurants.id_restaurant</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> restaurants.ville <span class="op">=</span> <span class="st">'Palaiseau'</span>;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-7-le-crousty-du-quartier" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-7-le-crousty-du-quartier">Exercice 7 · Le crousty du quartier</h3>
+<p>Pour chaque commande passée par un client dans la ville où il habite : l’identifiant de la commande et le prénom du client.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="SELECT commandes.id_commande, clients.prenom FROM commandes INNER JOIN clients ON commandes.id_client = clients.id_client INNER JOIN restaurants ON commandes.id_restaurant = restaurants.id_restaurant WHERE clients.ville = restaurants.ville;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Deux tables ont une colonne <code>ville</code>. Il faut les comparer l’une à l’autre.</p>
+</div>
+<div class="indice">
+<p>Après les deux jointures : <code>WHERE clients.ville = restaurants.ville</code>. Le nom de la table est obligatoire, sinon <code>ville</code> est ambigu.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> commandes.id_commande, clients.prenom</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> commandes</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> clients <span class="kw">ON</span> commandes.id_client <span class="op">=</span> clients.id_client</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> restaurants <span class="kw">ON</span> commandes.id_restaurant <span class="op">=</span> restaurants.id_restaurant</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> clients.ville <span class="op">=</span> restaurants.ville;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-8-lenquête" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-8-lenquête">Exercice 8 · L’enquête</h3>
+<p>Le 27 novembre 2026, veille de DS, quelqu’un a commandé au moins trois <em>Point Critique</em> au restaurant de Sceaux. Le lendemain, une place est restée vide. Donnez le prénom et le statut de cette personne.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="SELECT clients.prenom, clients.statut FROM commandes INNER JOIN clients ON commandes.id_client = clients.id_client INNER JOIN plats ON commandes.id_plat = plats.id_plat INNER JOIN restaurants ON commandes.id_restaurant = restaurants.id_restaurant WHERE plats.nom = 'Le Point Critique' AND restaurants.ville = 'Sceaux' AND commandes.date_commande = '2026-11-27' AND commandes.quantite >= 3;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Relevez les indices du texte : un plat, une ville, une date, une quantité. Dans quelles tables se trouvent-ils ?</p>
+</div>
+<div class="indice">
+<p>Les quatre tables sont nécessaires, donc trois jointures à partir de <code>commandes</code>, puis quatre conditions reliées par <code>AND</code>. Le nom exact du plat est <code>'Le Point Critique'</code>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> clients.prenom, clients.statut</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> commandes</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> clients <span class="kw">ON</span> commandes.id_client <span class="op">=</span> clients.id_client</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> plats <span class="kw">ON</span> commandes.id_plat <span class="op">=</span> plats.id_plat</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> restaurants <span class="kw">ON</span> commandes.id_restaurant <span class="op">=</span> restaurants.id_restaurant</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> plats.nom <span class="op">=</span> <span class="st">'Le Point Critique'</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> restaurants.ville <span class="op">=</span> <span class="st">'Sceaux'</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> commandes.date_commande <span class="op">=</span> <span class="st">'2026-11-27'</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> commandes.quantite <span class="op">&gt;=</span> <span class="dv">3</span>;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>C’était M. Epsilon : le DS n’a pas eu de surveillant. Si vous avez trouvé plusieurs suspects, il manque une condition : ce soir-là, Rayan n’a pris qu’un seul Point Critique, et Moussa était à Massy.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="partie-c-mettre-la-carte-à-jour" class="level2">
+<h2 class="anchored" data-anchor-id="partie-c-mettre-la-carte-à-jour">Partie C · Mettre la carte à jour</h2>
+<section id="exercice-9-une-nouveauté" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-9-une-nouveauté">Exercice 9 · Une nouveauté</h3>
+<p>La chaîne lance <em>Le Markov</em>, sauce thaï, piquant 2, à 10 €. Ajoutez-le avec l’identifiant 11.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="INSERT INTO plats VALUES (11, 'Le Markov', 'thaï', 2, 10);" data-verify="SELECT * FROM plats">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Ajouter une ligne : <code>INSERT INTO … VALUES (…);</code>.</p>
+</div>
+<div class="indice">
+<p>Respectez l’ordre des colonnes : <code>id_plat</code>, <code>nom</code>, <code>sauce</code>, <code>piquant</code>, <code>prix</code>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> plats <span class="kw">VALUES</span> (<span class="dv">11</span>, <span class="st">'Le Markov'</span>, <span class="st">'thaï'</span>, <span class="dv">2</span>, <span class="dv">10</span>);</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-10-inflation" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-10-inflation">Exercice 10 · Inflation</h3>
+<p>Le curry coûte plus cher : augmentez de 1 € le prix de tous les plats à la sauce curry.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="UPDATE plats SET prix = prix + 1 WHERE sauce = 'curry';" data-verify="SELECT * FROM plats">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>On modifie des lignes existantes : <code>UPDATE … SET … WHERE …;</code>.</p>
+</div>
+<div class="indice">
+<p>Le nouveau prix dépend de l’ancien : <code>SET prix = prix + 1</code>. Sans <code>WHERE</code>, toute la carte augmenterait.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> plats</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> prix <span class="op">=</span> prix <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> sauce <span class="op">=</span> <span class="st">'curry'</span>;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-11-le-stagiaire" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-11-le-stagiaire">Exercice 11 · Le stagiaire</h3>
+<p>Un stagiaire doit supprimer la commande n° 36, annulée par le client. Il écrit la requête ci-dessous. Exécutez-la, puis affichez la table <code>commandes</code>. Que s’est-il passé ? Quelle requête fallait-il écrire ?</p>
+<div class="sql-sandbox" data-base="prepacrousty">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> commandes;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Combien de lignes reste-t-il dans la table ?</p>
+</div>
+<div class="indice">
+<p><code>DELETE</code> supprime toutes les lignes qui vérifient le <code>WHERE</code>. Que se passe-t-il s’il n’y en a pas ?</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Sans <code>WHERE</code>, toutes les commandes sont supprimées. La table existe encore, mais elle est vide. Il fallait écrire :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> commandes <span class="kw">WHERE</span> id_commande <span class="op">=</span> <span class="dv">36</span>;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Le bouton <em>Réinitialiser</em> vous rend les données ; une vraie base n’en a pas. Un bon réflexe : tester d’abord la condition avec <code>SELECT * FROM commandes WHERE …</code>, puis remplacer <code>SELECT *</code> par <code>DELETE</code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-12-la-carte-de-fidélité" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-12-la-carte-de-fidélité">Exercice 12 · La carte de fidélité</h3>
+<p>Créez la table <code>cartes</code> avec, dans cet ordre : <code>id_carte</code> (entier, clé primaire), <code>id_client</code> (entier, clé étrangère vers <code>clients</code>), <code>points</code> (entier) et <code>date_creation</code> (texte).</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="CREATE TABLE cartes ( id_carte INTEGER PRIMARY KEY, id_client INTEGER, points INTEGER, date_creation TEXT, FOREIGN KEY (id_client) REFERENCES clients(id_client) );" data-verify="SELECT c.name, c.type, c.pk, f.[table] FROM pragma_table_info('cartes') AS c LEFT JOIN pragma_foreign_key_list('cartes') AS f ON f.[from] = c.name ORDER BY c.cid">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Une ligne par colonne : son nom, puis son type (<code>INTEGER</code> ou <code>TEXT</code>).</p>
+</div>
+<div class="indice">
+<p><code>id_carte INTEGER PRIMARY KEY</code>, et à la fin <code>FOREIGN KEY (id_client) REFERENCES clients(id_client)</code>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> cartes (</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  id_carte      <span class="dt">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  id_client     <span class="dt">INTEGER</span>,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  points        <span class="dt">INTEGER</span>,</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  date_creation TEXT,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (id_client) <span class="kw">REFERENCES</span> clients(id_client)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="partie-d-le-bilan-non-exigible" class="level2">
+<h2 class="anchored" data-anchor-id="partie-d-le-bilan-non-exigible">Partie D · Le bilan <span class="statut nex">non exigible</span></h2>
+<section id="exercice-13-la-recette-de-massy" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-13-la-recette-de-massy">Exercice 13 · La recette de Massy</h3>
+<p>Le chiffre d’affaires total du restaurant de Massy, en euros. Attention aux quantités.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="SELECT SUM(plats.prix * commandes.quantite) FROM commandes INNER JOIN plats ON commandes.id_plat = plats.id_plat INNER JOIN restaurants ON commandes.id_restaurant = restaurants.id_restaurant WHERE restaurants.ville = 'Massy';">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Une commande rapporte le prix du plat multiplié par la quantité.</p>
+</div>
+<div class="indice">
+<p><code>SUM(plats.prix * commandes.quantite)</code>, après deux jointures, en gardant seulement <code>restaurants.ville = 'Massy'</code>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">SUM</span>(plats.prix <span class="op">*</span> commandes.quantite)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> commandes</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> plats <span class="kw">ON</span> commandes.id_plat <span class="op">=</span> plats.id_plat</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> restaurants <span class="kw">ON</span> commandes.id_restaurant <span class="op">=</span> restaurants.id_restaurant</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> restaurants.ville <span class="op">=</span> <span class="st">'Massy'</span>;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-14-conseil-de-classe" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-14-conseil-de-classe">Exercice 14 · Conseil de classe</h3>
+<p>La note moyenne des Tenders de Poisson.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="SELECT AVG(commandes.note) FROM commandes INNER JOIN plats ON commandes.id_plat = plats.id_plat WHERE plats.nom = 'Tenders de Poisson';">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>La moyenne d’une colonne s’obtient avec <code>AVG</code>.</p>
+</div>
+<div class="indice">
+<p>La note est dans <code>commandes</code>, le nom dans <code>plats</code> : une jointure, une condition sur le nom, puis <code>AVG(commandes.note)</code>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">AVG</span>(commandes.note)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> commandes</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> plats <span class="kw">ON</span> commandes.id_plat <span class="op">=</span> plats.id_plat</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> plats.nom <span class="op">=</span> <span class="st">'Tenders de Poisson'</span>;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>7 sur 20 : passage en deuxième année compromis. Cette moyenne compte chaque commande une fois, quelle que soit la quantité.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-15-jamais-venus" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-15-jamais-venus">Exercice 15 · Jamais venus</h3>
+<p>L’identifiant et le prénom des clients qui n’ont jamais passé de commande.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="SELECT id_client, prenom FROM clients EXCEPT SELECT clients.id_client, clients.prenom FROM clients INNER JOIN commandes ON commandes.id_client = clients.id_client;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Tous les clients, <strong>sauf</strong> ceux qui apparaissent dans <code>commandes</code>.</p>
+</div>
+<div class="indice">
+<p>Reliez deux requêtes par <code>EXCEPT</code>, avec les deux mêmes colonnes de chaque côté.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> id_client, prenom <span class="kw">FROM</span> clients</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="kw">EXCEPT</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> clients.id_client, clients.prenom</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> clients</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> commandes <span class="kw">ON</span> commandes.id_client <span class="op">=</span> clients.id_client;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Pourquoi demander l’identifiant ? Avec le prénom seul, on ne trouve que Basile : la Camille n° 7, qui n’a rien commandé, est effacée par la Camille n° 1, qui est une habituée.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-16-le-palmarès-hors-programme" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-16-le-palmarès-hors-programme">Exercice 16 · Le palmarès <span class="statut hors">hors programme</span></h3>
+<p><code>GROUP BY colonne</code> regroupe les lignes qui ont la même valeur dans cette colonne, et les agrégats se calculent alors dans chaque groupe. Affichez, pour chaque plat commandé au moins une fois, son nom et le nombre total d’exemplaires vendus.</p>
+<div class="sql-sandbox" data-base="prepacrousty" data-check="SELECT plats.nom, SUM(commandes.quantite) FROM commandes INNER JOIN plats ON commandes.id_plat = plats.id_plat GROUP BY plats.nom;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="indice">
+<p>Il faut un groupe par plat, et la somme des quantités dans chaque groupe.</p>
+</div>
+<div class="indice">
+<p>Une jointure entre <code>commandes</code> et <code>plats</code>, <code>SUM(commandes.quantite)</code> dans le <code>SELECT</code>, et <code>GROUP BY plats.nom</code> à la fin.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> plats.nom, <span class="fu">SUM</span>(commandes.quantite)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> commandes</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> plats <span class="kw">ON</span> commandes.id_plat <span class="op">=</span> plats.id_plat</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> plats.nom;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Le Cas Limite n’apparaît pas : personne ne l’a commandé, donc la jointure ne produit aucune ligne pour lui.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+/* Charge le bac à sable SQL seulement sur les pages qui en contiennent un :
+   d'abord les bases d'exemple (assets/bases.js), puis le script du bac à sable. */
+(function () {
+  if (!document.querySelector('.sql-sandbox')) return;
+  var meta = document.querySelector('meta[name="quarto:offset"]');
+  var dir = (meta ? meta.getAttribute('content') : './') + 'assets/';
+  var bases = document.createElement('script');
+  bases.src = dir + 'bases.js';
+  bases.onload = function () {
+    var s = document.createElement('script');
+    s.src = dir + 'sql-sandbox.js';
+    document.body.appendChild(s);
+  };
+  document.body.appendChild(bases);
+})();
+</script>
+<script>
+/* =====================================================================
+   1. Indices des TD : deux blocs « ::: indice » consécutifs deviennent
+      « Indice 1 » et « Indice 2 » ; le second n'apparaît qu'une fois
+      le premier ouvert.
+   2. Menu de gauche : sur un chapitre ou un TD, surligne « Cours »
+      « TD » ou « Annales ».
+   3. Parcours conseillé : liens « Étape précédente / Étape suivante »
+      en bas des chapitres et des TD. Pour changer l'ordre, modifier
+      la liste PARCOURS ci-dessous.
+   ===================================================================== */
+(function () {
+  var PARCOURS = [
+    ['cours/01-modele-relationnel.html', 'Chapitre 1 · Bases de données et modèle relationnel'],
+    ['cours/02-selection.html', 'Chapitre 2 · Interroger une table : SELECT et WHERE'],
+    ['td/td1-selection.html', 'TD 1 · Interroger une table'],
+    ['cours/03-jointures.html', 'Chapitre 3 · Croiser des tables : les jointures'],
+    ['td/td2-jointures.html', 'TD 2 · Jointures'],
+    ['cours/04-creer-modifier.html', 'Chapitre 4 · Créer et modifier'],
+    ['cours/05-agregats-ensembles.html', 'Chapitre 5 · Agrégats et opérations ensemblistes'],
+    ['td/td3-modifier-agreger.html', 'TD 3 · Modifier la base et résumer les données'],
+    ['cours/06-algebre-relationnelle.html', 'Chapitre 6 · Algèbre relationnelle'],
+    ['td/td4-sujet-concours.html', 'TD 4 · Sujet type concours'],
+    ['td/td5-prepacrousty.html', 'TD 5 · Le PrépaCrousty']
+  ];
+
+  var meta = document.querySelector('meta[name="quarto:offset"]');
+  var racine = meta ? meta.getAttribute('content') : './';
+
+  /* 1. Indices */
+  var vus = [];
+  document.querySelectorAll('div.indice').forEach(function (premier) {
+    if (vus.indexOf(premier) >= 0) return;
+    var groupe = [premier], el = premier.nextElementSibling;
+    while (el && el.matches('div.indice')) { groupe.push(el); el = el.nextElementSibling; }
+    var aide = document.createElement('div');
+    aide.className = 'aide';
+    premier.parentNode.insertBefore(aide, premier);
+    groupe.forEach(function (div, i) {
+      vus.push(div);
+      var d = document.createElement('details');
+      d.className = 'indice i' + (i + 1);
+      var titre = document.createElement('summary');
+      titre.textContent = 'Indice ' + (i + 1);
+      var corps = document.createElement('div');
+      corps.className = 'indice-corps';
+      while (div.firstChild) corps.appendChild(div.firstChild);
+      d.appendChild(titre); d.appendChild(corps);
+      aide.appendChild(d);
+      div.remove();
+    });
+  });
+
+  /* Chemin de la page, relatif à la racine du site */
+  var a = document.createElement('a'); a.href = racine;
+  var page = location.pathname;
+  if (page.indexOf(a.pathname) === 0) page = page.slice(a.pathname.length);
+  if (page === '' || page.slice(-1) === '/') page += 'index.html';
+
+  /* 2. Rubrique active dans le menu */
+  var rubrique = /^cours\//.test(page) ? 'cours.html' : /^td\//.test(page) ? 'td.html' : /^annales\//.test(page) ? 'annales.html' : null;
+  if (rubrique) {
+    document.querySelectorAll('#quarto-sidebar a.sidebar-link').forEach(function (l) {
+      if ((l.getAttribute('href') || '').split('/').pop() === rubrique) l.classList.add('active');
+    });
+  }
+
+  /* Étiquettes « Exigible » / « Facultatif » du tableau des cours */
+  document.querySelectorAll('.quarto-listing-table .listing-statut').forEach(function (s) {
+    s.classList.add('statut', /^exigible/i.test(s.textContent.trim()) ? 'ex' : 'nex');
+  });
+
+  /* 3. Parcours */
+  var i = PARCOURS.findIndex(function (e) { return e[0] === page; });
+  var main = document.querySelector('main');
+  if (i < 0 || !main) return;
+  function lien(e, sens) {
+    var l = document.createElement('a');
+    l.className = 'pagination-link';
+    l.href = racine + e[0];
+    var txt = document.createElement('span'); txt.className = 'nav-page-text';
+    var k = document.createElement('span'); k.className = 'nav-page-kicker';
+    k.textContent = sens < 0 ? 'Étape précédente' : 'Étape suivante';
+    txt.appendChild(k); txt.appendChild(document.createTextNode(e[1]));
+    var ic = document.createElement('i');
+    ic.className = 'bi ' + (sens < 0 ? 'bi-arrow-left-short' : 'bi-arrow-right-short');
+    if (sens < 0) { l.appendChild(ic); l.appendChild(txt); } else { l.appendChild(txt); l.appendChild(ic); }
+    return l;
+  }
+  var nav = document.createElement('nav');
+  nav.className = 'page-navigation parcours-nav'; nav.setAttribute('aria-label', 'Parcours');
+  var g = document.createElement('div'); g.className = 'nav-page nav-page-previous';
+  var d = document.createElement('div'); d.className = 'nav-page nav-page-next';
+  if (i > 0) g.appendChild(lien(PARCOURS[i - 1], -1));
+  if (i + 1 < PARCOURS.length) d.appendChild(lien(PARCOURS[i + 1], 1));
+  nav.appendChild(g); nav.appendChild(d);
+  main.parentNode.insertBefore(nav, main.nextSibling);
+})();
+</script>
+<script>
+/* Charge l'agenda seulement sur les pages qui l'affichent. */
+(function () {
+  if (!document.querySelector('#calendrier, .prochaines-dates')) return;
+  var meta = document.querySelector('meta[name="quarto:offset"]');
+  var dir = (meta ? meta.getAttribute('content') : './') + 'assets/';
+  ['agenda.js', 'calendrier.js'].forEach(function (f) {
+    var s = document.createElement('script');
+    s.src = dir + f; s.async = false;
+    document.body.appendChild(s);
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Basculer le mode sombre");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Basculer le mode sombre");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Galileo522\.github\.io\/SQL-ECG\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Code défilable","output":"Sortie défilable"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Galileo522 · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a> (je tiens néanmoins à préciser que la structure de ce site est très, très fortement inspirée des sites de cours de l’UP Cité, notamment ceux de Stéphane Boucheron et de Bertrand Gentou).</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/Galileo522/SQL-ECG/issues/new">Faire part d’un problème</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

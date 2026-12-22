@@ -122,7 +122,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Bases d’exemple – SQL en ECG">
-<meta property="og:description" content="Les trois bases utilisées dans le cours et les TD">
+<meta property="og:description" content="Les quatre bases utilisées dans le cours et les TD">
 <meta property="og:site_name" content="SQL en ECG">
 </head>
 
@@ -424,6 +424,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">TD 4 · Sujet type concours</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td/td5-prepacrousty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 5 · Le PrépaCrousty</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -530,7 +536,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title d-none d-lg-block">Bases d’exemple</h1>
-<p class="subtitle lead">Les trois bases utilisées dans le cours et les TD</p>
+<p class="subtitle lead">Les quatre bases utilisées dans le cours et les TD</p>
 </div>
 
 
@@ -630,6 +636,33 @@ trajets(<u>id_trajet</u>, #id_velo, #id_abonne, #id_depart, #id_arrivee, date_tr
 </div>
 </div>
 </section>
+<section id="prepacrousty" class="level2">
+<h2 class="anchored" data-anchor-id="prepacrousty">prepacrousty</h2>
+<p>Ma grande fierté, une chaîne imaginaire de riz au poulet pané : 5 restaurants, 10 plats, 10 clients, 36 commandes. Utilisée dans le <a href="./td/td5-prepacrousty.html">TD 5</a>.</p>
+<p><a href="bases/prepacrousty.sql" download="prepacrousty.sql">Script SQL</a> · <a href="bases/prepacrousty.db" download="prepacrousty.db">Fichier SQLite</a></p>
+<blockquote class="blockquote">
+<p>restaurants(<u>id_restaurant</u>, ville, places)<br>
+plats(<u>id_plat</u>, nom, sauce, piquant, prix)<br>
+clients(<u>id_client</u>, prenom, statut, ville)<br>
+commandes(<u>id_commande</u>, #id_client, #id_restaurant, #id_plat, quantite, date_commande, note)</p>
+</blockquote>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">erDiagram
+  clients ||--o{ commandes : "passe"
+  restaurants ||--o{ commandes : "prépare"
+  plats ||--o{ commandes : "figure dans"
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
 <section id="explorer-une-base" class="level2">
 <h2 class="anchored" data-anchor-id="explorer-une-base">Explorer une base</h2>
 <div class="sql-sandbox" data-base="bibliotheque" data-choice="oui">
@@ -679,7 +712,8 @@ trajets(<u>id_trajet</u>, #id_velo, #id_abonne, #id_depart, #id_arrivee, date_tr
     ['cours/05-agregats-ensembles.html', 'Chapitre 5 · Agrégats et opérations ensemblistes'],
     ['td/td3-modifier-agreger.html', 'TD 3 · Modifier la base et résumer les données'],
     ['cours/06-algebre-relationnelle.html', 'Chapitre 6 · Algèbre relationnelle'],
-    ['td/td4-sujet-concours.html', 'TD 4 · Sujet type concours']
+    ['td/td4-sujet-concours.html', 'TD 4 · Sujet type concours'],
+    ['td/td5-prepacrousty.html', 'TD 5 · Le PrépaCrousty']
   ];
 
   var meta = document.querySelector('meta[name="quarto:offset"]');
