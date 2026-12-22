@@ -54,7 +54,7 @@
   let ref = prochain && prochain.debut > auj ? prochain.debut : prochain && prochain.fin < auj ? prochain.debut : auj;
   let vue = window.innerWidth < 720 ? 'liste' : 'mois';
 
-  const barre = el('div', 'cal-barre'), titre = el('span', 'cal-titre'), corps = el('div', 'cal-corps'), detail = el('div', 'cal-detail');
+  const barre = el('div', 'cal-barre'), titre = el('span', 'cal-titre'), corps = el('div', 'cal-corps'), detail = el('div', 'cal-detail'); detail.hidden = true;
   titre.setAttribute('aria-live', 'polite'); detail.setAttribute('aria-live', 'polite');
   const bouton = (txt, nom, f) => { const b = el('button', 'cal-btn', txt); b.type = 'button'; b.setAttribute('aria-label', nom); b.addEventListener('click', f); return b; };
   const bouge = (s) => { ref = vue === 'semaine' ? plus(ref, 7 * s) : new Date(ref.getFullYear(), ref.getMonth() + s, 1); dessine(); };
@@ -75,15 +75,28 @@
   racine.textContent = '';
   racine.append(barre, corps, detail, legende);
 
+  let ouvert = null;
+  const ferme = () => { detail.hidden = true; ouvert = null; };
+  document.addEventListener('click', (ev) => { if (ouvert && !detail.contains(ev.target) && !ouvert.contains(ev.target)) ferme(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && ouvert) { const b = ouvert; ferme(); b.focus(); } });
+
   const pastille = (e, avecHeure) => {
     const b = el('button', 'cal-ev ' + couleur(e)); b.type = 'button';
-    if (avecHeure && e.h) b.appendChild(el('b', '', heure(e.h[0]).replace(' h', '\u00a0h') + ' '));
+    if (avecHeure && e.h) b.appendChild(el('b', '', e.h[0] + ' '));
     b.append(e.titre);
     b.title = quand(e) + ' · ' + e.titre + (e.info ? ' · ' + e.info : '');
     b.addEventListener('click', () => {
-      detail.textContent = ''; detail.className = 'cal-detail ouvert ' + couleur(e);
+      detail.textContent = ''; detail.className = 'cal-detail ' + couleur(e); detail.hidden = false;
       detail.append(el('b', '', e.titre), el('span', '', quand(e)));
       if (e.info) detail.appendChild(el('span', '', e.info));
+      const x = el('button', 'cal-fermer', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Fermer');
+      x.addEventListener('click', () => { ferme(); b.focus(); });
+      detail.appendChild(x);
+      /* la bulle se place sous l'événement, sans dépasser à droite */
+      const r = racine.getBoundingClientRect(), o = b.getBoundingClientRect();
+      detail.style.left = Math.max(0, Math.min(o.left - r.left, r.width - detail.offsetWidth)) + 'px';
+      detail.style.top = Math.min(o.bottom, o.top + 60) - r.top + 6 + 'px';
+      ouvert = b;
     });
     return b;
   };
@@ -127,7 +140,7 @@
     }
   };
 
-  const H1 = 8, H2 = 19, PX = 46;
+  const H1 = 7.5, H2 = 19, PX = 46;   /* heures affichées, et hauteur d'une heure en pixels */
   const vueSemaine = () => {
     const a = lundi(ref), b = plus(a, 6);
     titre.textContent = num(a) + (a.getMonth() !== b.getMonth() ? ' ' + MOIS[a.getMonth()] : '') + ' au ' + num(b) + ' ' + MOIS[b.getMonth()] + ' ' + b.getFullYear();
@@ -139,10 +152,10 @@
     }
     pose(haut, l.filter((e) => !e.h), a, 2, false);
     const axe = el('div', 'cal-axe'); axe.style.height = (H2 - H1) * PX + 'px';
-    for (let h = H1; h <= H2; h++) { const t = el('span', '', h + ' h'); t.style.top = (h - H1) * PX + 'px'; axe.appendChild(t); }
+    for (let h = Math.ceil(H1); h < H2; h++) { const t = el('span', '', h + ' h'); t.style.top = (h - H1) * PX + 'px'; axe.appendChild(t); }
     bas.appendChild(axe);
     for (let i = 0; i < 7; i++) {
-      const c = el('div', 'cal-col'); c.style.backgroundSize = '100% ' + PX + 'px';
+      const c = el('div', 'cal-col'); c.style.backgroundSize = '100% ' + PX + 'px'; c.style.backgroundPositionY = (Math.ceil(H1) - H1) * PX + 'px';
       const dj = l.filter((e) => e.h && +e.debut === +plus(a, i));
       dj.forEach((e) => {
         const x = pastille(e, true), t1 = enMin(e.h[0]), t2 = enMin(e.h[1]);
@@ -170,7 +183,7 @@
   };
 
   const dessine = () => {
-    corps.textContent = ''; detail.textContent = ''; detail.className = 'cal-detail';
+    corps.textContent = ''; ferme();
     Object.keys(bv).forEach((v) => { bv[v].classList.toggle('actif', v === vue); bv[v].setAttribute('aria-pressed', String(v === vue)); });
     navig.hidden = vue === 'liste';
     ({ mois: vueMois, semaine: vueSemaine, liste: vueListe })[vue]();

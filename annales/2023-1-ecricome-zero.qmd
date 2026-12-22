@@ -67,5 +67,5 @@ INNER JOIN vehicule ON annonce.id_vehicule = vehicule.id_vehicule;
 :::
 
 ::: sujet-officiel
-[Ouvrir le sujet officiel](https://www.ecricome.org/wp-content/uploads/2022/11/Sujet-Zero2-2023-math-appli.pdf){.bouton .plein} [ECRICOME, sujet zéro n° 2, en PDF]{.d} [Toutes les annales](../annales.qmd)
+[Ouvrir le sujet officiel](https://www.ecricome.org/wp-content/uploads/2022/11/Sujet-Zero2-2023-math-appli.pdf) [ECRICOME, sujet zéro n° 2, en PDF]{.d} [Toutes les annales](../annales.qmd)
 :::

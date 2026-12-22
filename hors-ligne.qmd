@@ -1,6 +1,6 @@
 ---
 title: "Travailler hors ligne"
-subtitle: "DB Browser for SQLite, ou Python et son module sqlite3"
+subtitle: ""
 toc: false
 body-classes: bandeau
 ---

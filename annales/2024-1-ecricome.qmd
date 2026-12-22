@@ -77,5 +77,5 @@ Sans le `WHERE`, les ordinateurs encore en marche recevraient une durée de vie 
 :::
 
 ::: sujet-officiel
-[Ouvrir le sujet officiel](https://www.ecricome.org/wp-content/uploads/2024/04/SUJET-MATHS-APPLIQUE%CC%81ES-2024.pdf){.bouton .plein} [ECRICOME 2024, mathématiques appliquées, en PDF]{.d} [Toutes les annales](../annales.qmd)
+[Ouvrir le sujet officiel](https://www.ecricome.org/wp-content/uploads/2024/04/SUJET-MATHS-APPLIQUE%CC%81ES-2024.pdf) [ECRICOME 2024, mathématiques appliquées, en PDF]{.d} [Toutes les annales](../annales.qmd)
 :::

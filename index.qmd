@@ -6,13 +6,9 @@ page-navigation: false
 body-classes: bandeau accueil
 ---
 
-::: {.actions}
-[Commencer le cours](cours/01-modele-relationnel.qmd){.bouton .plein} [Ouvrir le bac à sable](bac-a-sable.qmd){.bouton}
-:::
-
 ::: {.tuiles}
 [[]{.bi .bi-book} [Cours]{.t} [Six chapitres courts, avec des exemples à lancer dans la page]{.d}](cours.qmd){.tuile}
-[[]{.bi .bi-pencil-square} [TD]{.t} [Quatre feuilles avec indices et corrigés]{.d}](td.qmd){.tuile}
+[[]{.bi .bi-pencil-square} [TD]{.t} [Cinq feuilles avec indices et corrigés]{.d}](td.qmd){.tuile}
 [[]{.bi .bi-archive} [Annales]{.t} [Les questions de SQL tombées au concours, par année]{.d}](annales.qmd){.tuile}
 [[]{.bi .bi-calendar3} [Calendrier]{.t} [Les dates BCE et ECRICOME 2027]{.d}](calendrier.qmd){.tuile}
 [[]{.bi .bi-card-checklist} [Mémo]{.t} [Toute la syntaxe sur une page, à imprimer]{.d}](memo.qmd){.tuile}

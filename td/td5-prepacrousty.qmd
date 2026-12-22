@@ -3,7 +3,7 @@ title: "TD 5 · Le PrépaCrousty"
 subtitle: "Révision générale : sélection, jointures, modifications, agrégats · base prepacrousty · après le chapitre 5"
 ---
 
-Le PrépaCrousty est une chaîne (imaginaire) de barquettes de riz au poulet pané, installée près des lycées. Ses clients notent chaque commande sur 20, comme en khôlle. La direction vous confie sa base de données.
+Le PrépaCrousty est une chaîne (malheureusement imaginaire) de barquettes de riz au poulet pané, installée près des lycées. Ses clients notent chaque commande sur 20. La direction vous confie sa base de données.
 
 > restaurants(<u>id_restaurant</u>, ville, places) \
 > plats(<u>id_plat</u>, nom, sauce, piquant, prix) \
@@ -13,7 +13,7 @@ Le PrépaCrousty est une chaîne (imaginaire) de barquettes de riz au poulet pan
 Le `prix` est en euros et le `piquant` va de 0 à 5. Le `statut` d'un client vaut `'ECG1'`, `'ECG2'` ou `'professeur'`. Une commande porte sur un seul plat, en un ou plusieurs exemplaires (`quantite`). Les dates sont des textes au format `'AAAA-MM-JJ'`.
 
 ::: mode-emploi
-**Comment travailler cette feuille.** Écrivez votre requête dans le cadre, puis cliquez sur *Vérifier*. Si vous bloquez, ouvrez *Indice 1*, puis *Indice 2* (il apparaît une fois le premier indice ouvert). [Gardez le corrigé pour la fin : il sert à comparer, pas à démarrer.]{.content-visible when-profile="corrige"}
+**Comment travailler ce TD.** Écrivez votre requête dans le cadre, puis cliquez sur *Vérifier*. Si vous bloquez, ouvrez *Indice 1*, puis *Indice 2* (il apparaît une fois le premier indice ouvert). [Gardez le corrigé pour la fin : il sert à comparer, pas à démarrer.]{.content-visible when-profile="corrige"}
 :::
 
 ## Partie A · Lire la carte

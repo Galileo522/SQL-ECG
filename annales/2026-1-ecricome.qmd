@@ -100,5 +100,5 @@ Sans `DESC`, le tri serait croissant.
 :::
 
 ::: sujet-officiel
-[Ouvrir le sujet officiel](https://www.ecricome.org/wp-content/uploads/2026/04/01-MATH-APPLIQUE%CC%81ES-2026.pdf){.bouton .plein} [ECRICOME 2026, mathématiques appliquées, en PDF]{.d} [Toutes les annales](../annales.qmd)
+[Ouvrir le sujet officiel](https://www.ecricome.org/wp-content/uploads/2026/04/01-MATH-APPLIQUE%CC%81ES-2026.pdf) [ECRICOME 2026, mathématiques appliquées, en PDF]{.d} [Toutes les annales](../annales.qmd)
 :::

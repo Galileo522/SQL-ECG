@@ -98,5 +98,5 @@ C'est une moyenne empirique : si l'action 2 a été choisie un grand nombre de f
 :::
 
 ::: sujet-officiel
-[Ouvrir le sujet officiel](https://www.concours-bce.com/sites/default/files/2026-04/287%20-%20MATHEMATIQUES_2_APPLIQUEES_ESSEC_BS.pdf){.bouton .plein} [ESSEC 2026, mathématiques 2 appliquées, en PDF]{.d} [Toutes les annales](../annales.qmd)
+[Ouvrir le sujet officiel](https://www.concours-bce.com/sites/default/files/2026-04/287%20-%20MATHEMATIQUES_2_APPLIQUEES_ESSEC_BS.pdf) [ESSEC 2026, mathématiques 2 appliquées, en PDF]{.d} [Toutes les annales](../annales.qmd)
 :::

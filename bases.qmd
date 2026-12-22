@@ -5,7 +5,7 @@ toc: false
 body-classes: bandeau
 ---
 
-Toutes les données sont des exemples.
+Vous trouverez ici les schémas relationnels de toutes les bases de données de ce site. Bien évidemment, toutes les données sont des exemples.
 
 ## boutique {#boutique}
 
