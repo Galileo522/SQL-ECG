@@ -1,6 +1,6 @@
 ---
 title: "Bases d'exemple"
-subtitle: "Les trois bases utilisées dans le cours et les TD"
+subtitle: "Les quatre bases utilisées dans le cours et les TD"
 toc: false
 body-classes: bandeau
 ---
@@ -60,6 +60,24 @@ erDiagram
   abonnes ||--o{ trajets : "effectue"
   stations ||--o{ trajets : "départ (id_depart)"
   stations ||--o{ trajets : "arrivée (id_arrivee)"
+```
+
+## prepacrousty {#prepacrousty}
+
+Ma grande fierté, une chaîne imaginaire de riz au poulet pané : 5 restaurants, 10 plats, 10 clients, 36 commandes. Utilisée dans le [TD 5](td/td5-prepacrousty.qmd).
+
+[Script SQL](bases/prepacrousty.sql){download="prepacrousty.sql"} · [Fichier SQLite](bases/prepacrousty.db){download="prepacrousty.db"}
+
+> restaurants(<u>id_restaurant</u>, ville, places) \
+> plats(<u>id_plat</u>, nom, sauce, piquant, prix) \
+> clients(<u>id_client</u>, prenom, statut, ville) \
+> commandes(<u>id_commande</u>, #id_client, #id_restaurant, #id_plat, quantite, date_commande, note)
+
+```{mermaid}
+erDiagram
+  clients ||--o{ commandes : "passe"
+  restaurants ||--o{ commandes : "prépare"
+  plats ||--o{ commandes : "figure dans"
 ```
 
 ## Explorer une base

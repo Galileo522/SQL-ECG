@@ -1,0 +1,508 @@
+---
+title: "TD 5 · Le PrépaCrousty"
+subtitle: "Révision générale : sélection, jointures, modifications, agrégats · base prepacrousty · après le chapitre 5"
+---
+
+Le PrépaCrousty est une chaîne (imaginaire) de barquettes de riz au poulet pané, installée près des lycées. Ses clients notent chaque commande sur 20, comme en khôlle. La direction vous confie sa base de données.
+
+> restaurants(<u>id_restaurant</u>, ville, places) \
+> plats(<u>id_plat</u>, nom, sauce, piquant, prix) \
+> clients(<u>id_client</u>, prenom, statut, ville) \
+> commandes(<u>id_commande</u>, #id_client, #id_restaurant, #id_plat, quantite, date_commande, note)
+
+Le `prix` est en euros et le `piquant` va de 0 à 5. Le `statut` d'un client vaut `'ECG1'`, `'ECG2'` ou `'professeur'`. Une commande porte sur un seul plat, en un ou plusieurs exemplaires (`quantite`). Les dates sont des textes au format `'AAAA-MM-JJ'`.
+
+::: mode-emploi
+**Comment travailler cette feuille.** Écrivez votre requête dans le cadre, puis cliquez sur *Vérifier*. Si vous bloquez, ouvrez *Indice 1*, puis *Indice 2* (il apparaît une fois le premier indice ouvert). [Gardez le corrigé pour la fin : il sert à comparer, pas à démarrer.]{.content-visible when-profile="corrige"}
+:::
+
+## Partie A · Lire la carte
+
+### Exercice 1 · Prise de poste
+
+Affichez la table `commandes`. Que signifie, en français, la ligne dont l'`id_commande` vaut 16 ? Aidez-vous des autres tables.
+
+::: {.sql-sandbox base="prepacrousty"}
+```sql
+SELECT * FROM commandes;
+```
+:::
+
+::: indice
+La ligne contient trois clés étrangères. Chacune désigne une ligne d'une autre table.
+:::
+
+::: indice
+Cherchez le client n° 1, le restaurant n° 2 et le plat n° 3 dans leurs tables respectives.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+Le 20 novembre 2026, Camille (la cliente ou le client n° 1, en ECG1) a commandé une Intégrale XL au restaurant de Sceaux et lui a mis 19/20. Le prénom ne suffit pas pour identifier la personne : la base contient deux Camille. C'est le rôle de la clé primaire.
+:::
+:::
+
+### Exercice 2 · Fin de mois
+
+Le nom et le prix des plats à 9 € ou moins.
+
+::: {.sql-sandbox base="prepacrousty" check="SELECT nom, prix FROM plats WHERE prix <= 9;"}
+```sql
+
+```
+:::
+
+::: indice
+Tout se trouve dans la table `plats`.
+:::
+
+::: indice
+« 9 € ou moins » : la borne est comprise, donc `<=`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT nom, prix
+FROM plats
+WHERE prix <= 9;
+```
+:::
+:::
+
+### Exercice 3 · Une blanche qui pique
+
+Le nom des plats à la sauce blanche dont le piquant est supérieur ou égal à 1.
+
+::: {.sql-sandbox base="prepacrousty" check="SELECT nom FROM plats WHERE sauce = 'blanche' AND piquant >= 1;"}
+```sql
+
+```
+:::
+
+::: indice
+Deux conditions doivent être vraies en même temps.
+:::
+
+::: indice
+`sauce` est un texte, donc `'blanche'` prend des apostrophes. `piquant` est un entier : pas d'apostrophes.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT nom
+FROM plats
+WHERE sauce = 'blanche' AND piquant >= 1;
+```
+:::
+:::
+
+### Exercice 4 · Commandes à surveiller
+
+L'identifiant, la quantité et la note des commandes qui ont reçu moins de 10, ou qui portent sur au moins 3 exemplaires.
+
+::: {.sql-sandbox base="prepacrousty" check="SELECT id_commande, quantite, note FROM commandes WHERE note < 10 OR quantite >= 3;"}
+```sql
+
+```
+:::
+
+::: indice
+Il suffit que l'une des deux conditions soit vraie. Quel opérateur logique le traduit ?
+:::
+
+::: indice
+`note < 10` d'un côté, `quantite >= 3` de l'autre, reliées par `OR`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT id_commande, quantite, note
+FROM commandes
+WHERE note < 10 OR quantite >= 3;
+```
+Une commande qui remplit les deux conditions (la n° 12, par exemple) n'apparaît qu'une fois : le `OR` de SQL est inclusif.
+:::
+:::
+
+## Partie B · Croiser les tables
+
+### Exercice 5 · Qui a mangé quand ?
+
+Pour chaque commande : le prénom du client et la date.
+
+::: {.sql-sandbox base="prepacrousty" check="SELECT clients.prenom, commandes.date_commande FROM commandes INNER JOIN clients ON commandes.id_client = clients.id_client;"}
+```sql
+
+```
+:::
+
+::: indice
+Le prénom est dans `clients`, la date dans `commandes`.
+:::
+
+::: indice
+La clé étrangère `id_client` de `commandes` pointe vers `clients` : c'est elle qui va dans le `ON`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT clients.prenom, commandes.date_commande
+FROM commandes
+INNER JOIN clients ON commandes.id_client = clients.id_client;
+```
+:::
+:::
+
+### Exercice 6 · La carte vue de Palaiseau
+
+Pour chaque commande passée au restaurant de Palaiseau : le nom du plat et la note.
+
+::: {.sql-sandbox base="prepacrousty" check="SELECT plats.nom, commandes.note FROM commandes INNER JOIN plats ON commandes.id_plat = plats.id_plat INNER JOIN restaurants ON commandes.id_restaurant = restaurants.id_restaurant WHERE restaurants.ville = 'Palaiseau';"}
+```sql
+
+```
+:::
+
+::: indice
+Il faut trois tables : une pour le nom du plat, une pour la ville du restaurant, une qui les relie.
+:::
+
+::: indice
+Partez de `commandes`, puis faites une jointure vers `plats` et une autre vers `restaurants`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT plats.nom, commandes.note
+FROM commandes
+INNER JOIN plats ON commandes.id_plat = plats.id_plat
+INNER JOIN restaurants ON commandes.id_restaurant = restaurants.id_restaurant
+WHERE restaurants.ville = 'Palaiseau';
+```
+:::
+:::
+
+### Exercice 7 · Le crousty du quartier
+
+Pour chaque commande passée par un client dans la ville où il habite : l'identifiant de la commande et le prénom du client.
+
+::: {.sql-sandbox base="prepacrousty" check="SELECT commandes.id_commande, clients.prenom FROM commandes INNER JOIN clients ON commandes.id_client = clients.id_client INNER JOIN restaurants ON commandes.id_restaurant = restaurants.id_restaurant WHERE clients.ville = restaurants.ville;"}
+```sql
+
+```
+:::
+
+::: indice
+Deux tables ont une colonne `ville`. Il faut les comparer l'une à l'autre.
+:::
+
+::: indice
+Après les deux jointures : `WHERE clients.ville = restaurants.ville`. Le nom de la table est obligatoire, sinon `ville` est ambigu.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT commandes.id_commande, clients.prenom
+FROM commandes
+INNER JOIN clients ON commandes.id_client = clients.id_client
+INNER JOIN restaurants ON commandes.id_restaurant = restaurants.id_restaurant
+WHERE clients.ville = restaurants.ville;
+```
+:::
+:::
+
+### Exercice 8 · L'enquête
+
+Le 27 novembre 2026, veille de DS, quelqu'un a commandé au moins trois *Point Critique* au restaurant de Sceaux. Le lendemain, une place est restée vide. Donnez le prénom et le statut de cette personne.
+
+::: {.sql-sandbox base="prepacrousty" check="SELECT clients.prenom, clients.statut FROM commandes INNER JOIN clients ON commandes.id_client = clients.id_client INNER JOIN plats ON commandes.id_plat = plats.id_plat INNER JOIN restaurants ON commandes.id_restaurant = restaurants.id_restaurant WHERE plats.nom = 'Le Point Critique' AND restaurants.ville = 'Sceaux' AND commandes.date_commande = '2026-11-27' AND commandes.quantite >= 3;"}
+```sql
+
+```
+:::
+
+::: indice
+Relevez les indices du texte : un plat, une ville, une date, une quantité. Dans quelles tables se trouvent-ils ?
+:::
+
+::: indice
+Les quatre tables sont nécessaires, donc trois jointures à partir de `commandes`, puis quatre conditions reliées par `AND`. Le nom exact du plat est `'Le Point Critique'`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT clients.prenom, clients.statut
+FROM commandes
+INNER JOIN clients ON commandes.id_client = clients.id_client
+INNER JOIN plats ON commandes.id_plat = plats.id_plat
+INNER JOIN restaurants ON commandes.id_restaurant = restaurants.id_restaurant
+WHERE plats.nom = 'Le Point Critique'
+  AND restaurants.ville = 'Sceaux'
+  AND commandes.date_commande = '2026-11-27'
+  AND commandes.quantite >= 3;
+```
+C'était M. Epsilon : le DS n'a pas eu de surveillant. Si vous avez trouvé plusieurs suspects, il manque une condition : ce soir-là, Rayan n'a pris qu'un seul Point Critique, et Moussa était à Massy.
+:::
+:::
+
+## Partie C · Mettre la carte à jour
+
+### Exercice 9 · Une nouveauté
+
+La chaîne lance *Le Markov*, sauce thaï, piquant 2, à 10 €. Ajoutez-le avec l'identifiant 11.
+
+::: {.sql-sandbox base="prepacrousty" check="INSERT INTO plats VALUES (11, 'Le Markov', 'thaï', 2, 10);" verify="SELECT * FROM plats"}
+```sql
+
+```
+:::
+
+::: indice
+Ajouter une ligne : `INSERT INTO … VALUES (…);`.
+:::
+
+::: indice
+Respectez l'ordre des colonnes : `id_plat`, `nom`, `sauce`, `piquant`, `prix`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+INSERT INTO plats VALUES (11, 'Le Markov', 'thaï', 2, 10);
+```
+:::
+:::
+
+### Exercice 10 · Inflation
+
+Le curry coûte plus cher : augmentez de 1 € le prix de tous les plats à la sauce curry.
+
+::: {.sql-sandbox base="prepacrousty" check="UPDATE plats SET prix = prix + 1 WHERE sauce = 'curry';" verify="SELECT * FROM plats"}
+```sql
+
+```
+:::
+
+::: indice
+On modifie des lignes existantes : `UPDATE … SET … WHERE …;`.
+:::
+
+::: indice
+Le nouveau prix dépend de l'ancien : `SET prix = prix + 1`. Sans `WHERE`, toute la carte augmenterait.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+UPDATE plats
+SET prix = prix + 1
+WHERE sauce = 'curry';
+```
+:::
+:::
+
+### Exercice 11 · Le stagiaire
+
+Un stagiaire doit supprimer la commande n° 36, annulée par le client. Il écrit la requête ci-dessous. Exécutez-la, puis affichez la table `commandes`. Que s'est-il passé ? Quelle requête fallait-il écrire ?
+
+::: {.sql-sandbox base="prepacrousty"}
+```sql
+DELETE FROM commandes;
+```
+:::
+
+::: indice
+Combien de lignes reste-t-il dans la table ?
+:::
+
+::: indice
+`DELETE` supprime toutes les lignes qui vérifient le `WHERE`. Que se passe-t-il s'il n'y en a pas ?
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+Sans `WHERE`, toutes les commandes sont supprimées. La table existe encore, mais elle est vide. Il fallait écrire :
+```sql
+DELETE FROM commandes WHERE id_commande = 36;
+```
+Le bouton *Réinitialiser* vous rend les données ; une vraie base n'en a pas. Un bon réflexe : tester d'abord la condition avec `SELECT * FROM commandes WHERE …`, puis remplacer `SELECT *` par `DELETE`.
+:::
+:::
+
+### Exercice 12 · La carte de fidélité
+
+Créez la table `cartes` avec, dans cet ordre : `id_carte` (entier, clé primaire), `id_client` (entier, clé étrangère vers `clients`), `points` (entier) et `date_creation` (texte).
+
+::: {.sql-sandbox base="prepacrousty" check="CREATE TABLE cartes ( id_carte INTEGER PRIMARY KEY, id_client INTEGER, points INTEGER, date_creation TEXT, FOREIGN KEY (id_client) REFERENCES clients(id_client) );" verify="SELECT c.name, c.type, c.pk, f.[table] FROM pragma_table_info('cartes') AS c LEFT JOIN pragma_foreign_key_list('cartes') AS f ON f.[from] = c.name ORDER BY c.cid"}
+```sql
+
+```
+:::
+
+::: indice
+Une ligne par colonne : son nom, puis son type (`INTEGER` ou `TEXT`).
+:::
+
+::: indice
+`id_carte INTEGER PRIMARY KEY`, et à la fin `FOREIGN KEY (id_client) REFERENCES clients(id_client)`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+CREATE TABLE cartes (
+  id_carte      INTEGER PRIMARY KEY,
+  id_client     INTEGER,
+  points        INTEGER,
+  date_creation TEXT,
+  FOREIGN KEY (id_client) REFERENCES clients(id_client)
+);
+```
+:::
+:::
+
+## Partie D · Le bilan [non exigible]{.statut .nex}
+
+### Exercice 13 · La recette de Massy
+
+Le chiffre d'affaires total du restaurant de Massy, en euros. Attention aux quantités.
+
+::: {.sql-sandbox base="prepacrousty" check="SELECT SUM(plats.prix * commandes.quantite) FROM commandes INNER JOIN plats ON commandes.id_plat = plats.id_plat INNER JOIN restaurants ON commandes.id_restaurant = restaurants.id_restaurant WHERE restaurants.ville = 'Massy';"}
+```sql
+
+```
+:::
+
+::: indice
+Une commande rapporte le prix du plat multiplié par la quantité.
+:::
+
+::: indice
+`SUM(plats.prix * commandes.quantite)`, après deux jointures, en gardant seulement `restaurants.ville = 'Massy'`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT SUM(plats.prix * commandes.quantite)
+FROM commandes
+INNER JOIN plats ON commandes.id_plat = plats.id_plat
+INNER JOIN restaurants ON commandes.id_restaurant = restaurants.id_restaurant
+WHERE restaurants.ville = 'Massy';
+```
+:::
+:::
+
+### Exercice 14 · Conseil de classe
+
+La note moyenne des Tenders de Poisson.
+
+::: {.sql-sandbox base="prepacrousty" check="SELECT AVG(commandes.note) FROM commandes INNER JOIN plats ON commandes.id_plat = plats.id_plat WHERE plats.nom = 'Tenders de Poisson';"}
+```sql
+
+```
+:::
+
+::: indice
+La moyenne d'une colonne s'obtient avec `AVG`.
+:::
+
+::: indice
+La note est dans `commandes`, le nom dans `plats` : une jointure, une condition sur le nom, puis `AVG(commandes.note)`.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT AVG(commandes.note)
+FROM commandes
+INNER JOIN plats ON commandes.id_plat = plats.id_plat
+WHERE plats.nom = 'Tenders de Poisson';
+```
+7 sur 20 : passage en deuxième année compromis. Cette moyenne compte chaque commande une fois, quelle que soit la quantité.
+:::
+:::
+
+### Exercice 15 · Jamais venus
+
+L'identifiant et le prénom des clients qui n'ont jamais passé de commande.
+
+::: {.sql-sandbox base="prepacrousty" check="SELECT id_client, prenom FROM clients EXCEPT SELECT clients.id_client, clients.prenom FROM clients INNER JOIN commandes ON commandes.id_client = clients.id_client;"}
+```sql
+
+```
+:::
+
+::: indice
+Tous les clients, **sauf** ceux qui apparaissent dans `commandes`.
+:::
+
+::: indice
+Reliez deux requêtes par `EXCEPT`, avec les deux mêmes colonnes de chaque côté.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT id_client, prenom FROM clients
+EXCEPT
+SELECT clients.id_client, clients.prenom
+FROM clients
+INNER JOIN commandes ON commandes.id_client = clients.id_client;
+```
+Pourquoi demander l'identifiant ? Avec le prénom seul, on ne trouve que Basile : la Camille n° 7, qui n'a rien commandé, est effacée par la Camille n° 1, qui est une habituée.
+:::
+:::
+
+### Exercice 16 · Le palmarès [hors programme]{.statut .hors}
+
+`GROUP BY colonne` regroupe les lignes qui ont la même valeur dans cette colonne, et les agrégats se calculent alors dans chaque groupe. Affichez, pour chaque plat commandé au moins une fois, son nom et le nombre total d'exemplaires vendus.
+
+::: {.sql-sandbox base="prepacrousty" check="SELECT plats.nom, SUM(commandes.quantite) FROM commandes INNER JOIN plats ON commandes.id_plat = plats.id_plat GROUP BY plats.nom;"}
+```sql
+
+```
+:::
+
+::: indice
+Il faut un groupe par plat, et la somme des quantités dans chaque groupe.
+:::
+
+::: indice
+Une jointure entre `commandes` et `plats`, `SUM(commandes.quantite)` dans le `SELECT`, et `GROUP BY plats.nom` à la fin.
+:::
+
+::: {.content-visible when-profile="corrige"}
+::: {.callout-tip collapse="true"}
+## Corrigé
+```sql
+SELECT plats.nom, SUM(commandes.quantite)
+FROM commandes
+INNER JOIN plats ON commandes.id_plat = plats.id_plat
+GROUP BY plats.nom;
+```
+Le Cas Limite n'apparaît pas : personne ne l'a commandé, donc la jointure ne produit aucune ligne pour lui.
+:::
+:::
