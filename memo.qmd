@@ -1,8 +1,15 @@
 ---
 title: "Mémo SQL"
-subtitle: "Toute la syntaxe du programme sur une page · à imprimer"
-toc: false
-body-classes: bandeau
+subtitle: "Toute la syntaxe du programme sur une page"
+toc: true
+language:
+  other-links-title: "À télécharger"
+other-links:
+  - text: Mémo en PDF
+    icon: file-earmark-pdf
+    href: assets/memo-sql.pdf
+    target: _blank
+body-classes: bandeau page-memo
 ---
 
 ::: {.memo}
@@ -69,7 +76,6 @@ Sans `WHERE`, `UPDATE` et `DELETE` touchent **toutes** les lignes.
 
 :::
 
-::: {.callout-tip}
-## Pour imprimer
-Ctrl + P (ou Cmd + P) depuis votre navigateur : le menu et la table des matières n'apparaissent pas sur la feuille.
+::: {.memo-pdf-tel}
+[Télécharger le mémo en PDF](assets/memo-sql.pdf) (une page A4)
 :::

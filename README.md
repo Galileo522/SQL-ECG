@@ -25,6 +25,7 @@ Site de cours sur les bases de données et SQL pour les classes préparatoires E
 | Cours, TD, annales | `cours/`, `td/`, `annales/` (et les cases de `annales.qmd`) |
 | Dates du calendrier | `assets/agenda.js`, une ligne par date |
 | Bases de données | `bases/*.sql`, puis `python3 outils/maj-bases.py` |
+| Mémo en PDF | `outils/memo.typ`, puis `quarto typst compile outils/memo.typ assets/memo-sql.pdf --root . --font-path outils/polices` |
 | Couleurs et mise en page | `theme.scss`, `theme-dark.scss`, `styles.css` |
 
 Un cadre SQL s'écrit ainsi ; `check` (facultatif) contient la solution et ajoute le bouton *Vérifier* :
@@ -48,4 +49,4 @@ Pour compiler sans les corrigés des TD et des annales : `quarto render --profil
 
 © 2026 Galileo522. Le contenu du site est sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr) : vous pouvez le réutiliser et l'adapter en citant la source, sans usage commercial et sous la même licence.
 
-Cette licence ne couvre pas sql.js (`assets/sql-*.js` et `.wasm`, sauf `sql-sandbox.js`), sous licence MIT, ni les sujets de concours vers lesquels le site renvoie.
+Cette licence ne couvre pas les polices de `outils/polices/` (licence SIL OFL), ni sql.js (`assets/sql-*.js` et `.wasm`, sauf `sql-sandbox.js`), sous licence MIT, ni les sujets de concours vers lesquels le site renvoie.
