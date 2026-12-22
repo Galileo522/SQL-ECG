@@ -4,7 +4,7 @@
     "href": "td/td5-prepacrousty.html",
     "title": "TD 5 · Le PrépaCrousty",
     "section": "",
-    "text": "Le PrépaCrousty est une chaîne (imaginaire) de barquettes de riz au poulet pané, installée près des lycées. Ses clients notent chaque commande sur 20, comme en khôlle. La direction vous confie sa base de données.\nLe prix est en euros et le piquant va de 0 à 5. Le statut d’un client vaut 'ECG1', 'ECG2' ou 'professeur'. Une commande porte sur un seul plat, en un ou plusieurs exemplaires (quantite). Les dates sont des textes au format 'AAAA-MM-JJ'.",
+    "text": "Le PrépaCrousty est une chaîne (malheureusement imaginaire) de barquettes de riz au poulet pané, installée près des lycées. Ses clients notent chaque commande sur 20. La direction vous confie sa base de données.\nLe prix est en euros et le piquant va de 0 à 5. Le statut d’un client vaut 'ECG1', 'ECG2' ou 'professeur'. Une commande porte sur un seul plat, en un ou plusieurs exemplaires (quantite). Les dates sont des textes au format 'AAAA-MM-JJ'.",
     "crumbs": [
       "TD",
       "TD 5 · Le PrépaCrousty"
@@ -510,7 +510,7 @@
     "href": "bases.html",
     "title": "Bases d’exemple",
     "section": "",
-    "text": "Toutes les données sont des exemples.",
+    "text": "Vous trouverez ici les schémas relationnels de toutes les bases de données de ce site. Bien évidemment, toutes les données sont des exemples.",
     "crumbs": [
       "Bases d'exemple"
     ]
@@ -1193,7 +1193,7 @@
     "href": "index.html",
     "title": "SQL",
     "section": "",
-    "text": "Commencer le cours Ouvrir le bac à sable",
+    "text": "Cours Six chapitres courts, avec des exemples à lancer dans la page  TD Cinq feuilles avec indices et corrigés  Annales Les questions de SQL tombées au concours, par année  Calendrier Les dates BCE et ECRICOME 2027  Mémo Toute la syntaxe sur une page, à imprimer  Programme Ce qui est exigible, et ce qui ne l’est pas",
     "crumbs": [
       "Accueil"
     ]
