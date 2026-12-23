@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-09213452e36abc3fd885a9e030456549.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-02dad26ad96e8600695a997d518fc39f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-57a3482f6fc89e76eeff3d86024608e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-02dad26ad96e8600695a997d518fc39f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b153f63770776c961e885efc9c691e9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-82829a22d36607183ded761278e301af.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b153f63770776c961e885efc9c691e9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -88,7 +88,7 @@ ul.task-list li input[type="checkbox"] {
 <meta property="og:site_name" content="SQL en ECG">
 </head>
 
-<body class="nav-sidebar docked bandeau accueil fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked bandeau fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -515,18 +515,20 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="tuiles">
-<p><a href="./cours.html" class="tuile"><span class="bi bi-book"></span> <span class="t">Cours</span> <span class="d">Six chapitres courts, avec des exemples à lancer dans la page</span></a> <a href="./td.html" class="tuile"><span class="bi bi-pencil-square"></span> <span class="t">TD</span> <span class="d">Cinq feuilles avec indices et corrigés</span></a> <a href="./annales.html" class="tuile"><span class="bi bi-archive"></span> <span class="t">Annales</span> <span class="d">Les questions de SQL tombées au concours, par année</span></a> <a href="./calendrier.html" class="tuile"><span class="bi bi-calendar3"></span> <span class="t">Calendrier</span> <span class="d">Les dates BCE et ECRICOME 2027</span></a> <a href="./memo.html" class="tuile"><span class="bi bi-card-checklist"></span> <span class="t">Mémo</span> <span class="d">Toute la syntaxe sur une page, à imprimer</span></a> <a href="./programme.html" class="tuile"><span class="bi bi-list-check"></span> <span class="t">Programme</span> <span class="d">Ce qui est exigible, et ce qui ne l’est pas</span></a></p>
+<p>Ce site contient tout le matériel des cours de SQL en ECG2.</p>
+<p>Vous trouverez ici :</p>
+<div class="sommaire">
+<ul>
+<li><span class="bi bi-mortarboard"></span> <a href="./cours.html">Le cours</a></li>
+<li><span class="bi bi-pencil"></span> <a href="./td.html">Les TD et leurs corrigés</a></li>
+<li><span class="bi bi-trophy"></span> <a href="./annales.html">Les annales de concours</a></li>
+<li><span class="bi bi-calendar3"></span> <a href="./calendrier.html">Le calendrier des épreuves</a></li>
+<li><span class="bi bi-file-earmark-text"></span> <a href="./memo.html">Le mémo SQL</a></li>
+<li><span class="bi bi-list-check"></span> <a href="./programme.html">Le programme officiel</a></li>
+</ul>
 </div>
-<section id="prochaines-dates" class="level2">
-<h2 class="anchored" data-anchor-id="prochaines-dates">Prochaines dates</h2>
-<div class="prochaines-dates" data-n="3">
-
-</div>
-<p><a href="./calendrier.html">Voir tout le calendrier</a></p>
 
 
-</section>
 
 </main> <!-- /main -->
 <script>
@@ -648,7 +650,7 @@ ul.task-list li input[type="checkbox"] {
 <script>
 /* Charge l'agenda seulement sur les pages qui l'affichent. */
 (function () {
-  if (!document.querySelector('#calendrier, .prochaines-dates')) return;
+  if (!document.querySelector('#calendrier')) return;
   var meta = document.querySelector('meta[name="quarto:offset"]');
   var dir = (meta ? meta.getAttribute('content') : './') + 'assets/';
   ['agenda.js', 'calendrier.js'].forEach(function (f) {

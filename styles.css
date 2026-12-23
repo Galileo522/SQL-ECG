@@ -230,17 +230,11 @@ nav.parcours-nav .nav-page-next { text-align: right; }
 .sidebar-navigation hr.sidebar-divider { margin: .7rem 0; opacity: .18; }
 
 /* =================================================================
-   Accueil : tuiles
+   Accueil : liste de liens, avec une icône à la place de la puce
    ================================================================= */
-.accueil #title-block-header { padding: 4.2rem 0 4rem; }
-.accueil #title-block-header h1.title { font-size: 2.9rem; }
-main.content .tuiles p { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.1rem; margin: 0; max-width: none; }
-a.tuile { display: block; padding: 1.25rem 1.3rem; border: 1px solid var(--bs-border-color); border-radius: 10px;
-  color: var(--bs-body-color); text-decoration: none; line-height: 1.5; transition: border-color .15s, background .15s; }
-a.tuile:hover, a.tuile:focus-visible { border-color: var(--bs-primary); background: color-mix(in srgb, var(--bs-primary) 5%, var(--bs-body-bg)); }
-.tuile .bi { display: block; font-size: 1.5rem; color: var(--bs-primary); line-height: 1; margin-bottom: .7rem; }
-.tuile .t { display: block; font-weight: 700; font-size: 1.12rem; }
-.tuile .d { display: block; font-size: .92rem; color: var(--bs-secondary-color); }
+main.content .sommaire ul { list-style: none; margin: 0 0 3rem; padding-left: 1.4rem; }
+main.content .sommaire li { margin-bottom: .6rem; }
+.sommaire .bi { display: inline-block; width: 1.9rem; color: var(--bs-body-color); }
 
 /* =================================================================
    Agenda : pastels, filets fins, grands chiffres gris
@@ -259,9 +253,6 @@ a.tuile:hover, a.tuile:focus-visible { border-color: var(--bs-primary); backgrou
 :root { --cal-filet: #e5e8eb; --cal-pale: #a3abb3; --cal-doux: #69747f; }
 .quarto-dark { --cal-filet: #27323d; --cal-pale: #66727e; --cal-doux: #96a3b0; }
 
-main.content .prochaines-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .9rem; margin: 1.2rem 0 1rem; }
-.pd { padding: .65rem .9rem; border-left: 3px solid var(--b); border-radius: 2px; background: var(--f); color: var(--t); line-height: 1.45; font-size: .95rem; }
-.pd b, .pd span { display: block; }
 
 #calendrier { position: relative; margin-bottom: 2.2rem; font-size: .9rem; line-height: 1.4; }
 
@@ -356,8 +347,7 @@ main.content .sujet-officiel p { display: flex; flex-wrap: wrap; align-items: ce
   mask: url(images/motif.svg) right center / auto 100% no-repeat, linear-gradient(90deg, transparent 4%, #000 45%); mask-composite: intersect;
 }
 .bandeau #title-block-header .subtitle { max-width: 25rem; }
-@media (max-width: 991px) { .bandeau #title-block-header::after { display: none; } .accueil #title-block-header { padding: 1.6rem 0 1.5rem; } }
-.accueil .tuiles { margin-bottom: 3.2rem; }
+@media (max-width: 991px) { .bandeau #title-block-header::after { display: none; } }
 
 /* Pied de page : le lien « Faire part d'un problème » reste à droite, sur une ligne */
 .nav-footer .nav-footer-center { display: none; }

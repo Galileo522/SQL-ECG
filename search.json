@@ -746,7 +746,7 @@
     "href": "annales.html",
     "title": "Annales",
     "section": "",
-    "text": "Seules les questions de SQL sont reprises, avec une petite base pour tester vos requêtes et un corrigé. Le lien vers le sujet complet est en bas de chaque page.\n\n\n2026\n\nECRICOME Comptage, jointure, moyennes par groupe\nESSEC · Maths 2 Filtres, comptage, moyenne\n\n\n\n2025\n\nECRICOME Clés, schéma relationnel, jointure\nemlyon Filtres, ajout d’une ligne\n\n\n\n2024\n\nECRICOME Comptage, mise à jour\n\n\n\n2023\n\nECRICOME · sujet zéro n° 2 Clés, filtre, jointure",
+    "text": "Seules les questions de SQL sont reprises, avec une petite base pour tester vos requêtes et un corrigé. Le lien vers le sujet complet est en bas de chaque page.\nIl semble intéressant de noter que certaines fonctions d’agrégation semblent récurrentes dans les sujets. On invite donc les étudiants à prendre connaissance du Chapitre 5\n\n\n2026\n\nECRICOME Comptage, jointure, moyennes par groupe\nESSEC · Maths 2 Filtres, comptage, moyenne\n\n\n\n2025\n\nECRICOME Clés, schéma relationnel, jointure\nemlyon Filtres, ajout d’une ligne\n\n\n\n2024\n\nECRICOME Comptage, mise à jour\n\n\n\n2023\n\nECRICOME · sujet zéro n° 2 Clés, filtre, jointure",
     "crumbs": [
       "Annales"
     ]
@@ -1193,17 +1193,7 @@
     "href": "index.html",
     "title": "SQL",
     "section": "",
-    "text": "Cours Six chapitres courts, avec des exemples à lancer dans la page  TD Cinq feuilles avec indices et corrigés  Annales Les questions de SQL tombées au concours, par année  Calendrier Les dates BCE et ECRICOME 2027  Mémo Toute la syntaxe sur une page, à imprimer  Programme Ce qui est exigible, et ce qui ne l’est pas",
-    "crumbs": [
-      "Accueil"
-    ]
-  },
-  {
-    "objectID": "index.html#prochaines-dates",
-    "href": "index.html#prochaines-dates",
-    "title": "SQL",
-    "section": "Prochaines dates",
-    "text": "Prochaines dates\n\n\n\nVoir tout le calendrier",
+    "text": "Ce site contient tout le matériel des cours de SQL en ECG2.\nVous trouverez ici :\n\n\n Le cours\n Les TD et leurs corrigés\n Les annales de concours\n Le calendrier des épreuves\n Le mémo SQL\n Le programme officiel",
     "crumbs": [
       "Accueil"
     ]

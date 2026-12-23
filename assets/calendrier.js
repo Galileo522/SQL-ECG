@@ -1,6 +1,5 @@
 /* Affiche les événements de assets/agenda.js.
-   #calendrier          : calendrier complet (mois, semaine, liste)
-   .prochaines-dates    : les prochaines dates (data-n = combien) */
+   #calendrier : calendrier complet (mois, semaine, liste) */
 (function () {
   const TYPES = window.AGENDA_TYPES;
   const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -33,18 +32,6 @@
     return e.h ? t + ', ' + heure(e.h[0]) + ' à ' + heure(e.h[1]) : t;
   };
   const n0 = new Date(), auj = new Date(n0.getFullYear(), n0.getMonth(), n0.getDate());
-
-  /* ---- Prochaines dates (accueil) ---- */
-  document.querySelectorAll('.prochaines-dates').forEach((boite) => {
-    const l = evts.filter((e) => e.fin >= auj).sort((a, b) => (a.debut < auj ? a.fin : a.debut) - (b.debut < auj ? b.fin : b.debut)).slice(0, Number(boite.dataset.n) || 3);
-    boite.textContent = '';
-    if (!l.length) { boite.appendChild(el('p', '', 'Aucune date à venir.')); return; }
-    l.forEach((e) => {
-      const li = el('div', 'pd ' + couleur(e));
-      li.append(el('b', '', e.debut < auj ? 'jusqu’au ' + num(e.fin) + ' ' + MOIS[e.fin.getMonth()] : quand(e)), el('span', '', e.titre));
-      boite.appendChild(li);
-    });
-  });
 
   /* ---- Calendrier ---- */
   const racine = document.getElementById('calendrier');
