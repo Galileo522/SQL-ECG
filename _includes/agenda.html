@@ -1,7 +1,7 @@
 <script>
 /* Charge l'agenda seulement sur les pages qui l'affichent. */
 (function () {
-  if (!document.querySelector('#calendrier, .prochaines-dates')) return;
+  if (!document.querySelector('#calendrier')) return;
   var meta = document.querySelector('meta[name="quarto:offset"]');
   var dir = (meta ? meta.getAttribute('content') : './') + 'assets/';
   ['agenda.js', 'calendrier.js'].forEach(function (f) {

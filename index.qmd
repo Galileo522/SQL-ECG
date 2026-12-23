@@ -3,21 +3,18 @@ title: "SQL"
 subtitle: "Bases de données et langage SQL - ECG2"
 toc: false
 page-navigation: false
-body-classes: bandeau accueil
+body-classes: bandeau
 ---
 
-::: {.tuiles}
-[[]{.bi .bi-book} [Cours]{.t} [Six chapitres courts, avec des exemples à lancer dans la page]{.d}](cours.qmd){.tuile}
-[[]{.bi .bi-pencil-square} [TD]{.t} [Cinq feuilles avec indices et corrigés]{.d}](td.qmd){.tuile}
-[[]{.bi .bi-archive} [Annales]{.t} [Les questions de SQL tombées au concours, par année]{.d}](annales.qmd){.tuile}
-[[]{.bi .bi-calendar3} [Calendrier]{.t} [Les dates BCE et ECRICOME 2027]{.d}](calendrier.qmd){.tuile}
-[[]{.bi .bi-card-checklist} [Mémo]{.t} [Toute la syntaxe sur une page, à imprimer]{.d}](memo.qmd){.tuile}
-[[]{.bi .bi-list-check} [Programme]{.t} [Ce qui est exigible, et ce qui ne l'est pas]{.d}](programme.qmd){.tuile}
+Ce site contient tout le matériel des cours de SQL en ECG2. 
+
+Vous trouverez ici :
+
+::: {.sommaire}
+- []{.bi .bi-mortarboard} [Le cours](cours.qmd)
+- []{.bi .bi-pencil} [Les TD et leurs corrigés](td.qmd)
+- []{.bi .bi-trophy} [Les annales de concours](annales.qmd)
+- []{.bi .bi-calendar3} [Le calendrier des épreuves](calendrier.qmd)
+- []{.bi .bi-file-earmark-text} [Le mémo SQL](memo.qmd)
+- []{.bi .bi-list-check} [Le programme officiel](programme.qmd)
 :::
-
-## Prochaines dates
-
-::: {.prochaines-dates n="3"}
-:::
-
-[Voir tout le calendrier](calendrier.qmd)

@@ -7,6 +7,8 @@ body-classes: bandeau
 
 Seules les questions de SQL sont reprises, avec une petite base pour tester vos requêtes et un corrigé. Le lien vers le sujet complet est en bas de chaque page.
 
+Il semble intéressant de noter que certaines fonctions d’agrégation semblent récurrentes dans les sujets. On invite donc les étudiants à prendre connaissance du [Chapitre 5](cours/05-agregats-ensembles.qmd) 
+
 :::: annees
 
 ::: annee
