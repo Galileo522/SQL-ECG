@@ -92,7 +92,7 @@
     "href": "td/td1-selection.html",
     "title": "TD 1 · Interroger une table",
     "section": "",
-    "text": "Toute la feuille utilise la base bibliotheque. Commencez par lire son schéma (bouton Tables, ou la page Bases d’exemple).\nDans la table emprunts, rendu vaut 1 si le livre a été rendu et 0 sinon.",
+    "text": "Toute la feuille utilise la base bibliotheque. Commencez par lire son schéma (trouvable grâce au bouton Tables, ou la page Bases d’exemple).\nDans la table emprunts, rendu vaut 1 si le livre a été rendu et 0 sinon.",
     "crumbs": [
       "TD",
       "TD 1 · Interroger une table"
@@ -490,7 +490,7 @@
     "href": "cours.html",
     "title": "Cours",
     "section": "",
-    "text": "Titre\n\n\n\nDescription\n\n\n\nAu concours\n\n\n\n\n\n\n\n\n1. Bases de données et modèle relationnel\n\n\nTables, attributs, clés\n\n\nExigible\n\n\n\n\n\n\n2. Interroger une table : SELECT et WHERE\n\n\nChoisir des colonnes, filtrer des lignes, combiner des conditions\n\n\nExigible\n\n\n\n\n\n\n3. Croiser des tables : les jointures\n\n\nINNER JOIN … ON : la commande qui relie les tables entre elles\n\n\nExigible\n\n\n\n\n\n\n4. Créer et modifier : CREATE, INSERT, UPDATE, DELETE\n\n\nDéfinir une table, puis ajouter, modifier et supprimer des lignes\n\n\nExigible\n\n\n\n\n\n\n5. Agrégats et opérations ensemblistes\n\n\nCOUNT, SUM, AVG, MIN, MAX · UNION, INTERSECT, EXCEPT · et un peu plus loin\n\n\nFacultatif\n\n\n\n\n\n\n6. Algèbre relationnelle\n\n\nLes opérations mathématiques qui se cachent derrière chaque requête\n\n\nFacultatif\n\n\n\n\n\n\nAucun article correspondant",
+    "text": "Voici tous les cours disponibles :\nMis à jour le 26/12/2026",
     "crumbs": [
       "Cours"
     ]
@@ -500,7 +500,7 @@
     "href": "cours.html#le-parcours-conseillé",
     "title": "Cours",
     "section": "Le parcours conseillé",
-    "text": "Le parcours conseillé\nEn bas de chaque chapitre et de chaque TD, le lien Étape suivante mène directement à la suite.\n\nChapitre 1 · le vocabulaire et les clés\nChapitre 2 · SELECT et WHERE, puis le TD 1\nChapitre 3 · les jointures, puis le TD 2\nChapitre 4 et chapitre 5 · modifier et résumer, puis le TD 3\nChapitre 6 · l’algèbre relationnelle\nLe sujet type concours sur papier, puis les annales\n\n\n\n\n\n\n\nNoteAu concours, on écrit le SQL à la main\n\n\n\nLes requêtes sont rédigées sur la copie, sans ordinateur. Le bac à sable sert à comprendre et à vérifier ; entraînez-vous aussi à écrire proprement sur papier, dans l’ordre SELECT … FROM … JOIN … ON … WHERE.",
+    "text": "Le parcours conseillé\nEn bas de chaque chapitre et de chaque TD, le lien Étape suivante vous permet de passer directement au chapitre suivant.\n\nChapitre 1 · le vocabulaire et les clés\nChapitre 2 · SELECT et WHERE, puis le TD 1\nChapitre 3 · les jointures, puis le TD 2\nChapitre 4 et chapitre 5 · modifier et résumer, puis le TD 3\nLe sujet type concours sur papier, puis les annales\n\nBonus. Chapitre 6 · l’algèbre relationnelle\nNb : Il est conseillé de regarder au moins une fois tous les chapitres. On pourra en revanche faire une (très) grande impasse sur le Chapitre 6 qui n’est là que par soucis de rigeur. La notion d’algèbre relationnelle derrière le SQL n’a jamais été vu dans aucun sujet et est complètement hors programme.\n\n\n\n\n\n\nNoteEvident mais à rappeler : on écrit le SQL à la main\n\n\n\nLe jour du concours, les requêtes sont rédigées sur la copie, sans ordinateur. De fait, entraînez-vous aussi à écrire proprement sur papier, dans l’ordre SELECT … FROM … JOIN … ON … WHERE. Ecrire sur un ordinateur n’est pas la même chose que sur papier …",
     "crumbs": [
       "Cours"
     ]
@@ -954,7 +954,7 @@
     "href": "bac-a-sable.html",
     "title": "Bac à sable",
     "section": "",
-    "text": "Choisissez une base, écrivez une ou plusieurs requêtes séparées par des points-virgules, puis Exécuter (ou Ctrl + Entrée).\n\n-- Le chiffre d'affaires de chaque commande (GROUP BY : hors programme)\nSELECT commandes.id_commande, commandes.date_commande,\n       SUM(produits.prix * lignes.quantite) AS montant\nFROM commandes\nINNER JOIN lignes   ON lignes.id_commande = commandes.id_commande\nINNER JOIN produits ON produits.id_produit = lignes.id_produit\nGROUP BY commandes.id_commande\nORDER BY montant DESC;\n\n\n\n\n\n\n\nNotePour les plus curieux\n\n\n\n\nLe moteur est SQLite, le même que celui du module sqlite3 de Python.\nLes modifications (INSERT, UPDATE, DELETE, CREATE TABLE) restent en mémoire jusqu’à Réinitialiser ou au rechargement de la page. Pour repartir à zéro faites donc réinitialiser.\nLes contraintes de clés étrangères sont activées : la base refuse une référence vers une ligne qui n’existe pas.",
+    "text": "Faites-vous plaisir. La console ci-dessous permet de faire approximativement tout ce que vous voulez avec toutes les bases de données disponibles sur le site.\n\n-- Le chiffre d'affaires de chaque commande (GROUP BY : hors programme)\nSELECT commandes.id_commande, commandes.date_commande,\n       SUM(produits.prix * lignes.quantite) AS montant\nFROM commandes\nINNER JOIN lignes   ON lignes.id_commande = commandes.id_commande\nINNER JOIN produits ON produits.id_produit = lignes.id_produit\nGROUP BY commandes.id_commande\nORDER BY montant DESC;\n\n\n\n\n\n\n\nNotePour les plus curieux\n\n\n\n\nLe moteur est SQLite, le même que celui du module sqlite3 de Python.\nLes modifications (INSERT, UPDATE, DELETE, CREATE TABLE) restent en mémoire jusqu’à Réinitialiser ou au rechargement de la page. Pour repartir à zéro faites donc réinitialiser.\nLes contraintes de clés étrangères sont activées : la base refuse une référence vers une ligne qui n’existe pas.",
     "crumbs": [
       "Bac à sable"
     ]
@@ -964,7 +964,7 @@
     "href": "calendrier.html",
     "title": "Calendrier",
     "section": "",
-    "text": "Le calendrier a besoin de JavaScript pour s’afficher.\n\nCliquez sur un événement pour voir le détail. L’administrateur se réserve le droit de modifier ces dates, ces dernières ayant été relevées le 21 décembre 2026 : seuls font foi votre convocation et les sites officiels, concours-bce.com et ecricome.org.",
+    "text": "Le calendrier a besoin de JavaScript pour s’afficher.\n\nAu dernière nouvelles, voilà les dates disponibles pour les concours d’école de commerce. Ces dernières ayant été relevées le 21 décembre 2026 : seuls font foi votre convocation et les sites officiels, concours-bce.com et ecricome.org.",
     "crumbs": [
       "Calendrier"
     ]
@@ -1229,11 +1229,11 @@
     ]
   },
   {
-    "objectID": "programme.html#exigible-non-exigible-ce-que-ça-change",
-    "href": "programme.html#exigible-non-exigible-ce-que-ça-change",
+    "objectID": "programme.html#exigible-non-exigible-le-grand-débat",
+    "href": "programme.html#exigible-non-exigible-le-grand-débat",
     "title": "Le programme officiel",
-    "section": "Exigible, non exigible : ce que ça change",
-    "text": "Exigible, non exigible : ce que ça change\n\nExigible : vous devez savoir les écrire sans aide le jour du concours.\nNon exigible : le programme autorise l’utilisation de ces commandes, elles seront d’ailleurs très probablement rappelées en annexe.\nHors programme : un sujet peut quand même proposer une commande en la définissant dans l’énoncé (par exemple GROUP BY). Il suffit alors de suivre la définition donnée.\n\n\n\n\n\n\n\nNoteSource\n\n\n\n\n\nProgrammes de mathématiques appliquées - informatique",
+    "section": "Exigible, non exigible : le grand débat",
+    "text": "Exigible, non exigible : le grand débat\n\nExigible : vous devez savoir les écrire sans aide le jour du concours.\nNon exigible : le programme autorise l’utilisation de ces commandes, elles seront d’ailleurs très probablement rappelées en annexe.\nHors programme : un sujet peut quand même proposer une commande en la définissant dans l’énoncé (par exemple GROUP BY). Il suffit alors de suivre la définition donnée.\n\n\n\n\n\n\n\nNoteSource\n\n\n\n\n\nProgrammes de mathématiques appliquées - informatique",
     "crumbs": [
       "Le programme"
     ]
@@ -1243,7 +1243,7 @@
     "href": "td.html",
     "title": "TD",
     "section": "",
-    "text": "Chaque exercice se fait dans un cadre exécutable : le bouton Vérifier compare votre résultat au résultat attendu. Si vous bloquez, deux indices successifs vous mettent sur la voie. Le corrigé est à la fin de chaque exercice : gardez-le SEULEMENT pour comparer.\n\n\n\n\n\n\n\n\n\n\nTitre\n\n\n\nDescription\n\n\n\n\n\n\n\n\nTD 1 · Interroger une table\n\n\nSELECT, WHERE, AND / OR / NOT · base bibliotheque · après le chapitre 2\n\n\n\n\n\n\nTD 2 · Jointures\n\n\nINNER JOIN … ON sur deux, trois et quatre tables · base bibliotheque · après le chapitre 3\n\n\n\n\n\n\nTD 3 · Modifier la base et résumer les données\n\n\nCREATE, INSERT, UPDATE, DELETE · agrégats et EXCEPT · base bibliotheque · après les chapitres 4 et 5\n\n\n\n\n\n\nTD 4 · Sujet type concours\n\n\nUn service de vélos en libre-service · environ 45 minutes · base velos\n\n\n\n\n\n\nTD 5 · Le PrépaCrousty\n\n\nRévision générale : sélection, jointures, modifications, agrégats · base prepacrousty · après le chapitre 5\n\n\n\n\n\n\nAucun article correspondant",
+    "text": "Vous pouvez réaliser chaque exercice dans un cadre exécutable : le bouton Vérifier compare votre résultat au résultat attendu. Si vous bloquez, deux indices successifs vous mettent sur la voie. Le corrigé est à la fin de chaque exercice : gardez-le SEULEMENT pour comparer.\n\n\n\n\n\n\n\n\n\n\nTitre\n\n\n\nDescription\n\n\n\n\n\n\n\n\nTD 1 · Interroger une table\n\n\nSELECT, WHERE, AND / OR / NOT · base bibliotheque · après le chapitre 2\n\n\n\n\n\n\nTD 2 · Jointures\n\n\nINNER JOIN … ON sur deux, trois et quatre tables · base bibliotheque · après le chapitre 3\n\n\n\n\n\n\nTD 3 · Modifier la base et résumer les données\n\n\nCREATE, INSERT, UPDATE, DELETE · agrégats et EXCEPT · base bibliotheque · après les chapitres 4 et 5\n\n\n\n\n\n\nTD 4 · Sujet type concours\n\n\nUn service de vélos en libre-service · environ 45 minutes · base velos\n\n\n\n\n\n\nTD 5 · Le PrépaCrousty\n\n\nRévision générale : sélection, jointures, modifications, agrégats · après le chapitre 5\n\n\n\n\n\n\nAucun article correspondant",
     "crumbs": [
       "TD"
     ]
