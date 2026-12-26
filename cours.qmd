@@ -19,21 +19,27 @@ body-classes: bandeau
 subtitle: ""
 ---
 
+Voici tous les cours disponibles :
+
 ::: {#listing-cours}
 :::
+*Mis à jour le 26/12/2026*
 
 ## Le parcours conseillé
 
-En bas de chaque chapitre et de chaque TD, le lien *Étape suivante* mène directement à la suite.
+En bas de chaque chapitre et de chaque TD, le lien *Étape suivante* vous permet de passer directement au chapitre suivant.
 
 1. [Chapitre 1](cours/01-modele-relationnel.qmd) · le vocabulaire et les clés
 2. [Chapitre 2](cours/02-selection.qmd) · `SELECT` et `WHERE`, puis le [TD 1](td/td1-selection.qmd)
 3. [Chapitre 3](cours/03-jointures.qmd) · les jointures, puis le [TD 2](td/td2-jointures.qmd)
 4. [Chapitre 4](cours/04-creer-modifier.qmd) et [chapitre 5](cours/05-agregats-ensembles.qmd) · modifier et résumer, puis le [TD 3](td/td3-modifier-agreger.qmd)
-5. [Chapitre 6](cours/06-algebre-relationnelle.qmd) · l'algèbre relationnelle
-6. Le [sujet type concours](td/td4-sujet-concours.qmd) sur papier, puis les [annales](annales.qmd)
+5. Le [sujet type concours](td/td4-sujet-concours.qmd) sur papier, puis les [annales](annales.qmd) 
+
+Bonus. *[Chapitre 6](cours/06-algebre-relationnelle.qmd) · l'algèbre relationnelle*
+
+Nb : Il est conseillé de regarder au moins une fois tous les chapitres. On pourra en revanche faire une (très) grande impasse sur le [Chapitre 6](cours/06-algebre-relationnelle.qmd) qui n'est là que par soucis de rigeur. La notion d'algèbre relationnelle derrière le SQL n'a jamais été vu dans aucun sujet et est complètement hors programme. 
 
 ::: {.callout-note}
-## Au concours, on écrit le SQL à la main
-Les requêtes sont rédigées sur la copie, sans ordinateur. Le bac à sable sert à **comprendre** et à **vérifier** ; entraînez-vous aussi à écrire proprement sur papier, dans l'ordre `SELECT … FROM … JOIN … ON … WHERE`.
+## Evident mais à rappeler : on écrit le SQL à la main
+Le jour du concours, les requêtes sont rédigées sur la copie, sans ordinateur. De fait, entraînez-vous aussi à écrire proprement sur papier, dans l'ordre `SELECT … FROM … JOIN … ON … WHERE`. Ecrire sur un ordinateur n'est pas la même chose que sur papier ... 
 :::

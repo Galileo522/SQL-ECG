@@ -1,6 +1,6 @@
 ---
 title: "TD 5 · Le PrépaCrousty"
-subtitle: "Révision générale : sélection, jointures, modifications, agrégats · base prepacrousty · après le chapitre 5"
+subtitle: "Révision générale : sélection, jointures, modifications, agrégats · après le chapitre 5"
 ---
 
 Le PrépaCrousty est une chaîne (malheureusement imaginaire) de barquettes de riz au poulet pané, installée près des lycées. Ses clients notent chaque commande sur 20. La direction vous confie sa base de données.

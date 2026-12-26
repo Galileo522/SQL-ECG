@@ -39,7 +39,7 @@ Le SQL est le grand "nouveau" des programmes d'ECG et des sujets de concours. Po
 
 Le programme précise qu'**aucune autre jointure** que `INNER JOIN … ON` n'est au programme. (la jointure étant l'opération qui permet de fusionner plusieurs tables.)
 
-## Exigible, non exigible : ce que ça change
+## Exigible, non exigible : le grand débat
 
 - **Exigible** : vous devez savoir les écrire sans aide le jour du concours.
 - **Non exigible** : le programme autorise l'utilisation de ces commandes, elles seront d'ailleurs très probablement rappelées en annexe.

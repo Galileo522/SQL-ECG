@@ -1,11 +1,11 @@
 ---
 title: "Bac à sable"
-subtitle: "Un moteur complet rien que pour vous, pour tester tout ce que vous voulez"
+subtitle: ""
 toc: false
 body-classes: bandeau
 ---
 
-Choisissez une base, écrivez une ou plusieurs requêtes séparées par des points-virgules, puis *Exécuter* (ou Ctrl + Entrée).
+Faites-vous plaisir. La console ci-dessous permet de faire approximativement tout ce que vous voulez avec toutes les bases de données disponibles sur le site. 
 
 ::: {.sql-sandbox base="boutique" choice="oui"}
 ```sql

@@ -3,7 +3,7 @@ title: "TD 1 · Interroger une table"
 subtitle: "SELECT, WHERE, AND / OR / NOT · base bibliotheque · après le chapitre 2"
 ---
 
-Toute la feuille utilise la base `bibliotheque`. Commencez par lire son schéma (bouton *Tables*, ou la page [Bases d'exemple](../bases.qmd#bibliotheque)).
+Toute la feuille utilise la base `bibliotheque`. Commencez par lire son schéma (trouvable grâce au bouton *Tables*, ou la page [Bases d'exemple](../bases.qmd#bibliotheque)).
 
 > auteurs(<u>id_auteur</u>, nom, prenom, nationalite) \
 > livres(<u>id_livre</u>, titre, #id_auteur, annee_parution, genre, exemplaires) \
